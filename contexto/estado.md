@@ -30,4 +30,4 @@
 ## 30-nov-2026 (noche)
 - Vídeo 01 subido a YouTube (Q8t3G2Mv52U), privado+programado. Miniatura falló: falta verificar el canal por teléfono (youtube.com/verify). Pendiente auditoría de la API.
 - Vídeo 02 Black Monday (3:25) y sus 2 Shorts (0:33, 0:36) en «Revisar».
-- Siguiente: vídeo largo del trading ("What Really Happens When You Press 'Buy'"), aprobado por el usuario.
+- Vídeo 03 "What Really Happens When You Press Buy" (3:23) en «Revisar». Pendiente: sus Shorts si el usuario los quiere.
