@@ -7,11 +7,11 @@
   - `sim.py` (simulación, datos Shiller 1871-2023), `out/results.json` (cifras)
   - `script.json` (guion por escenas), `render.py` (animaciones + montaje), `thumbnail.png`, `description.md`
   - Render: `python3 sim.py && python3 render.py` (out/ no se sube a git; se regenera)
-  - FALTA: la voz. Kokoro TTS (open source) necesita descargar el modelo de huggingface.co; el
-    host ya está permitido en el entorno, pero la descarga fue denegada por permisos de la sesión.
-    Alternativas: el usuario autoriza la descarga, recarga créditos de vidIQ (voiceover), o una clave
-    de ElevenLabs/OpenAI TTS.
-    Cuando haya audio en `audio/<id_escena>.wav`, `render.py` ajusta cada escena a la voz y mezcla.
+  - `actores.py`: personajes y escenas propios de este vídeo (motor en `herramientas/personajes.py`).
+  - Voz: `python3 herramientas/voz.py videos/01-invest-100-a-month` (Chatterbox, clon de
+    `marca/voz/voz_referencia.mp3`, autorizado por el usuario). ~7 s de CPU por segundo de audio.
+    Hosts de Hugging Face ya permitidos en el entorno "youtube 2".
+  - Montaje final: `python3 render.py` (ajusta cada escena a su audio y mezcla) -> out/video_final.mp4
 
 ## Pendiente
 - Voz del vídeo 01 y revisión final por el usuario. Subida manual del primero.

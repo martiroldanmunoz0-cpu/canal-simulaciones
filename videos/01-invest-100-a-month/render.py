@@ -14,6 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.collections import LineCollection
+from actores import ACT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "..", "..", "marca", "fonts")
@@ -61,6 +62,7 @@ def chart_ax(fig, rect=(0.09, 0.17, 0.84, 0.66)):
     ax.tick_params(colors=MID, labelsize=20)
     for lab in ax.get_xticklabels() + ax.get_yticklabels(): lab.set_fontfamily(MONO)
     ax.grid(color=DIM, alpha=0.35, linewidth=1)
+    if getattr(fig, "_main_ax", None) is None: fig._main_ax = ax
     return ax
 
 
@@ -110,6 +112,7 @@ def sc_fan(fig, t, s):
         a = ease((t - 0.72) / 0.15)
         ax.text(40.3, P["steady"][hi, -1], money(R["steady"]["p90"]), color=GOLD, fontsize=34, fontfamily=MONO, va="center", alpha=a)
         ax.text(40.3, P["steady"][lo, -1] + 40000, money(R["steady"]["p10"]), color=RED, fontsize=34, fontfamily=MONO, va="center", alpha=a)
+    fig._ctx = dict(YRS=YRS, paths=P["steady"], up=up, lo=lo, hi=hi)
     ax.set_xlabel("years investing", color=MID, fontsize=22, fontfamily=MONO)
     title(fig, "$100 a month. 40 years. Same money.", "10,000 simulated lives · today's dollars")
 
@@ -147,6 +150,7 @@ def sc_history(fig, t, s):
     up = max(2, int(ease(t / 0.8) * len(yrs)))
     ax.plot(yrs[:up], idx[:up], color=GOLD, lw=3)
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:,.0f}×" if v >= 1 else f"{v:.1f}×")
+    fig._ctx = dict(idx=idx, now=yrs[up - 1], crashes=[(yr, int(np.abs(yrs - yr).argmin())) for yr in (1929.7, 1973, 2000.2, 2008.7)])
     for yr, lab, dx in ((1929.7, "1929", 0), (1973, "1970s", 0), (2000.2, "dot-com", -40), (2008.7, "2008", 40)):
         if yrs[up - 1] > yr + 1:
             k = int(np.abs(yrs - yr).argmin())
@@ -156,7 +160,7 @@ def sc_history(fig, t, s):
 
 
 def sc_blocks(fig, t, s):
-    ax = fig.add_axes((0.06, 0.12, 0.88, 0.7)); ax.axis("off"); ax.set_xlim(1871, 2024); ax.set_ylim(0, 10)
+    ax = fig.add_axes((0.06, 0.12, 0.84, 0.7)); ax.axis("off"); ax.set_xlim(1871, 2024); ax.set_ylim(0, 10); fig._main_ax = ax
     ax.add_patch(plt.Rectangle((1871, 8), 152.5, 0.8, color=DIM))
     ax.text(1871, 9.2, "1871", color=MID, fontsize=20, fontfamily=MONO)
     ax.text(2023, 9.2, "2023", color=MID, fontsize=20, fontfamily=MONO, ha="right")
@@ -185,6 +189,8 @@ def sc_run(fig, t, s):
     med = np.median(P["steady"][:, :up], axis=0)
     ax.plot(YRS[:up], med, color=GOLD, lw=4)
     ax.text(YRS[up - 1] + 0.4, med[-1], "median", color=GOLD, fontsize=26, fontfamily=HAND, va="center")
+    order = np.argsort(P["steady"][SAMPLE, -1])
+    fig._ctx = dict(YRS=YRS, paths=P["steady"], up=up, med=med[-1], riders=[NEAR(np.percentile(FINAL, q)) for q in (5, 30, 55, 80, 96)])
     fig.text(0.9, 0.9, f"year {YRS[up-1]:4.1f}", color=PAPER, fontsize=40, fontfamily=MONO, ha="right", va="center")
     title(fig, "10,000 lives, 40 years")
 
@@ -213,6 +219,7 @@ def sc_hist(fig, t, s):
         ax.text(x, m * yy, lab, color=c, fontsize=28, fontfamily=MONO, alpha=a, va="center", ha=ha,
                 bbox=dict(fc=BG, ec="none", alpha=0.8, pad=2))
     title(fig, "Where 10,000 retirements landed", "final balance at 65 · log scale")
+    fig._ctx = dict(p10=R["steady"]["p10"], p90=R["steady"]["p90"], med=R["steady"]["median"])
 
 
 def sc_extremes(fig, t, s):
@@ -231,6 +238,7 @@ def sc_extremes(fig, t, s):
         ax.text(40.4, FINAL[lo], money(FINAL[lo]), color=RED, fontsize=34, fontfamily=MONO, va="center", alpha=a)
         ax.text(40.4, contrib[-1], "$48K in", color=PAPER, fontsize=26, fontfamily=MONO, va="center", alpha=a)
     title(fig, "Luckiest vs. unluckiest", "same $100 a month · only the order of the years differs")
+    fig._ctx = dict(YRS=YRS, paths=P["steady"], up=up, imax=hi, imin=lo)
 
 
 def sc_windows(fig, t, s):
@@ -258,6 +266,7 @@ def sc_windows(fig, t, s):
     if t > 0.82:
         fig.text(0.91, 0.78, "0 of 1,350 lost money", color=PAPER, fontsize=34, fontfamily=HAND, ha="right", alpha=ease((t - 0.82) / 0.08))
     title(fig, "Reality check: every real 40-year stretch", "1,350 unshuffled windows of actual history")
+    fig._ctx = dict(wx=start_years[w], wy=rf[w], bx=start_years[b], by=rf[b])
 
 
 def _panic_person():
@@ -295,6 +304,8 @@ def sc_panic_example(fig, t, s):
     leg = ax.legend(loc="upper left", frameon=False, fontsize=24)
     for tx in leg.get_texts(): tx.set_color(PAPER); tx.set_fontfamily(MONO)
     title(fig, "One human rule: sell after a 30% drop", "buy back only when the market is back to its old high")
+    flat2 = np.where((np.arange(MONTHS) > sell + 1) & (np.abs(np.diff(np.concatenate([[0], pa])) - 100) < 1e-3))[0]
+    fig._ctx = dict(YRS=YRS, st=st, pa=pa, up=up, sell=sell, rb=(int(flat2[-1]) + 1 if len(flat2) else None))
 
 
 def sc_panic_hist(fig, t, s):
@@ -335,6 +346,7 @@ def sc_late(fig, t, s):
     fig.patches.append(plt.Rectangle((0.72, 0.855), 0.012, 0.022, color=GOLD, transform=fig.transFigure, figure=fig))
     fig.text(0.738, 0.866, "median at 65", color=GOLD, fontsize=24, fontfamily=MONO, va="center")
     title(fig, "Starting 10 years late")
+    fig._ctx = dict(med=[g[2] for g in groups])
 
 
 def sc_close(fig, t, s):
@@ -365,7 +377,10 @@ def render_scene(scene):
     for f in range(n):
         fig.clf(); fig.set_facecolor(BG)
         t = f / max(n - 1, 1)
+        fig._main_ax = None; fig._ctx = {}
         VIS[scene["visual"]](fig, t, scene)
+        if os.environ.get("ACTORES", "1") == "1":
+            ACT[scene["visual"]](fig, fig._main_ax, t, t * dur, fig._ctx)
         watermark(fig); caption(fig, scene, t)
         fig.canvas.draw()
         ff.stdin.write(fig.canvas.buffer_rgba().tobytes())
