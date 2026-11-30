@@ -33,7 +33,9 @@ def escenario(fig, W=1920, H=1080):
 
 def en_pixeles(ax, fig, x, y):
     """Punto de datos de una gráfica -> píxeles del escenario."""
-    fig.canvas.draw_idle() if False else None
+    if not isinstance(x, (int, float, np.floating, np.integer)):  # fechas (pandas / datetime) -> número de matplotlib
+        import matplotlib.dates as mdates
+        x = mdates.date2num(x)
     disp = ax.transData.transform((x, y))
     W, H = fig.get_size_inches() * fig.dpi
     return disp[0] * 1920 / W, disp[1] * 1080 / H

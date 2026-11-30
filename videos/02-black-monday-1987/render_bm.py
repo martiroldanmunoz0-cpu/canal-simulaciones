@@ -44,6 +44,8 @@ class Escena(B.Escena):
         WORDS = json.load(open(os.path.join(HERE, "palabras.json")))
         ws, m = WORDS[sid], []
         for x in ws:
+            if sid == "b10_today" and x["w"].lower().strip(".,") == "break": x = {**x, "w": x["w"].replace("break", "brake")}
+            if m and x["w"][:1] == "&": m[-1] = {**m[-1], "w": m[-1]["w"] + x["w"], "b": x["b"]}; continue
             if m and (x["w"][:1] in ",-" and len(x["w"]) > 1 or x["w"][:1] == "." and x["w"][1:2].isdigit()):
                 m[-1] = {**m[-1], "w": m[-1]["w"] + x["w"], "b": x["b"]}
             else: m.append(dict(x))
@@ -89,7 +91,7 @@ def b01(fig, t, E, fx):
     # cinta de cotizaciones roja que pasa
     for i in range(14):
         x = (i * 180 - t * 240) % (W + 200) - 100
-        st.text(x, 980, ["DOW ▼", "-22.6%", "IBM ▼", "GM ▼", "SELL", "-508"][i % 6], color=RED, fontsize=30, fontfamily=MONO, zorder=50, fontweight="bold")
+        st.text(x, 980, ["DOW -22.6%", "IBM -23%", "SELL", "GM -19%", "SELL", "-508 PTS"][i % 6], color=RED, fontsize=30, fontfamily=MONO, zorder=50, fontweight="bold")
     st.add_patch(mp.Rectangle((0, 950), W, 70, fc="#000", alpha=.45, zorder=49))
     texto_pop(fig, .5, .55, "-22.6%", t, T_226, size=230, color=RED, salida=T_rule - .2)
     texto_pop(fig, .5, .35, "IN ONE DAY", t, T_226 + .5, size=60, color=PAPER, font=MONO, salida=T_rule - .2)
@@ -120,7 +122,7 @@ def b02(fig, t, E, fx):
     ax.add_patch(mp.Rectangle((0, 0), W, 170, fc="#2a1a40", zorder=-9.3))
     for i in range(16):  # pista de baile
         ax.add_patch(mp.Rectangle((i * 120, 0), 120, 170, fc=[NEON, CYAN, GOLD, PURPLE][(i + int(t * 4)) % 4], alpha=.25, zorder=-9.2))
-    ax.add_patch(mp.Circle((W / 2, 980), 60, fc="#c0c6c8", zorder=-9)); ax.text(W / 2, 980, "✦", fontsize=50, color="#fff", ha="center", va="center", zorder=-8.9)
+    ax.add_patch(mp.Circle((1720, 960), 60, fc="#c0c6c8", zorder=-9)); ax.add_patch(mp.Circle((1700, 980), 14, fc="#ffffff", zorder=-8.9))
     velo(ax, .2)
     a2 = chart(fig, (.1, .3, .8, .45))
     i0, v = dj_rango("1986-12-31", "1987-08-31"); up = max(2, int(len(v) * ease_io((t - T_1900) / max(.5, T_2700 - T_1900 + .5))))
@@ -236,7 +238,7 @@ def b05(fig, t, E, fx):
     for i in range(6):  # pantallas del parqué
         x = 80 + i * 300
         ax.add_patch(mp.Rectangle((x, 700), 260, 180, fc="#0a0a0a", ec="#444", lw=4, zorder=-9.5))
-        for j in range(4): ax.text(x + 20, 840 - j * 38, f"{['DOW', 'IBM', 'GE', 'XON'][j]}  ▼{(i * 7 + j * 3 + int(t * 5)) % 19 + 3}", color=RED, fontsize=20, fontfamily=MONO, zorder=-9.4)
+        for j in range(4): ax.text(x + 20, 840 - j * 38, f"{['DOW', 'IBM', 'GE', 'XON'][j]}  -{(i * 7 + j * 3 + int(t * 5)) % 19 + 3}%", color=RED, fontsize=20, fontfamily=MONO, zorder=-9.4)
     velo(ax, .25)
     st = escenario(fig)
     rng = np.random.default_rng(int(t * 20) % 1000)
@@ -320,10 +322,11 @@ def b07(fig, t, E, fx):
         n = int(len(QUOTE) * clamp((t - T_ready + .1) / max(.5, T_trans - T_ready - .2)))
         if n:
             st.add_patch(mp.FancyBboxPatch((520, 860), 1300, 150, boxstyle="round,pad=0,rounding_size=16", fc=PAPER, ec=BG, lw=3, zorder=70))
-            txt = "“" + QUOTE[:n] + ("”" if n == len(QUOTE) else "▌")
+            txt = "“" + QUOTE[:n] + ("”" if n == len(QUOTE) else "|")
             st.text(1170, 935, txt[:46] + ("\n" + txt[46:] if len(txt) > 46 else ""), fontsize=28, color=BG, fontfamily=SERIF, ha="center", va="center", zorder=71)
+    if t > T_trans - .2: st.add_patch(mp.Rectangle((0, 0), W, H, fc="#0b0f1a", alpha=.6 * ease((t - T_trans + .2) / .3), zorder=40))
     texto_pop(fig, .5, .9, "TUESDAY, OCT 20", t, T_tue, size=80, color=PAPER, salida=T_sent - .3)
-    texto_pop(fig, .26, .62, "2 months on the job", t, T_green, size=40, color=GOLD, font=MONO, salida=T_trans - .1)
+    texto_pop(fig, .15, .45, "2 months on the job", t, T_green, size=36, color=GOLD, font=MONO, salida=T_trans - .1)
     texto_pop(fig, .5, .55, "THE MONEY WON'T RUN OUT", t, T_trans, size=88, color=GOLD, salida=T_six - .1, rot=-3)
     if t > T_six - .1:
         texto_pop(fig, .35, .55, "TUE +5.9%", t, T_six, size=96, color=GREEN)
@@ -355,7 +358,7 @@ def b08(fig, t, E, fx):
     if t > T_green:
         x, y = en_pixeles(a2, fig, pd.Timestamp("1987-10-19"), 1738.74); st.text(x, y - 60, "Black Monday", color=RED, fontsize=34, fontfamily=HAND, ha="center", zorder=70)
     texto_pop(fig, .5, .88, "THE TWIST", t, T_twist, size=100, color=PAPER, salida=T_green - .1)
-    texto_pop(fig, .5, .88, "1987 ENDED UP +2.3%", t, T_23, size=100, color=GREEN, rot=-3)
+    texto_pop(fig, .5, .88, "1987 ENDED UP +2.3%", t, T_23, size=100, color=GOLD, rot=-3)
 
 
 def b08_sfx(E):
