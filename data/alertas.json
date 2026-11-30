@@ -12,7 +12,7 @@
    "https://stockmarketwatch.com/indices/dowjones/reports/week-of-november-23-2026",
    "https://wtop.com/world/2026/11/asian-markets-advance-following-last-weeks-rally-on-wall-street"
   ],
-  "estado": "pendiente",
+  "estado": "descartada",
   "detectada": "2026-11-30T19:32:39Z"
  },
  {
@@ -27,7 +27,7 @@
   "fuentes": [
    "https://cnbc.com/2026/11/30/stocks-moving-the-most-today-live-updates.html"
   ],
-  "estado": "pendiente",
+  "estado": "descartada",
   "detectada": "2026-11-30T19:32:39Z"
  },
  {
@@ -43,7 +43,7 @@
    "https://cnbc.com/2026/11/30/stocks-moving-the-most-today-live-updates.html",
    "https://www.stocktitan.net/articles/stock-market-today-live-november-30-2026"
   ],
-  "estado": "pendiente",
+  "estado": "descartada",
   "detectada": "2026-11-30T19:32:39Z"
  }
 ]

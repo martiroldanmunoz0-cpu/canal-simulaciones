@@ -26,7 +26,7 @@ UMBRAL = """The channel (Margin Notes, money for a US audience) has these series
 - Simulated / Run the Numbers: a new official number that changes Americans' money math and is national news
   (Social Security trust fund date or COLA, a surprise Fed decision, inflation or jobs far from expectations,
   record home prices or mortgage rates, a new tax rule).
-Only include events that are truly big and national, with a clear money angle. If nothing meets this bar, return an
+Only include events that are truly big and national, with a clear money angle. The owner rejected as NOT big enough: "best market week in 19 months (S&P +5.6%)", "a $44B tech merger", "a recent IPO up 11% in a day". The bar is higher than that: think historic, shocking, everyone-is-talking-about-it. If nothing meets this bar, return an
 empty list. Do not pad the list."""
 
 SCHEMA = {"type": "object", "properties": {"alertas": {"type": "array", "items": {"type": "object", "properties": {
@@ -77,7 +77,7 @@ def main():
     alertas = leer("alertas.json", []); hechos = leer("videos.json", [])
     añadidas = []
     for a in nuevas:
-        if a["intensidad"] < 7: continue
+        if a["intensidad"] < 8: continue
         if any(parecido(a["titular"], x["titular"]) > .4 or parecido(a["idea_video"], x.get("idea_video")) > .5 for x in alertas): continue
         if any(parecido(a["idea_video"], v["titulo"]) > .5 for v in hechos): continue
         a.update({"id": f"alerta-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M')}-{len(añadidas) + 1}", "estado": "pendiente", "detectada": ahora()})

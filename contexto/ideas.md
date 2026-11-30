@@ -60,3 +60,5 @@
 - NO solo mercado: el vigía cubre TODAS las series (Why It Moved, Paper Trail, The Fine Print, Algorithms Decoded,
   Future Patents, Simulated/Run the Numbers). Cada alerta indica su serie.
 - Usuario eligió la prueba 2 (decorado distinto por escena) para rehacer el vídeo 1 entero.
+
+- 30-11: rechazó las 3 primeras alertas (mejor semana del S&P en 19 meses, CrowdStrike-Zscaler 44.000 M$, Anthropic +11 %). Listón más alto: intensidad >= 8 y solo noticias históricas o impactantes.
