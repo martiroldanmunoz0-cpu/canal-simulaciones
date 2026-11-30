@@ -62,3 +62,5 @@
 - Usuario eligió la prueba 2 (decorado distinto por escena) para rehacer el vídeo 1 entero.
 
 - 30-11: rechazó las 3 primeras alertas (mejor semana del S&P en 19 meses, CrowdStrike-Zscaler 44.000 M$, Anthropic +11 %). Listón más alto: intensidad >= 8 y solo noticias históricas o impactantes.
+
+- 30-11: YouTube se configura DESDE CERO (proyecto de Google propio `margin-notes`), sin reutilizar nada de Curiosidario. Pasos en CONFIGURACION.md.
