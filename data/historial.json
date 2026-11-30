@@ -68,5 +68,12 @@
   "titulo": "I Simulated 10,000 Americans Investing $100 a Month",
   "decision": "subido y programado",
   "nota": "2026-11-30T22:00:00Z"
+ },
+ {
+  "fecha": "2026-11-30T22:44:56Z",
+  "id": "03-press-buy",
+  "titulo": "What Really Happens When You Press 'Buy'",
+  "decision": "crear",
+  "nota": "idea del usuario"
  }
 ]

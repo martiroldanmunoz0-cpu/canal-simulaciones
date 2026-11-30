@@ -120,5 +120,20 @@
    "dow jones",
    "shorts"
   ]
+ },
+ {
+  "id": "03-press-buy",
+  "titulo": "What Really Happens When You Press 'Buy'",
+  "serie": "Algorithms Decoded",
+  "tema": "how-trading-works",
+  "estado": "en_marcha",
+  "pasos": {
+   "datos": false,
+   "guion": false,
+   "voz": false
+  },
+  "paso_actual": "Investigando y verificando datos",
+  "creado": "2026-11-30T22:44:56Z",
+  "actualizado": "2026-11-30T22:44:56Z"
  }
 ]
