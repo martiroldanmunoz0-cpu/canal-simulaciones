@@ -11,3 +11,11 @@
 - **2026-11-30** Nombre propuesto: **Margin Notes** (margen de beneficio + billetes "notes" + notas al margen de documentos). Eslogan: "money, read between the lines". Marca en `marca/` (perfil 800x800, banner 2560x1440). Colores: verde #12261C, papel #F3EBDD, rojo #C8372D.
 - **2026-11-30** Personajes: formas simples con personalidad (no muñecos tradicionales). Elenco en `marca/personajes/elenco.png`: narrador Margin (lápiz rojo), The Steady, The Panicker, The Lucky One, The Late Starter, The Fine-Print Reader, The Corporation, y objetos con cara (contrato, crash, compound interest, algoritmo, pila de cash). Animados con código e interactuando con las gráficas.
 - **2026-11-30** Voz: la del audio del usuario (`marca/voz/voz_referencia.mp3`, generada por él con IA, no es una persona real). Plan: clonarla con Chatterbox (open source, licencia MIT, permite uso comercial). Pendiente de permiso para descargar el modelo.
+
+## Shorts (30-nov-2026, aprobado por el usuario: "con los shorts nos conozcan")
+- Objetivo de los Shorts: que nos descubran. Los vídeos largos siguen siendo el centro.
+- 2-3 Shorts por vídeo largo, vertical 1080x1920 renderizado aposta (nunca recorte), 30-50 s, voz nueva con frases propias.
+- Cierre fijo: "The full story is on the channel" + Margin señalando.
+- En data/videos.json: `tipo: "short"`, `de: <id del largo>`, tema propio. La anti-repetición ignora la relación Short↔largo.
+- Franjas Shorts (hipótesis): mié/vie/dom 12:00 ET (`franjas_shorts` en config.json). Un Short nunca sale antes que su largo.
+- Código: videos/<largo>/shorts/render_shorts.py (escenas nuevas por Short, subtítulos de 3 palabras en zona segura).
