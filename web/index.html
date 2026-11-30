@@ -110,6 +110,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
 .prob b{display:block}.prob .fix{font-size:13px;background:rgba(127,199,154,.08);border-radius:10px;padding:8px 10px;margin-top:6px;white-space:pre-line}
 .idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .idea b{font-family:var(--serif);font-weight:400;font-size:19px}
+.vchip.click{cursor:pointer}.vchip.click:hover{filter:brightness(1.2)}.row.click{cursor:pointer}.row.click:hover{border-color:var(--muted)}
 .slogan{font-family:var(--hand);color:var(--accent);font-size:17px}
 </style>
 </head>
@@ -236,6 +237,20 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
   <div class="actions"><button class="btn no" id="dc-cancel" type="button">Cancelar</button><button class="btn main" id="dc-ok" type="button">Descartar</button></div>
 </dialog>
 
+<dialog id="dlg-move">
+  <h3 style="margin-top:0">Cambiar día y hora</h3>
+  <p id="mv-title" style="font-weight:700;margin:0 0 4px"></p>
+  <p id="mv-now" class="hint" style="margin:0 0 12px"></p>
+  <div class="inline"><input type="date" id="mv-date" style="flex:1" aria-label="Día"><input type="time" id="mv-time" step="300" style="width:130px" aria-label="Hora"></div>
+  <p class="hint" style="margin-top:8px">Hora de EE. UU. (Nueva York). <span id="mv-es"></span> Se cambia también en YouTube (1–2 minutos).</p>
+  <p id="mv-warn" style="color:var(--gold);font-size:14px;margin:6px 0"></p>
+  <div class="actions"><button class="btn no" id="mv-cancel" type="button">Cancelar</button><button class="btn main" id="mv-save" type="button">Guardar</button></div>
+  <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px">
+    <button class="btn no" id="mv-del" type="button" style="color:var(--bad);border-color:var(--bad);width:100%">Eliminar este vídeo</button>
+    <p class="hint" style="margin:6px 0 0">Se borra de YouTube y del calendario, y su hueco queda libre. No se puede deshacer.</p>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -246,7 +261,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
   const REPO = host.endsWith(".github.io") ? (location.pathname.split("/")[1] || "canal-simulaciones") : "canal-simulaciones";
   const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
   const TZ = "America/New_York", TZ_ES = "Europe/Madrid";
-  const WF = {ideas: "ideas.yml", decidir: "decidir.yml", comprobar: "comprobar_canal.yml"};
+  const WF = {ideas: "ideas.yml", decidir: "decidir.yml", comprobar: "comprobar_canal.yml", mover: "mover.yml"};
   const STEPS = [["datos","Datos"],["guion","Guion"],["escenas","Escenas"],["voz","Voz"],["montaje","Montaje"],["revision","Listo"]];
   const REASONS = ["Gancho flojo","Tema aburrido","Datos dudosos","Voz rara","Escenas feas","Personajes repetidos","Demasiado largo","No encaja en el canal","Miniatura fea"];
   const $ = (s, el = document) => el.querySelector(s);
@@ -393,7 +408,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
   function chips(day) { return byEstado("aprobado", "programado", "publicado").filter(v => (v.publicado_en || v.programado_para) && dayKey(whenOf(v)) === day)
       .sort((a, b) => whenOf(a) - whenOf(b)).map(v => { const w = whenOf(v), past = v.estado === "publicado" || w < new Date();
         const yt = v.youtube_id ? `https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube_id)}` : "";
-        return `<${yt ? `a href="${esc(yt)}" target="_blank" rel="noopener" style="text-decoration:none"` : "div"} class="vchip ${past ? "past" : ""}" title="${esc(v.titulo)}">${usEs(w)}<span>${esc(v.titulo)}</span></${yt ? "a" : "div"}>`; }).join(""); }
+        const movible = v.estado !== "publicado" && !past;
+        return `<button type="button" class="vchip click ${past ? "past" : ""}" data-mv="${esc(v.id)}" title="${esc(v.titulo)}${movible ? " · pulsa para cambiar o eliminar" : ""}">${usEs(w)}<span>${esc(v.titulo)}</span></button>`; }).join(""); }
   function renderCalendar() {
     document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.v === calView));
     const slotDow = new Set((config.franjas || []).map(f => DOW[f.dia])), today = dayKey(new Date());
@@ -426,7 +442,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
   function renderProgramados() {
     const list = byEstado("aprobado", "programado").sort((a, b) => whenOf(a) - whenOf(b)), el = $("#prog-list");
     if (!list.length) { el.innerHTML = `<div class="empty">No hay vídeos programados.</div>`; return; }
-    el.innerHTML = `<div class="list">${list.map(v => { const w = whenOf(v); return `<div class="row"><div class="when">${isNaN(w) ? "—" : new Intl.DateTimeFormat("es-ES", {timeZone: TZ, day: "numeric", month: "short"}).format(w)}<small>${isNaN(w) ? "" : hhmm(w, TZ) + " US · " + hhmm(w, TZ_ES) + " ES"}</small></div>
+    el.innerHTML = `<div class="list">${list.map(v => { const w = whenOf(v); return `<div class="row click" data-mv="${esc(v.id)}" title="Pulsa para cambiar día y hora o eliminar"><div class="when">${isNaN(w) ? "—" : new Intl.DateTimeFormat("es-ES", {timeZone: TZ, day: "numeric", month: "short"}).format(w)}<small>${isNaN(w) ? "" : hhmm(w, TZ) + " US · " + hhmm(w, TZ_ES) + " ES"}</small></div>
       <div class="what"><b>${esc(v.titulo)}</b><span class="pill ${v.estado === "programado" ? "ok" : "wait"}">${v.estado === "programado" ? "En YouTube" : "Subiendo…"}</span><span class="pill serie">${esc(v.serie || "")}</span></div></div>`; }).join("")}</div>`;
   }
 
@@ -475,6 +491,41 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
       + problemas.map(p => `<div class="prob ${p.resuelto ? "closed" : "open"}"><b>${esc(p.titulo)}</b><span class="meta">${esc(fmtShort(new Date(p.fecha)))}</span>${p.detalle ? `<div class="meta">${esc(p.detalle)}</div>` : ""}${p.solucion ? `<div class="fix">${esc(p.solucion)}</div>` : ""}</div>`).join(""))
       || `<div class="empty">Sin problemas.</div>`;
   }
+
+  // ---------- Cambiar fecha / eliminar ----------
+  const etParts = d => Object.fromEntries(new Intl.DateTimeFormat("en-CA", {timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false}).formatToParts(d).map(p => [p.type, p.value]));
+  let mvVideo = null;
+  function mvPreview() {
+    const d = $("#mv-date").value, t = $("#mv-time").value; if (!d || !t) { $("#mv-es").textContent = ""; return null; }
+    const [y, m, dd] = d.split("-").map(Number), [hh, mm] = t.split(":").map(Number), when = etDate(y, m - 1, dd, hh, mm);
+    $("#mv-es").textContent = `En España: ${new Intl.DateTimeFormat("es-ES", {timeZone: TZ_ES, weekday: "long", day: "numeric", hour: "2-digit", minute: "2-digit"}).format(when)}.`;
+    const choca = byEstado("aprobado", "programado").some(o => o.id !== mvVideo.id && o.programado_para && Math.abs(new Date(o.programado_para) - when) < 2 * 3600e3);
+    $("#mv-warn").textContent = when <= new Date() ? "Esa hora ya ha pasado." : choca ? "Ojo: hay otro vídeo a menos de 2 horas." : "";
+    return when;
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-mv]"); if (!el) return;
+    const v = videos.find(x => x.id === el.dataset.mv); if (!v) return;
+    const yt = v.youtube_id ? `https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube_id)}` : "";
+    if (v.estado === "publicado" || whenOf(v) < new Date()) { if (yt) window.open(yt, "_blank", "noopener"); return; }
+    mvVideo = v; const w = whenOf(v), p = etParts(w);
+    $("#mv-title").textContent = v.titulo;
+    $("#mv-now").innerHTML = `Ahora: ${esc(fmtDay(w))} · ${usEs(w)}` + (yt ? ` · <a href="${esc(yt)}" target="_blank" rel="noopener">ver en YouTube</a>` : "");
+    $("#mv-date").value = `${p.year}-${p.month}-${p.day}`; $("#mv-time").value = `${p.hour === "24" ? "00" : p.hour}:${p.minute}`;
+    mvPreview(); $("#dlg-move").showModal();
+  });
+  $("#mv-date").oninput = $("#mv-time").oninput = mvPreview;
+  $("#mv-cancel").onclick = () => $("#dlg-move").close();
+  $("#mv-save").onclick = async () => {
+    if (needToken()) return; const when = mvPreview(); if (!when || when <= new Date()) { toast("Elige una fecha futura", true); return; }
+    try { await dispatch(WF.mover, {id: mvVideo.id, accion: "reprogramar", fecha: when.toISOString().replace(/\.\d{3}Z$/, "Z")});
+      $("#dlg-move").close(); toast("✓ Cambiando la fecha (también en YouTube). Tarda 1–2 minutos."); setTimeout(loadAll, 90000); }
+    catch (err) { toast("No se pudo: " + err.message, true); } };
+  $("#mv-del").onclick = async () => {
+    if (needToken() || !confirm(`¿Eliminar «${mvVideo.titulo}»?\n\nSe borra de YouTube y del calendario. No se puede deshacer.`)) return;
+    try { await dispatch(WF.mover, {id: mvVideo.id, accion: "eliminar", fecha: ""});
+      $("#dlg-move").close(); toast("Eliminando de YouTube y del calendario…"); setTimeout(loadAll, 90000); }
+    catch (err) { toast("No se pudo: " + err.message, true); } };
 
   // ---------- Saldo de Claude ----------
   async function loadSaldo() {

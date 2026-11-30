@@ -22,7 +22,8 @@ Todo con la cuenta de Google dueña del canal Margin Notes.
    - Audience → **Publish app** (En producción). Si se queda en Prueba, el permiso caduca cada 7 días.
 4. <https://console.cloud.google.com/auth/clients> → Create client → **Aplicación web**, redirect URI `https://developers.google.com/oauthplayground` → copiar ID y secreto.
 5. <https://developers.google.com/oauthplayground> → ⚙️ Use your own OAuth credentials → scopes
-   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly` → Authorize APIs →
+   `https://www.googleapis.com/auth/youtube`
+   (permiso completo: subir, cambiar fecha, eliminar y leer el canal) → Authorize APIs →
    canal **Margin Notes** → (Avanzado → Ir a…) → Exchange authorization code for tokens → copiar **Refresh token**.
 6. Secretos en GitHub (Settings → Secrets and variables → Actions): `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
 7. Probar: panel → ↻ Comprobar YouTube. Sin nada en Problemas = funciona.

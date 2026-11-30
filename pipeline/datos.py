@@ -63,7 +63,7 @@ def repeticiones(titulo, tema, excluir_id=None):
     """Lo ya publicado, programado, aprobado o en marcha en el panel, más todo lo que hay en el canal de YouTube."""
     out = []
     for v in leer("videos.json", []):
-        if v.get("id") == excluir_id or v.get("estado") in ("descartado",):
+        if v.get("id") == excluir_id or v.get("estado") in ("descartado", "eliminado"):
             continue
         if tema and v.get("tema") == tema:
             out.append(f'"{v["titulo"]}" (mismo tema)')
