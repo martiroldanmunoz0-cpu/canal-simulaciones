@@ -139,7 +139,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
 
   <section id="bomba">
     <h2>🚨 Noticias bomba</h2>
-    <p class="hint">Claude vigila el mercado dos veces al día (apertura y cierre de Wall Street). Cuando pasa algo muy grande, aparece aquí y te llega un aviso. Tú decides si se hace vídeo: los de actualidad tienen prisa, cuanto antes salgan, mejor.</p>
+    <p class="hint">Claude vigila dos veces al día las noticias de todas las series del canal: bolsa, quiebras, cambios de comisiones y contratos, algoritmos, patentes y cifras oficiales. Cuando pasa algo muy grande, aparece aquí y te llega un aviso. Tú decides si se hace vídeo: los de actualidad tienen prisa, cuanto antes salgan, mejor.</p>
     <div class="list" id="bomba-list"></div>
   </section>
 
@@ -325,7 +325,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
     const tab = $('nav button[data-t="bomba"]'), n = $("#n-bomba");
     tab.hidden = !list.length; n.textContent = list.length; n.hidden = !list.length;
     $("#bomba-list").innerHTML = list.map(a => `<div class="idea" style="border-left:4px solid var(--accent)">
-      <div><span class="pill bad">intensidad ${esc(a.intensidad)}/10</span><span class="pill">${esc(a.fecha)}</span></div>
+      <div><span class="pill serie">${esc(a.serie || "")}</span><span class="pill bad">intensidad ${esc(a.intensidad)}/10</span><span class="pill">${esc(a.fecha)}</span></div>
       <b>${esc(a.titular)}</b><div>${esc(a.que_paso)}</div><div class="meta"><b style="font-family:inherit;font-size:13px">Por qué importa:</b> ${esc(a.por_que_importa)}</div>
       <div class="meta">Vídeo: <b style="font-family:inherit;font-size:14px;color:var(--gold)">${esc(a.idea_video)}</b></div>
       <div class="meta">${(a.fuentes || []).slice(0, 3).map(u => safe(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">fuente</a>` : "").join(" · ")}</div>

@@ -37,7 +37,7 @@ def main():
         else:
             n = max([int(v["id"][:2]) for v in videos if re.match(r"^\d\d-", v["id"])] + [0]) + 1
             vid = f"{n:02d}-{slug(al['idea_video'])}"
-            videos.append({"id": vid, "titulo": al["idea_video"], "serie": "Why It Moved", "tema": slug(al["idea_video"]),
+            videos.append({"id": vid, "titulo": al["idea_video"], "serie": al.get("serie", "Why It Moved"), "tema": slug(al["idea_video"]),
                            "estado": "en_marcha", "pasos": {}, "urgente": True, "alerta": al,
                            "paso_actual": "URGENTE (noticia bomba): esperando a Claude («haz los vídeos en marcha»)",
                            "creado": ahora(), "actualizado": ahora()})

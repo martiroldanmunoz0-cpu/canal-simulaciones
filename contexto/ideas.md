@@ -57,4 +57,6 @@
 - Si sale una noticia MUY grande (p. ej. Nvidia +80 %), Claude avisa ANTES de nada: «noticia bomba», la noticia,
   y el usuario decide si se hace vídeo. Hecho: vigía `alertas.yml` (lun-vie 14:45 y 21:15 UTC) + pestaña
   «🚨 Noticias bomba» en el panel + issue de GitHub (aviso al móvil) + regla en CLAUDE.md de avisar al empezar.
+- NO solo mercado: el vigía cubre TODAS las series (Why It Moved, Paper Trail, The Fine Print, Algorithms Decoded,
+  Future Patents, Simulated/Run the Numbers). Cada alerta indica su serie.
 - Usuario eligió la prueba 2 (decorado distinto por escena) para rehacer el vídeo 1 entero.
