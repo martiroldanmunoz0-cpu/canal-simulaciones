@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2018">
+<title>Margin Notes · Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@600&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0f2018;--card:#142a1f;--card2:#1b3528;--line:#26432f;--text:#F3EBDD;--muted:#8fae9c;
+  --accent:#E0493D;--accent-ink:#fff;--gold:#E9C46A;--ok:#7FC79A;--bad:#ff7a6e;--info:#8FC1E3;
+  --serif:"DM Serif Display",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--hand:"Caveat",cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--gold)}
+button,input,textarea,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:rgba(15,32,24,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{width:36px;height:36px;border-radius:50%;background:#F3EBDD;color:#12261C;display:grid;place-items:center;font-family:var(--serif);font-size:22px;border-bottom:3px solid var(--accent)}
+.top h1{font-family:var(--serif);font-weight:400;font-size:20px;margin:0;flex:1;line-height:1.1}
+.top h1 small{display:block;color:var(--muted);font-family:system-ui,sans-serif;font-size:12px}
+.saldo{display:flex;flex-direction:column;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:3px 9px;cursor:pointer;line-height:1.15}
+.saldo i{font-style:normal;font-size:10px;color:var(--muted)}.saldo b{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.saldo.low b{color:var(--bad)}.saldo.none b{color:var(--gold);font-weight:600;font-size:11px}
+.iconbtn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer}
+.iconbtn:hover{border-color:var(--muted)}
+nav{max-width:1100px;margin:auto;display:flex;gap:4px;padding:0 12px 8px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:0 0 auto;background:none;border:0;border-radius:999px;padding:7px 14px;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--card2);color:var(--text)}
+nav .n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--gold);color:#12261C;font-size:12px;font-weight:700;text-align:center}
+nav .n[hidden]{display:none}nav .n.bad{background:var(--accent);color:#fff}
+main{max-width:1100px;margin:auto;padding:16px 16px 80px}
+section{display:none}section.on{display:block}
+h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:4px 0 8px}
+h3{font-size:14px;color:var(--muted);font-weight:600;margin:22px 0 8px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px;max-width:72ch}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.vcard video,.vcard img.thumb{width:100%;aspect-ratio:16/9;background:#000;display:block;object-fit:contain}
+.vbody{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vbody h4{margin:0;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:13px}
+.qa{font-size:13px;border-radius:10px;padding:6px 10px}
+.qa.ok{background:rgba(127,199,154,.1);color:var(--ok)}.qa.warn{background:rgba(224,73,61,.12);color:var(--bad)}
+details{font-size:14px;color:#d9d3c6}details summary{cursor:pointer;color:var(--muted)}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.btn{flex:1;border:0;border-radius:12px;padding:11px 12px;font-weight:700;cursor:pointer}
+.btn.yes{background:var(--ok);color:#0b2416}.btn.no{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn.main{background:var(--accent);color:var(--accent-ink)}.btn:disabled{opacity:.5;cursor:default}
+.decided{font-size:13px;font-weight:700;padding:8px 10px;border-radius:10px;text-align:center}
+.decided.yes{background:rgba(127,199,154,.12);color:var(--ok)}.decided.no{background:rgba(224,73,61,.1);color:var(--bad)}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.row .when{min-width:70px;text-align:center;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.row .when small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.row .what{flex:1;min-width:0}.row .what b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;background:var(--card2);color:var(--muted);margin-right:6px}
+.pill.ok{color:var(--ok)}.pill.bad{color:var(--bad)}.pill.run{color:var(--info)}.pill.wait{color:var(--gold)}.pill.serie{color:var(--gold);border:1px solid rgba(233,196,106,.35)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
+.step{font-size:10.5px;text-align:center;color:var(--muted);font-family:var(--mono)}
+.step::before{content:"";display:block;height:6px;border-radius:3px;background:var(--card2);margin-bottom:3px}
+.step.done::before{background:var(--ok)}.step.now{color:var(--gold)}.step.now::before{background:var(--gold);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.step.now::before{animation:none}}
+.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px}
+.form h3{margin:0;color:var(--text);font-size:17px;font-family:var(--serif);font-weight:400}
+.form p{margin:0;color:var(--muted);font-size:14px}
+textarea,input[type=text],input[type=password],input[type=date],input[type=time],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:90px;resize:vertical}
+.inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.inline select{width:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:20;max-width:90vw;display:none}
+.toast.bad{border-color:var(--bad)}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:520px;width:calc(100vw - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size:14px;color:#d9d3c6}
+.banner{background:rgba(233,196,106,.08);border:1px solid rgba(233,196,106,.3);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.banner button{background:none;border:0;color:var(--gold);text-decoration:underline;cursor:pointer;padding:0}
+.loading{color:var(--muted);font-size:14px}
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cal-head h3{flex:1;margin:0;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--text)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow{font-size:11px;color:var(--muted);text-align:center;padding:2px 0}
+.cal .d{min-height:74px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px;display:flex;flex-direction:column;gap:3px;overflow:hidden;min-width:0}
+.cal .d.out{opacity:.35}.cal .d.today{border-color:var(--gold)}
+.cal .d.slot{background:repeating-linear-gradient(-45deg,var(--card) 0 8px,#17301f 8px 16px)}
+.cal .d .num{font-size:12px;color:var(--muted)}.cal .d.today .num{color:var(--gold);font-weight:700}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:10px}
+.seg button{background:none;border:0;border-radius:999px;padding:6px 14px;color:var(--muted);cursor:pointer}.seg button.on{background:var(--card2);color:var(--text)}
+.week{display:flex;flex-direction:column;gap:6px}
+.wday{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;gap:10px;align-items:flex-start}
+.wday.today{border-color:var(--gold)}
+.wday .dn{min-width:52px;text-align:center;color:var(--muted);font-size:12px;line-height:1.2;padding-top:4px}
+.wday .dn b{display:block;font-size:20px;color:var(--text)}.wday.today .dn b{color:var(--gold)}
+.wday .its{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.wday .none{color:var(--muted);font-size:13px;padding-top:8px}
+.vchip{display:flex;gap:6px;align-items:center;width:100%;text-align:left;border:0;border-radius:8px;padding:6px 9px;background:rgba(233,196,106,.14);color:#f6e3b3;font-size:13px;min-width:0}
+.vchip b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}.vchip b small{font-weight:400;opacity:.7}
+.vchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.vchip.past{background:rgba(127,199,154,.13);color:var(--ok)}
+.cal .vchip{font-size:11px;padding:2px 5px;gap:4px;border-radius:6px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:10px 0;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:rgba(233,196,106,.6)}
+.legend span.p::before{background:rgba(127,199,154,.6)}.legend span.s::before{background:repeating-linear-gradient(-45deg,var(--card) 0 3px,#2c5038 3px 6px)}
+@media(min-width:700px){.cal .d{min-height:96px}}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.prob.open{border-left:4px solid var(--bad)}.prob.closed{border-left:4px solid var(--ok)}
+.prob b{display:block}.prob .fix{font-size:13px;background:rgba(127,199,154,.08);border-radius:10px;padding:8px 10px;margin-top:6px;white-space:pre-line}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.idea b{font-family:var(--serif);font-weight:400;font-size:19px}
+.slogan{font-family:var(--hand);color:var(--accent);font-size:17px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo" aria-hidden="true">M</div>
+    <h1>Margin Notes<small id="sub">Panel del canal</small></h1>
+    <button class="saldo" id="saldo" title="Saldo de la API de Claude"><i>Claude</i><b>…</b></button>
+    <button class="iconbtn" id="refresh" title="Actualizar" aria-label="Actualizar">↻</button>
+    <button class="iconbtn" id="settings" title="Ajustes" aria-label="Ajustes">⚙︎</button>
+  </div>
+  <nav id="tabs">
+    <button data-t="revisar" hidden>Revisar<span class="n" id="n-revisar" hidden></span></button>
+    <button data-t="calendario" class="on">Calendario</button>
+    <button data-t="programados">Programados</button>
+    <button data-t="marcha">En marcha<span class="n" id="n-marcha" hidden></span></button>
+    <button data-t="crear">Crear vídeos</button>
+    <button data-t="historial">Historial</button>
+    <button data-t="problemas">Problemas<span class="n bad" id="n-problemas" hidden></span></button>
+  </nav>
+</header>
+
+<main>
+  <div class="banner" id="notoken" hidden>Para aprobar vídeos o pedir vídeos nuevos desde aquí, conecta tu cuenta una vez: <button id="notoken-btn">configurar</button>.</div>
+
+  <section id="revisar">
+    <h2>Vídeos para revisar</h2>
+    <p class="hint">Mira cada vídeo y decide. Los que publiques se suben solos a YouTube en la siguiente franja libre del calendario. Antes de subir se comprueba que no repiten tema con nada ya publicado.</p>
+    <div id="revisar-list"><p class="loading">Cargando…</p></div>
+  </section>
+
+  <section id="calendario" class="on">
+    <div class="cal-head"><button class="iconbtn" id="cal-prev" aria-label="Anterior">‹</button><h3 id="cal-title"></h3><button class="iconbtn" id="cal-next" aria-label="Siguiente">›</button><button class="iconbtn" id="cal-today">Hoy</button></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="seg"><button data-v="semana">Semana</button><button data-v="mes">Mes</button></div>
+    <button class="iconbtn" id="cal-sync" style="margin-bottom:10px">↻ Comprobar YouTube</button></div>
+    <div id="cal-body"></div>
+    <div class="legend"><span>Programado</span><span class="p">Publicado</span><span class="s">Día con franja de subida</span></div>
+    <p class="hint" id="horario-txt"></p>
+  </section>
+
+  <section id="programados">
+    <h2>Calendario de publicación</h2>
+    <p class="hint">Hora de EE. UU. (Nueva York, US) y al lado la de España (ES). Se publican solos a esa hora.</p>
+    <div id="prog-list"><p class="loading">Cargando…</p></div>
+  </section>
+
+  <section id="marcha">
+    <h2>Generándose ahora</h2>
+    <p class="hint">Vídeos que Claude está creando: datos reales, guion, escenas y personajes a medida, voz y montaje. Cuando terminan pasan a Revisar.</p>
+    <div id="runs"></div>
+    <div id="marcha-list"><p class="loading">Cargando…</p></div>
+  </section>
+
+  <section id="crear">
+    <h2>Crear vídeos</h2>
+    <form class="form" id="f-ideas">
+      <h3>Pedir ideas</h3>
+      <p>Claude propone ideas nuevas para el canal. Cada idea se compara con todo lo publicado, programado y en marcha para no repetir tema. Luego eliges cuáles se hacen.</p>
+      <input type="text" name="tema" placeholder="Tema (opcional): seguros, hipotecas, quiebras famosas…">
+      <div class="inline">
+        <label for="iserie">Serie</label>
+        <select name="serie" id="iserie"><option value="">Cualquiera</option><option>Simulated</option><option>The Fine Print</option><option>Paper Trail</option><option>Run the Numbers</option><option>Future Patents</option><option>Algorithms Decoded</option></select>
+        <label for="icant">Ideas</label>
+        <select name="cantidad" id="icant"><option>3</option><option selected>5</option><option>8</option></select>
+        <button class="btn main" type="submit" style="flex:0 0 auto">Proponer ideas</button>
+      </div>
+    </form>
+    <h3>Ideas propuestas</h3>
+    <div class="list" id="ideas-list"><p class="loading">Cargando…</p></div>
+    <p class="hint" style="margin-top:14px">Al pulsar <b>Crear</b>, la idea pasa a <b>En marcha</b>. Las escenas, personajes y simulación se diseñan a medida para cada guion: dile a Claude <b>«haz los vídeos en marcha»</b>.</p>
+  </section>
+
+  <section id="historial">
+    <h2>Historial</h2>
+    <p class="hint">Todo lo que se ha decidido en el panel.</p>
+    <div class="list" id="hist-list"><p class="loading">Cargando…</p></div>
+  </section>
+
+  <section id="problemas">
+    <h2>Problemas</h2>
+    <p class="hint">Aquí aparecen solos los vídeos con avisos y las automatizaciones que fallan. Cuando haya alguno, dile a Claude: <b>«revisa los problemas»</b>.</p>
+    <div class="list" id="prob-list"><p class="loading">Cargando…</p></div>
+  </section>
+</main>
+<footer style="max-width:1100px;margin:24px auto 32px;padding:12px 16px;font-size:13px;color:var(--muted);text-align:center;border-top:1px solid var(--line)">
+  <span class="slogan">money, read between the lines</span><br>
+  Margin Notes Publisher · uses <b>YouTube</b> API Services ·
+  <a href="../PRIVACIDAD.md" id="lnk-priv" target="_blank" rel="noopener">Privacy Policy</a> ·
+  <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> ·
+  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>
+</footer>
+
+<dialog id="dlg">
+  <h3 style="margin-top:0">Conectar con GitHub</h3>
+  <p style="font-size:14px;color:var(--muted)">Ver el panel no necesita nada. Para aprobar vídeos y pedir ideas desde aquí, crea una llave de acceso (solo una vez por dispositivo; se guarda únicamente en este navegador):</p>
+  <ol>
+    <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">esta página de GitHub</a>.</li>
+    <li><b>Token name</b>: panel-margin-notes. <b>Expiration</b>: 1 año.</li>
+    <li><b>Repository access</b>: <i>Only select repositories</i> → <span id="repo-name"></span>.</li>
+    <li><b>Permissions → Repository permissions</b>: <i>Actions</i> = Read and write, <i>Contents</i> = Read and write.</li>
+    <li>Pulsa <b>Generate token</b>, cópialo y pégalo aquí.</li>
+  </ol>
+  <input type="password" id="tok" placeholder="github_pat_…" autocomplete="off" aria-label="Llave de GitHub">
+  <p id="tok-status" style="font-size:13px;color:var(--muted)"></p>
+  <div class="actions"><button class="btn no" id="tok-del" type="button">Quitar</button><button class="btn main" id="tok-save" type="button">Guardar</button></div>
+  <div class="actions"><button class="btn no" id="dlg-close" type="button">Cerrar</button></div>
+</dialog>
+
+<dialog id="dlg-discard">
+  <h3 style="margin-top:0" id="dc-head">¿Por qué lo descartas?</h3>
+  <p id="dc-title" style="font-weight:700;margin:0"></p>
+  <p class="hint" style="margin:6px 0 0" id="dc-hint">Marca lo que no te ha gustado: Claude lo tendrá en cuenta en los próximos vídeos.</p>
+  <div class="inline" id="dc-reasons" style="margin:10px 0"></div>
+  <textarea id="dc-text" placeholder="Algo más (opcional)" style="min-height:70px" aria-label="Comentario"></textarea>
+  <div class="actions"><button class="btn no" id="dc-cancel" type="button">Cancelar</button><button class="btn main" id="dc-ok" type="button">Descartar</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  // ---------- Config ----------
+  const host = location.hostname;
+  const OWNER = host.endsWith(".github.io") ? host.split(".")[0] : "martiroldanmunoz0-cpu";
+  const REPO = host.endsWith(".github.io") ? (location.pathname.split("/")[1] || "canal-simulaciones") : "canal-simulaciones";
+  const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+  const TZ = "America/New_York", TZ_ES = "Europe/Madrid";
+  const WF = {ideas: "ideas.yml", decidir: "decidir.yml", comprobar: "comprobar_canal.yml"};
+  const STEPS = [["datos","Datos"],["guion","Guion"],["escenas","Escenas"],["voz","Voz"],["montaje","Montaje"],["revision","Listo"]];
+  const REASONS = ["Gancho flojo","Tema aburrido","Datos dudosos","Voz rara","Escenas feas","Personajes repetidos","Demasiado largo","No encaja en el canal","Miniatura fea"];
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safe = u => (typeof u === "string" && (/^https:\/\//.test(u) || /^[\w./-]+$/.test(u))) ? u : "";
+  const store = { get(k){ try { return localStorage.getItem(k) || ""; } catch { return ""; } }, set(k, v){ try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} } };
+  let token = store.get("gh_token");
+  $("#repo-name").textContent = `${OWNER}/${REPO}`;
+  $("#lnk-priv").href = `https://github.com/${OWNER}/${REPO}/blob/main/PRIVACIDAD.md`;
+
+  function toast(msg, bad = false) { const t = $("#toast"); t.textContent = msg; t.className = "toast" + (bad ? " bad" : ""); t.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = "none", 4500); }
+  async function gh(path, opts = {}) {
+    const headers = {"Accept": "application/vnd.github+json", ...(opts.headers || {})};
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const url = path.startsWith("http") ? path : API + path;
+    let r = await fetch(url, {...opts, headers, cache: "no-store"});
+    if (r.status === 401 && token && (!opts.method || opts.method === "GET")) { delete headers.Authorization; r = await fetch(url, {...opts, headers, cache: "no-store"}); }
+    if (!r.ok) { let m = `${r.status}`; try { m += " " + ((await r.json()).message || ""); } catch {} throw new Error(m); }
+    return r.status === 204 ? null : r.json();
+  }
+  async function ghFile(path) { try { return await gh(`/contents/${path}`, {headers: {Accept: "application/vnd.github.raw+json"}}); } catch { return null; } }
+  async function dispatch(wf, inputs) { return gh(`/actions/workflows/${wf}/dispatches`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ref: "main", inputs})}); }
+  const hhmm = (d, tz) => new Intl.DateTimeFormat("es-ES", {timeZone: tz, hour: "2-digit", minute: "2-digit"}).format(d);
+  const usEs = d => `<b>${hhmm(d, TZ)} <small>US</small> · ${hhmm(d, TZ_ES)} <small>ES</small></b>`;
+  const dayKey = d => new Intl.DateTimeFormat("en-CA", {timeZone: TZ}).format(d);
+  const fmtDay = d => new Intl.DateTimeFormat("es-ES", {timeZone: TZ, weekday: "long", day: "numeric", month: "long"}).format(d);
+  const fmtShort = d => new Intl.DateTimeFormat("es-ES", {timeZone: TZ_ES, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}).format(d);
+  function needToken() { if (!token) { openSettings(); return true; } return false; }
+  function rel(iso) { if (!iso) return ""; const m = Math.round((Date.now() - new Date(iso)) / 60000), r = new Intl.RelativeTimeFormat("es", {numeric: "auto"});
+    return m < 60 ? r.format(-m, "minute") : m < 1440 ? r.format(-Math.round(m / 60), "hour") : r.format(-Math.round(m / 1440), "day"); }
+
+  // ---------- Pestañas ----------
+  function show(t) {
+    document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+    document.querySelectorAll("main section").forEach(s => s.classList.toggle("on", s.id === t));
+    store.set("tab", t);
+  }
+  $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.t); });
+
+  // ---------- Datos ----------
+  let videos = [], config = {}, ideas = [], historial = [], problemas = [], files = {};
+  async function loadAll() {
+    $("#sub").textContent = "Actualizando…";
+    const [v, c, i, h, p] = await Promise.all(["data/videos.json", "data/config.json", "data/ideas.json", "data/historial.json", "data/problemas.json"].map(ghFile));
+    videos = Array.isArray(v) ? v : []; config = c && typeof c === "object" ? c : {}; ideas = Array.isArray(i) ? i : [];
+    historial = Array.isArray(h) ? h : []; problemas = Array.isArray(p) ? p : [];
+    try { const r = await fetch("archivos.json", {cache: "no-store"}); files = r.ok ? await r.json() : {}; } catch { files = {}; }
+    renderAll(); loadRuns(); loadSaldo();
+    $("#sub").textContent = "Actualizado " + hhmm(new Date(), TZ_ES);
+  }
+  const byEstado = (...e) => videos.filter(v => e.includes(v.estado));
+  const whenOf = v => new Date(v.publicado_en || v.programado_para);
+
+  // ---------- Franjas de subida ----------
+  const DOW = {dom: 0, lun: 1, mar: 2, mie: 3, "mié": 3, jue: 4, vie: 5, sab: 6, "sáb": 6};
+  function etDate(y, m, d, hh, mm) { const g = new Date(Date.UTC(y, m, d, hh + 5, mm));
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone: TZ, hour12: false, hour: "2-digit", minute: "2-digit"}).formatToParts(g).map(x => [x.type, x.value]));
+    return new Date(g.getTime() + ((hh - (+p.hour % 24)) * 60 + (mm - +p.minute)) * 60000); }
+  function nextSlots(n) {
+    const fr = config.franjas || []; if (!fr.length) return [];
+    const taken = new Set(byEstado("aprobado", "programado", "publicado").filter(v => v.programado_para).map(v => v.programado_para.slice(0, 13)));
+    const out = [], now = new Date();
+    for (let i = 0; i < 90 && out.length < n; i++) {
+      const [y, m, d] = dayKey(new Date(now.getTime() + i * 864e5)).split("-").map(Number);
+      const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+      for (const f of fr) { if (DOW[f.dia] !== dow) continue; const [hh, mm] = f.hora.split(":").map(Number);
+        const t = etDate(y, m - 1, d, hh, mm); if (t > now && !taken.has(t.toISOString().slice(0, 13))) out.push(t); }
+    }
+    return out.sort((a, b) => a - b).slice(0, n);
+  }
+
+  // ---------- Render ----------
+  function renderAll() { renderReview(); renderCalendar(); renderProgramados(); renderMarcha(); renderIdeas(); renderHistorial(); renderProblemas(); }
+
+  function stepsHtml(v) { const p = v.pasos || {}; let cur = false;
+    return `<div class="steps">${STEPS.map(([k, l]) => { const c = p[k] ? "done" : (!cur ? (cur = true, "now") : ""); return `<div class="step ${c}">${l}</div>`; }).join("")}</div>`; }
+
+  // anti-repetición en el navegador (el definitivo lo hace decidir.yml antes de subir)
+  const STOP = new Set("the a an of to in for and or i is are was my your how what why with on at by it this that".split(" "));
+  const words = t => new Set(String(t || "").toLowerCase().replace(/[^a-z0-9$ ]/g, " ").split(/\s+/).filter(w => w.length > 2 && !STOP.has(w)));
+  function dupes(v) { const a = words(v.titulo), out = [];
+    for (const o of byEstado("publicado", "programado", "aprobado")) { if (o.id === v.id) continue;
+      if (v.tema && o.tema === v.tema) { out.push(`“${o.titulo}” (mismo tema)`); continue; }
+      const b = words(o.titulo); let n = 0; a.forEach(x => b.has(x) && n++); const j = n / Math.max(1, new Set([...a, ...b]).size);
+      if (j >= .45) out.push(`“${o.titulo}” (título ${Math.round(j * 100)}% parecido)`); }
+    return out; }
+
+  function renderReview() {
+    const list = byEstado("revisar"), el = $("#revisar-list"), tab = $('nav button[data-t="revisar"]'), n = $("#n-revisar");
+    tab.hidden = !list.length; n.textContent = list.length; n.hidden = !list.length;
+    if (!list.length) { el.innerHTML = `<div class="empty">No hay vídeos pendientes de revisar.</div>`; if (store.get("tab") === "revisar") show("calendario"); return; }
+    el.innerHTML = `<div class="grid">${list.map(v => { const f = files[v.id] || {}, src = safe(f.v || v.video_url), poster = safe(f.p || v.miniatura), d = dupes(v);
+      return `<article class="vcard">${src ? `<video controls playsinline preload="none"${poster ? ` poster="${esc(poster)}"` : ""} src="${esc(src)}"></video>` : poster ? `<img class="thumb" alt="Miniatura" src="${esc(poster)}">` : ""}
+        <div class="vbody"><div><span class="pill serie">${esc(v.serie || "")}</span>${v.duracion ? `<span class="pill">${esc(v.duracion)}</span>` : ""}</div>
+        <h4>${esc(v.titulo)}</h4><div class="meta">Terminado ${esc(rel(v.actualizado))}</div>
+        <div class="qa ${d.length ? "warn" : "ok"}">${d.length ? "Posible repetición: " + d.map(esc).join(", ") : "Sin repeticiones con lo publicado o programado"}</div>
+        ${v.qa ? `<div class="qa ${v.qa.ok ? "ok" : "warn"}">${esc(v.qa.texto || "")}</div>` : ""}
+        ${v.descripcion ? `<details><summary>Descripción</summary><p style="white-space:pre-line;margin:6px 0">${esc(v.descripcion)}</p></details>` : ""}
+        <div class="actions"><button class="btn no" data-act="no" data-v="${esc(v.id)}">Descartar</button><button class="btn no" data-act="cambios" data-v="${esc(v.id)}">Cambios</button><button class="btn yes" data-act="si" data-v="${esc(v.id)}">Publicar</button></div>
+        </div></article>`; }).join("")}</div>`;
+  }
+  function askReason(title, cambios) {
+    return new Promise(res => { const dlg = $("#dlg-discard");
+      $("#dc-head").textContent = cambios ? "¿Qué quieres cambiar?" : "¿Por qué lo descartas?"; $("#dc-ok").textContent = cambios ? "Pedir cambios" : "Descartar";
+      $("#dc-title").textContent = title; $("#dc-text").value = "";
+      $("#dc-reasons").innerHTML = REASONS.map(r => `<label class="pill" style="cursor:pointer"><input type="checkbox" value="${esc(r)}"> ${esc(r)}</label>`).join("");
+      const done = v => { dlg.close(); $("#dc-ok").onclick = $("#dc-cancel").onclick = null; res(v); };
+      $("#dc-ok").onclick = () => { const rs = [...dlg.querySelectorAll("input:checked")].map(i => i.value.toLowerCase()); const t = $("#dc-text").value.trim().replace(/\s+/g, " "); done((rs.join(", ") || (cambios ? "" : "sin motivo")) + (t ? (rs.length ? " — " : "") + t : "")); };
+      $("#dc-cancel").onclick = () => done(null); dlg.showModal(); });
+  }
+  $("#revisar-list").addEventListener("click", async e => {
+    const b = e.target.closest("button[data-act]"); if (!b || needToken()) return;
+    const v = videos.find(x => x.id === b.dataset.v); if (!v) return;
+    let nota = "";
+    if (b.dataset.act !== "si") { nota = await askReason(v.titulo, b.dataset.act === "cambios"); if (nota === null) return; }
+    else { const s = nextSlots(1)[0]; if (!confirm(`¿Publicar «${v.titulo}»?\n\nSe subirá a YouTube${s ? ` el ${fmtDay(s)} a las ${hhmm(s, TZ)} (US) · ${hhmm(s, TZ_ES)} (ES)` : " en la siguiente franja libre"}.`)) return; }
+    b.disabled = true;
+    try { await dispatch(WF.decidir, {id: v.id, decision: b.dataset.act, nota});
+      toast(b.dataset.act === "si" ? "✓ Aprobado. Se programará en YouTube en 1–2 minutos." : b.dataset.act === "cambios" ? "✓ Cambios enviados." : "Descartado.");
+      setTimeout(loadAll, 60000);
+    } catch (err) { b.disabled = false; toast("No se pudo: " + err.message + " (revisa la llave en ⚙︎)", true); }
+  });
+
+  // Calendario
+  let calView = store.get("calview") || "semana", calRef = new Date();
+  function chips(day) { return byEstado("aprobado", "programado", "publicado").filter(v => (v.publicado_en || v.programado_para) && dayKey(whenOf(v)) === day)
+      .sort((a, b) => whenOf(a) - whenOf(b)).map(v => { const w = whenOf(v), past = v.estado === "publicado" || w < new Date();
+        const yt = v.youtube_id ? `https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube_id)}` : "";
+        return `<${yt ? `a href="${esc(yt)}" target="_blank" rel="noopener" style="text-decoration:none"` : "div"} class="vchip ${past ? "past" : ""}" title="${esc(v.titulo)}">${usEs(w)}<span>${esc(v.titulo)}</span></${yt ? "a" : "div"}>`; }).join(""); }
+  function renderCalendar() {
+    document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.v === calView));
+    const slotDow = new Set((config.franjas || []).map(f => DOW[f.dia])), today = dayKey(new Date());
+    const body = $("#cal-body");
+    if (calView === "mes") {
+      const y = calRef.getFullYear(), m = calRef.getMonth();
+      const tt = new Intl.DateTimeFormat("es-ES", {month: "long", year: "numeric"}).format(new Date(y, m, 1)); $("#cal-title").textContent = tt[0].toUpperCase() + tt.slice(1);
+      const start = new Date(y, m, 1 - ((new Date(y, m, 1).getDay() + 6) % 7)); let h = ["L","M","X","J","V","S","D"].map(d => `<div class="dow">${d}</div>`).join("");
+      for (let i = 0; i < 42; i++) { const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i, 12), k = dayKey(d);
+        h += `<div class="d ${d.getMonth() !== m ? "out" : ""} ${k === today ? "today" : ""} ${slotDow.has(d.getDay()) ? "slot" : ""}"><span class="num">${d.getDate()}</span>${chips(k)}</div>`; }
+      body.innerHTML = `<div class="cal">${h}</div>`;
+    } else {
+      const mon = new Date(calRef.getFullYear(), calRef.getMonth(), calRef.getDate() - ((calRef.getDay() + 6) % 7), 12);
+      const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6, 12);
+      $("#cal-title").textContent = `${mon.getDate()} – ${new Intl.DateTimeFormat("es-ES", {day: "numeric", month: "long"}).format(sun)}`;
+      let h = ""; for (let i = 0; i < 7; i++) { const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i, 12), k = dayKey(d), c = chips(k);
+        h += `<div class="wday ${k === today ? "today" : ""}"><div class="dn">${new Intl.DateTimeFormat("es-ES", {weekday: "short"}).format(d)}<b>${d.getDate()}</b></div><div class="its">${c || `<div class="none">${slotDow.has(d.getDay()) ? "Franja libre" : "—"}</div>`}</div></div>`; }
+      body.innerHTML = `<div class="week">${h}</div>`;
+    }
+    const s = nextSlots(3);
+    $("#horario-txt").innerHTML = (config.horario_fuente ? `<b>Horario:</b> ${esc(config.horario_fuente)}. ` : "") + (s.length ? "Próximas franjas libres: " + s.map(d => `${esc(fmtDay(d))} ${usEs(d)}`).join(" · ") : "");
+  }
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { calView = b.dataset.v; store.set("calview", calView); renderCalendar(); });
+  $("#cal-prev").onclick = () => { calView === "mes" ? calRef.setMonth(calRef.getMonth() - 1) : calRef.setDate(calRef.getDate() - 7); renderCalendar(); };
+  $("#cal-next").onclick = () => { calView === "mes" ? calRef.setMonth(calRef.getMonth() + 1) : calRef.setDate(calRef.getDate() + 7); renderCalendar(); };
+  $("#cal-today").onclick = () => { calRef = new Date(); renderCalendar(); };
+  $("#cal-sync").onclick = async () => { if (needToken()) return;
+    try { await dispatch(WF.comprobar, {}); toast("✓ Comprobando el canal de YouTube. Tarda 1–2 minutos."); setTimeout(loadAll, 90000); } catch (e) { toast("No se pudo: " + e.message, true); } };
+
+  function renderProgramados() {
+    const list = byEstado("aprobado", "programado").sort((a, b) => whenOf(a) - whenOf(b)), el = $("#prog-list");
+    if (!list.length) { el.innerHTML = `<div class="empty">No hay vídeos programados.</div>`; return; }
+    el.innerHTML = `<div class="list">${list.map(v => { const w = whenOf(v); return `<div class="row"><div class="when">${isNaN(w) ? "—" : new Intl.DateTimeFormat("es-ES", {timeZone: TZ, day: "numeric", month: "short"}).format(w)}<small>${isNaN(w) ? "" : hhmm(w, TZ) + " US · " + hhmm(w, TZ_ES) + " ES"}</small></div>
+      <div class="what"><b>${esc(v.titulo)}</b><span class="pill ${v.estado === "programado" ? "ok" : "wait"}">${v.estado === "programado" ? "En YouTube" : "Subiendo…"}</span><span class="pill serie">${esc(v.serie || "")}</span></div></div>`; }).join("")}</div>`;
+  }
+
+  function renderMarcha() {
+    const list = byEstado("en_marcha", "cambios"), el = $("#marcha-list"), n = $("#n-marcha");
+    n.textContent = list.length; n.hidden = !list.length;
+    el.innerHTML = list.length ? `<div class="grid">${list.map(v => `<article class="vcard"><div class="vbody">
+        <div><span class="pill serie">${esc(v.serie || "")}</span>${v.estado === "cambios" ? `<span class="pill bad">cambios pedidos</span>` : ""}</div>
+        <h4>${esc(v.titulo)}</h4>${stepsHtml(v)}
+        <div class="meta">${esc(v.paso_actual || "")}${v.actualizado ? " · " + esc(rel(v.actualizado)) : ""}</div>
+        ${v.nota ? `<div class="qa warn">Tu nota: ${esc(v.nota)}</div>` : ""}</div></article>`).join("")}</div>`
+      : `<div class="empty">No hay vídeos en marcha. Pide ideas en <b>Crear vídeos</b>.</div>`;
+  }
+  async function loadRuns() {
+    try { const r = await gh("/actions/runs?per_page=20"); const act = (r.workflow_runs || []).filter(x => x.status !== "completed");
+      $("#runs").innerHTML = act.length ? `<div class="list" style="margin-bottom:14px">${act.map(x => `<div class="row"><div class="what"><b>${esc(x.display_title || x.name)}</b><span class="pill run">${x.status === "queued" ? "en cola" : "ejecutándose"}</span><span class="meta">${esc(x.name)} · ${esc(rel(x.created_at))}</span></div><a href="${esc(x.html_url)}" target="_blank" rel="noopener">Ver</a></div>`).join("")}</div>` : "";
+      const failed = (r.workflow_runs || []).filter(x => x.conclusion === "failure" && Date.now() - new Date(x.created_at) < 3 * 864e5);
+      problemasRuns = failed; renderProblemas();
+    } catch { $("#runs").innerHTML = ""; }
+  }
+
+  function renderIdeas() {
+    const list = ideas.filter(i => i.estado === "propuesta"), el = $("#ideas-list");
+    el.innerHTML = list.length ? list.map(i => `<div class="idea"><div><span class="pill serie">${esc(i.serie || "")}</span>${i.repetida ? `<span class="pill bad">parecida a algo ya hecho</span>` : ""}</div>
+      <b>${esc(i.titulo)}</b><div class="meta">${esc(i.gancho || "")}</div>${i.datos ? `<div class="meta">Datos: ${esc(i.datos)}</div>` : ""}
+      <div class="actions"><button class="btn no" data-idea="${esc(i.id)}" data-act="idea_no">Descartar</button><button class="btn main" data-idea="${esc(i.id)}" data-act="crear">Crear</button></div></div>`).join("")
+      : `<div class="empty">No hay ideas pendientes. Pide unas arriba.</div>`;
+  }
+  $("#ideas-list").addEventListener("click", async e => { const b = e.target.closest("button[data-idea]"); if (!b || needToken()) return; b.disabled = true;
+    try { await dispatch(WF.decidir, {id: b.dataset.idea, decision: b.dataset.act, nota: ""}); toast(b.dataset.act === "crear" ? "✓ Pasa a En marcha en 1 minuto." : "Idea descartada."); setTimeout(loadAll, 50000); }
+    catch (err) { b.disabled = false; toast("No se pudo: " + err.message, true); } });
+  $("#f-ideas").addEventListener("submit", async e => { e.preventDefault(); if (needToken()) return; const f = new FormData(e.target);
+    try { await dispatch(WF.ideas, {tema: f.get("tema") || "", serie: f.get("serie") || "", cantidad: f.get("cantidad")}); toast("✓ Buscando ideas. Aparecerán aquí en 2–3 minutos."); e.target.reset(); setTimeout(loadAll, 150000); }
+    catch (err) { toast("No se pudo: " + err.message, true); } });
+
+  function renderHistorial() {
+    $("#hist-list").innerHTML = historial.length ? [...historial].reverse().slice(0, 100).map(h => `<div class="row"><div class="when" style="min-width:90px;font-size:13px">${esc(fmtShort(new Date(h.fecha)))}</div>
+      <div class="what"><b>${esc(h.titulo || h.id)}</b><span class="pill ${/public|aprob|crear/.test(h.decision) ? "ok" : /descart|no/.test(h.decision) ? "bad" : "wait"}">${esc(h.decision)}</span>${h.nota ? `<span class="meta">${esc(h.nota)}</span>` : ""}</div></div>`).join("")
+      : `<div class="empty">Todavía no hay decisiones.</div>`;
+  }
+  let problemasRuns = [];
+  function renderProblemas() {
+    const open = problemas.filter(p => !p.resuelto), n = $("#n-problemas"), total = open.length + problemasRuns.length;
+    n.textContent = total; n.hidden = !total;
+    $("#prob-list").innerHTML = (problemasRuns.map(r => `<div class="prob open"><b>Falló: ${esc(r.display_title || r.name)}</b><span class="meta">${esc(rel(r.created_at))} · <a href="${esc(r.html_url)}" target="_blank" rel="noopener">ver detalles</a></span></div>`).join("")
+      + problemas.map(p => `<div class="prob ${p.resuelto ? "closed" : "open"}"><b>${esc(p.titulo)}</b><span class="meta">${esc(fmtShort(new Date(p.fecha)))}</span>${p.detalle ? `<div class="meta">${esc(p.detalle)}</div>` : ""}${p.solucion ? `<div class="fix">${esc(p.solucion)}</div>` : ""}</div>`).join(""))
+      || `<div class="empty">Sin problemas.</div>`;
+  }
+
+  // ---------- Saldo de Claude ----------
+  async function loadSaldo() {
+    const btn = $("#saldo"), b = btn.querySelector("b");
+    const base = await ghFile("data/saldo.json"); const gasto = await ghFile("data/gasto.json");
+    if (!base || !base.anthropic) { btn.className = "saldo none"; b.textContent = "poner saldo"; return; }
+    const spent = (Array.isArray(gasto) ? gasto : []).filter(g => g.fecha >= base.anthropic.desde).reduce((a, g) => a + (g.usd || 0), 0);
+    const left = base.anthropic.usd - spent; btn.className = "saldo" + (left < 1 ? " low" : "");
+    b.textContent = left.toLocaleString("es-ES", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " $";
+    btn.title = `Pusiste ${base.anthropic.usd} $ · gastado desde entonces ${spent.toFixed(3)} $. Pulsa para corregirlo.`;
+  }
+  $("#saldo").onclick = async () => { if (needToken()) return;
+    const v = prompt("¿Cuánto saldo te queda ahora en Claude? (en dólares, como sale en console.anthropic.com → Billing)"); if (v === null) return;
+    const usd = parseFloat(String(v).replace(",", ".").replace(/[^\d.]/g, "")); if (!isFinite(usd)) { toast("Pon solo el número, p. ej. 9,19", true); return; }
+    const base = {anthropic: {usd, desde: new Date().toISOString()}};
+    try { let sha; try { sha = (await gh("/contents/data/saldo.json")).sha; } catch {}
+      await gh("/contents/data/saldo.json", {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify({message: `Saldo de Claude: ${usd} $`, content: btoa(JSON.stringify(base, null, 1)), ...(sha ? {sha} : {})})});
+      toast("✓ Saldo guardado"); loadSaldo(); } catch (e) { toast("No se pudo guardar: " + e.message, true); } };
+
+  // ---------- Ajustes ----------
+  function updateBanner() { $("#notoken").hidden = !!token; }
+  function openSettings() { $("#tok").value = token; $("#tok-status").textContent = token ? "Hay una llave guardada en este navegador." : ""; $("#dlg").showModal(); }
+  $("#settings").onclick = openSettings; $("#notoken-btn").onclick = openSettings; $("#dlg-close").onclick = () => $("#dlg").close();
+  $("#tok-del").onclick = () => { token = ""; store.set("gh_token", ""); $("#tok").value = ""; $("#tok-status").textContent = "Llave quitada."; updateBanner(); };
+  $("#tok-save").onclick = async () => { const t = $("#tok").value.trim(); if (!t) return; const old = token; token = t;
+    try { await gh(""); store.set("gh_token", t); $("#tok-status").textContent = "✓ Llave guardada."; updateBanner(); }
+    catch (e) { token = old; $("#tok-status").textContent = "✕ Esa llave no funciona (" + e.message + ")."; } };
+  $("#refresh").onclick = loadAll;
+
+  updateBanner();
+  const saved = store.get("tab"); if (saved && document.getElementById(saved)) show(saved);
+  loadAll();
+  setInterval(() => { if (!document.hidden) loadAll(); }, 120000);
+})();
+</script>
+</body>
+</html>

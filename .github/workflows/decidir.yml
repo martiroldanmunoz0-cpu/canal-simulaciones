@@ -1,0 +1,39 @@
+name: Decisión del panel
+run-name: "Decisión: ${{ inputs.decision }} ${{ inputs.id }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      id: { description: "Vídeo o idea", required: true }
+      decision: { description: "si | no | cambios | crear | idea_no", required: true }
+      nota: { description: "Motivo o cambios", required: false, default: "" }
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+jobs:
+  decidir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        env: { ID: "${{ inputs.id }}", DEC: "${{ inputs.decision }}", NOTA: "${{ inputs.nota }}" }
+        run: python3 pipeline/decidir.py "$ID" "$DEC" "$NOTA"
+      - name: Guardar datos
+        env: { MSG: "Panel: ${{ inputs.decision }} ${{ inputs.id }}" }
+        run: |
+          git config user.name "margin-notes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "$MSG"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done; exit 1
+      - name: Lanzar la subida
+        if: steps.d.outputs.publicar == '1'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run publicar.yml --ref main

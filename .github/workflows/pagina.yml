@@ -1,0 +1,46 @@
+name: Actualizar panel
+
+# Publica en GitHub Pages el panel (web/) y los vídeos de la rama gh-pages (videos/<id>.mp4 y .jpg).
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["web/**"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pagina
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: codigo, sparse-checkout: web }
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with: { ref: gh-pages, path: sitio }
+      - name: Panel + índice de vídeos
+        run: |
+          mkdir -p sitio && rm -rf sitio/.git && cp -r codigo/web/. sitio/
+          cd sitio && python3 - <<'PY'
+          import json, pathlib
+          out = {}
+          for mp4 in sorted(pathlib.Path("videos").glob("*.mp4")) if pathlib.Path("videos").exists() else []:
+              jpg = mp4.with_suffix(".jpg")
+              out[mp4.stem] = {"v": mp4.as_posix(), "p": jpg.as_posix() if jpg.exists() else None}
+          pathlib.Path("archivos.json").write_text(json.dumps(out))
+          print(len(out), "vídeos")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: sitio }
+      - id: deploy
+        uses: actions/deploy-pages@v4

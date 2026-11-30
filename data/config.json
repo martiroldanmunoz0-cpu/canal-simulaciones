@@ -1,0 +1,17 @@
+{
+ "zona": "America/New_York",
+ "franjas": [
+  {
+   "dia": "mar",
+   "hora": "15:00"
+  },
+  {
+   "dia": "sab",
+   "hora": "10:00"
+  }
+ ],
+ "horario_fuente": "hipótesis inicial para finanzas en EE. UU. (sin datos del canal todavía); se cambiará por las horas de YouTube Analytics",
+ "margen_minutos": 45,
+ "categoria": "27",
+ "declarar_contenido_sintetico": false
+}
