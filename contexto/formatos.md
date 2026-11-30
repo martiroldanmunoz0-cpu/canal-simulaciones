@@ -1,0 +1,18 @@
+# Series del canal (todas sobre dinero)
+
+1. **Simulated**: miles de vidas financieras simuladas con código.
+   - I Simulated 10,000 Americans Who Invested $100 a Month
+   - I Simulated 1 Million Retirements: The Number That Never Ran Out
+   - Every Way to Pay Off $30K of Debt, Simulated
+2. **The Fine Print**: contratos reales leídos enteros (seguros, tarjetas, alquileres, apps).
+   - I Read 40 Car Insurance Policies. One Clause Voids Your Claim
+3. **Paper Trail**: empresas hundidas contadas desde sus documentos de quiebra y de la SEC.
+   - Red Lobster's Bankruptcy Filing Lists Every Creditor
+4. **Run the Numbers**: preguntas de dinero cotidianas resueltas con datos.
+   - Rent vs Buy in All 3,143 US Counties
+   - The Cheapest Way to Eat 2,000 Calories at Every Fast Food Chain
+5. **Future Patents**: patentes de grandes empresas (los dibujos son de dominio público).
+6. **Algorithms Decoded**: algoritmos que tocan tu bolsillo reconstruidos con código.
+   - I Rebuilt the Credit Score Algorithm. Here's What Actually Moves It
+
+Datos de referencia en `investigacion/`.
