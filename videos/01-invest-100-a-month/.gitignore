@@ -2,3 +2,4 @@ out/
 *.npz
 audio/*.pad.wav
 __pycache__/
+audio/*.wav
