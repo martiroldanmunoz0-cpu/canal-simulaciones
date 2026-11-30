@@ -35,13 +35,16 @@
  },
  {
   "id": "02-black-monday-1987",
-  "titulo": "Black Monday 1987: How the Market Lost 22.6% in One Day",
+  "titulo": "Black Monday: How a Safety Rule Crashed Wall Street",
   "serie": "Why It Moved",
   "tema": "black-monday-1987",
   "estado": "en_marcha",
-  "pasos": {},
-  "paso_actual": "En cola: después del vídeo 1",
+  "pasos": {
+   "datos": true,
+   "guion": true
+  },
+  "paso_actual": "Generando la voz (los datos y el guion ya están)",
   "creado": "2026-11-30T20:01:34Z",
-  "actualizado": "2026-11-30T20:01:34Z"
+  "actualizado": "2026-11-30T20:04:21Z"
  }
 ]

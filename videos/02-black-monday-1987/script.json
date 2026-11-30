@@ -1,0 +1,24 @@
+{
+ "title": "Black Monday: How a Safety Rule Crashed Wall Street",
+ "thumbnail_text": "ONE DAY",
+ "sources": [
+  "Dow Jones daily closes: github.com/fja05680/dow-sp500-100-years (DJA.csv), cross-checked with MeasuringWorth",
+  "Federal Reserve History: Stock Market Crash of 1987 (federalreservehistory.org)",
+  "Report of the Presidential Task Force on Market Mechanisms (Brady Commission), 1988",
+  "Greenspan statement of October 20, 1987 (FRASER, St. Louis Fed)",
+  "Market-wide circuit breakers: NYSE Rule 7.12 / Cboe FAQ / Nasdaq Trader"
+ ],
+ "scenes": [
+  {"id": "b01_hook", "text": "You could have lost twenty-two point six percent of your stock money in a single day in 1987. And one of the biggest reasons was a computer rule that was supposed to protect it. This is Black Monday."},
+  {"id": "b02_party", "text": "Nineteen eighty-seven started like a party. The Dow Jones began the year just under nineteen hundred points. By the end of August, it was above twenty-seven hundred. Up almost forty-four percent in eight months. Everyone felt like a genius."},
+  {"id": "b03_cracks", "text": "Then, in October, the floor started to crack. On Wednesday the fourteenth, the Dow fell almost four percent. Thursday, another two point four. Friday, four point six percent more. In three days, more than ten percent was gone. And the market closed for the weekend."},
+  {"id": "b04_machine", "text": "Here's the part most people never hear about. Big pension funds had bought something called portfolio insurance. It was a computer rule. When the market fell, it automatically sold stock futures to limit the losses. Sounds smart. But if everyone has the same rule, falling prices trigger selling, selling pushes prices lower, and lower prices trigger even more selling. The official investigation, the Brady Commission, put much of the blame on exactly this kind of mechanical selling."},
+  {"id": "b05_monday", "text": "On Monday morning, October nineteenth, the sell orders hit all at once. The machine ran. By the closing bell, the Dow had fallen five hundred and eight points. From twenty-two forty-six, to seventeen thirty-eight. Twenty-two point six percent, in one day. From the August high, more than a third of the market's value had disappeared."},
+  {"id": "b06_record", "text": "To put that in perspective, I looked at every single day of Dow data going back to 1885. The worst day of the 1929 crash was minus twelve point eight percent. Black Monday was almost twice as bad. Nothing else even comes close."},
+  {"id": "b07_fed", "text": "Then came Tuesday. Before the market opened, the new chairman of the Federal Reserve, Alan Greenspan, barely two months into the job, released a single sentence. The Fed was ready to serve as a source of liquidity to support the economic and financial system. Translation: the money will not run out. That day the Dow bounced almost six percent. On Wednesday, it jumped another ten."},
+  {"id": "b08_twist", "text": "And here's the twist almost nobody remembers. Nineteen eighty-seven still ended in the green. Up two point three percent for the year. If you just held on, the worst day in market history barely shows up on your calendar year."},
+  {"id": "b09_recovery", "text": "It wasn't painless, though. The Dow didn't get back to its level from the Friday before the crash until January 1989. And it took until August 1989 to beat the old high. Almost two full years of waiting."},
+  {"id": "b10_today", "text": "So could it happen again, exactly like that? The rules changed. Exchanges added circuit breakers, automatic pauses when prices fall too far, too fast. Today, if the S&P 500 drops twenty percent in a day, trading stops for the rest of the day. The machine that turned a bad week into the worst day in history now has a brake."},
+  {"id": "b11_close", "text": "And the person who bought at the close of Black Monday? By the end of 2019, the Dow was sixteen times higher. Panic was the expensive part. This is history, not financial advice, and every number has its source in the description. If you want the next crash explained, you know what to do."}
+ ]
+}

@@ -31,7 +31,10 @@ WORDS = json.load(open(os.path.join(V2, "palabras.json")))
 for _k, _ws in WORDS.items():  # une "10" + ",000" y "dot" + "-com" que el transcriptor separa
     _m = []
     for _x in _ws:
-        if _m and _x["w"][:1] in ",-": _m[-1] = {**_m[-1], "w": _m[-1]["w"] + _x["w"], "b": _x["b"]}
+        _x["w"] = {"harket": "park it", "Schiller's": "Shiller's", "Schiller": "Shiller"}.get(_x["w"], _x["w"])
+        if _k == "s03_data" and _x["w"] == "use": _x["w"] = "used"
+        if _m and _x["w"][:1] in ",-." and _x["w"][1:2].isdigit() or (_m and _x["w"][:1] in ",-" and len(_x["w"]) > 1):
+            _m[-1] = {**_m[-1], "w": _m[-1]["w"] + _x["w"], "b": _x["b"]}
         else: _m.append(dict(_x))
     WORDS[_k] = _m
 MONTHS = P["steady"].shape[1]; YRS = np.arange(MONTHS) / 12 + 1 / 12
@@ -394,7 +397,7 @@ CRASHES = [(1929.7, "1929", "depression"), (1973.0, "the 70s", "70s"), (2000.2, 
 
 
 def s03(fig, t, E, fx):
-    T_made, T_sh, T_1871, T_pr, T_div, T_inf, T_every, T_152 = E.t("made"), E.t("schiller"), E.t("1871"), E.t("prices"), E.t("dividends"), E.t("inflation"), E.t("every"), E.t("152")
+    T_made, T_sh, T_1871, T_pr, T_div, T_inf, T_every, T_152 = E.t("made"), E.t("shiller"), E.t("1871"), E.t("prices"), E.t("dividends"), E.t("inflation"), E.t("every"), E.t("152")
     tc = {key: E.t(key) for _, _, key in CRASHES}
     # año del cabezal de dibujo en función del tiempo, anclado a lo que dice la voz
     keys = [(T_every, 1871.2), (tc["depression"], 1931.0), (tc["70s"], 1974.0), (tc["dot"], 2001.0), (tc["2008"], 2009.0), (tc["2008"] + 1.0, 2023.4)]
@@ -438,7 +441,7 @@ def s03(fig, t, E, fx):
 
 
 def s03_sfx(E):
-    E.sfx += [("boing", E.t("made"), .5), ("scribble", E.t("made") + .4, .6), ("pop", E.t("schiller"), .7), ("pop", E.t("prices"), .5),
+    E.sfx += [("boing", E.t("made"), .5), ("scribble", E.t("made") + .4, .6), ("pop", E.t("shiller"), .7), ("pop", E.t("prices"), .5),
               ("pop", E.t("dividends"), .5), ("pop", E.t("inflation"), .5), ("swoosh_up", E.t("every"), .6)]
     for _, _, key in CRASHES:
         E.sfx.append(("thunder", E.t(key) - .05, .9)); E.fx += [(E.t(key), "shake", 12), (E.t(key), "flash", .35)]

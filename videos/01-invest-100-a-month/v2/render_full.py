@@ -70,7 +70,7 @@ def s04(fig, t, E, fx):
         if t > [T_dep, T_bef, T_nev][row] - .2:
             a = ease((t - [T_dep, T_bef, T_nev][row] + .2) / .3)
             pj.dibujar(st, 200, yy + 4, t=t, accion=["temblar", "temblar", "celebrar"][row], alpha=a)
-            st.text(1700, yy + 28, lab, color=[RED, BLUE, GOLD][row], fontsize=34, fontfamily=HAND, va="center", alpha=a, zorder=70)
+            st.text(330, yy + 78, lab, color=[RED, BLUE, GOLD][row], fontsize=30, fontfamily=HAND, va="center", alpha=a, zorder=70)
     texto_pop(fig, .5, .93, "REAL 3-YEAR PIECES", t, E.t("three"), size=72, color=GOLD, salida=T_st - .1)
     texto_pop(fig, .5, .93, "STITCHED AT RANDOM", t, T_rand, size=72, color=PAPER, salida=T_dep - .3)
 
@@ -157,7 +157,7 @@ def s06(fig, t, E, fx):
         pj.dibujar(st, x, y, t=t, accion="celebrar" if (k >= 1 and j != 1) else ("temblar" if k >= 1 else "quieto"))
         ax2.axvline(val, color=c, lw=3, alpha=ease((t - T0) / .3) if t > T0 else 0)
     texto_pop(fig, .5, .9, "$260K", t, T_260, size=130, color=GOLD, salida=T_spr - .1)
-    texto_pop(fig, .5, .83, "typical result · from $48K", t, T_260 + .4, size=34, color=PAPER, font=MONO, salida=T_spr - .1)
+    texto_pop(fig, .5, .79, "typical result · from $48K", t, T_260 + .4, size=34, color=PAPER, font=MONO, salida=T_spr - .1)
     texto_pop(fig, .27, .9, "1 in 10: under $97K", t, T_97, size=56, color=RED, salida=T_same - .1)
     texto_pop(fig, .73, .9, "1 in 10: over $700K", t, T_700, size=56, color=GOLD, salida=T_same - .1)
     texto_pop(fig, .5, .9, "SAME MONEY. SAME DISCIPLINE.", t, T_same, size=64, color=PAPER, salida=T_hun - .2)
@@ -240,15 +240,15 @@ def s08(fig, t, E, fx):
     if t > T_w:
         ax2.bar(sy[w], rf[w], width=.8, color=RED); x, y = en_pixeles(ax2, fig, sy[w], rf[w])
         Personaje("bola", RED, "triste", semilla=80, tam=.5).dibujar(st, x, y + 4, t=t, accion="respirar")
-        texto_pop(fig, .3, .88, "WORST: started 1881 → $78K", t, T_1881, size=46, color=RED, salida=T_b - .1)
+        texto_pop(fig, .3, .88, "WORST: started 1881 · $78K", t, T_1881, size=46, color=RED, salida=T_b - .1)
     if t > T_b:
         ax2.bar(sy[b], rf[b], width=.8, color=GOLD); x, y = en_pixeles(ax2, fig, sy[b], rf[b])
         Personaje("alto", GOLD, "chulo", ["chistera", "pajarita"], semilla=81, tam=.5).dibujar(st, x, y + 4, t=t, accion="celebrar")
-        texto_pop(fig, .5, .88, "BEST: started 1919 → $511K", t, T_1919, size=46, color=GOLD, salida=T_med - .1)
+        texto_pop(fig, .5, .88, "BEST: started 1919 · $511K", t, T_1919, size=46, color=GOLD, salida=T_med - .1)
         particulas(st, x, y + 120, t, T_roar, n=50, color=GOLD, vel=500, seed=5, dur=1.6)
     texto_pop(fig, .5, .88, "real median: $220K", t, T_med, size=56, color=PAPER, salida=T_not - .1)
     texto_pop(fig, .5, .55, "0 LOST MONEY", t, T_not, size=140, color=GOLD, rot=-4)
-    texto_pop(fig, .78, .93, "1,350 real stretches", t, T_1350, size=40, color=PAPER, font=MONO)
+    texto_pop(fig, .84, .78, "1,350 real stretches", t, T_1350, size=40, color=PAPER, font=MONO)
 
 
 def s08_sfx(E):
@@ -270,7 +270,7 @@ _f = np.where((np.arange(MONTHS) > SELL + 1) & (np.abs(np.diff(np.concatenate([[
 
 def s09(fig, t, E, fx):
     T_rob, T_hum, T_30, T_pan, T_sell, T_park, T_buy, T_rec, T_car, T_safe = (E.t("robots"), E.t("human"), E.t("30"), E.t("panic"), E.t("sell"),
-                                                                           E.t("park"), E.t("buy"), E.t("recovered"), E.t("careful"), E.t("safe"))
+                                                                           E.t("cash"), E.t("buy"), E.t("recovered"), E.t("careful"), E.t("safe"))
     lluvia = clamp((t - T_pan + .5) / .5) * clamp(1 - (t - T_rec) / 1.0)
     ax = _capa(fig)
     _grad(ax, [(0, lerp_col("#1b2b24", "#151c24", lluvia)), (1, lerp_col("#24382d", "#2a3340", lluvia))])
@@ -307,7 +307,7 @@ def s09(fig, t, E, fx):
         bocadillo(st, pile_x - 30, 450, "SELL EVERYTHING!", t, T_sell, T_park + .8, size=26, color=RED, tinta=PAPER)
     else:
         x, y = en_pixeles(ax2, fig, YRS[i - 1], PPA[i - 1]); Personaje("judia", RED, "neutral", semilla=2, tam=.8).dibujar(st, x, y + 3, t=t, accion="andar")
-    texto_pop(fig, .5, .9, "-30% → PANIC", t, T_30, size=90, color=RED, salida=T_buy - .2, rot=-3)
+    texto_pop(fig, .5, .9, "-30%? PANIC.", t, T_30, size=90, color=RED, salida=T_buy - .2, rot=-3)
     texto_pop(fig, .5, .9, "back in only after FULL recovery", t, T_buy, size=56, color=GOLD, salida=T_car - .1)
     texto_pop(fig, .35, .9, "it sounds careful.", t, T_car, size=58, color=PAPER, font=HAND)
     texto_pop(fig, .68, .9, "it feels safe.", t, T_safe, size=58, color=PAPER, font=HAND)
@@ -315,7 +315,7 @@ def s09(fig, t, E, fx):
 
 def s09_sfx(E):
     E.sfx += [("tick", E.t("robots") + k * .15, .5) for k in range(6)] + [("boing", E.t("human"), .8), ("thunder", E.t("panic"), .9),
-              ("whoosh", E.t("sell"), .8), ("cash", E.t("park"), .6), ("swoosh_up", E.t("buy"), .6), ("ding", E.t("recovered"), .5)]
+              ("whoosh", E.t("sell"), .8), ("cash", E.t("cash"), .6), ("swoosh_up", E.t("buy"), .6), ("ding", E.t("recovered"), .5)]
     E.fx += [(E.t("panic"), "shake", 14), (E.t("panic"), "flash", .3)]
 
 
@@ -415,8 +415,8 @@ def s12(fig, t, E, fx):
                                                ("LUCK", "you don't", RED, T_luck, Personaje("moneda", GOLD, "sorpresa", semilla=102, tam=.7, brazos=False)))):
         if t < T0 - .1: continue
         k = back((t - T0 + .1) / .35); x = 420 + i * 540
-        st.add_patch(mp.FancyBboxPatch((x - 200 * k, 300), 400 * k, 480 * k, boxstyle="round,pad=0,rounding_size=24", fc="#0f1d16", ec=c, lw=5, alpha=.9, zorder=60))
-        st.text(x, 700, lab, fontsize=58 * k, color=c, fontfamily=SERIF, ha="center", va="center", zorder=61)
+        st.add_patch(mp.FancyBboxPatch((x - 235 * k, 300), 470 * k, 480 * k, boxstyle="round,pad=0,rounding_size=24", fc="#0f1d16", ec=c, lw=5, alpha=.9, zorder=60))
+        st.text(x, 700, lab, fontsize=(58 if len(lab) < 8 else 46) * k, color=c, fontfamily=SERIF, ha="center", va="center", zorder=61)
         st.text(x, 360, sub, fontsize=28 * k, color=PAPER, fontfamily=MONO, ha="center", va="center", zorder=61)
         pj.dibujar(st, x, 430, t=t, accion="celebrar" if i < 2 else "quieto", angulo=(t * 120 if i == 2 else 0))
     texto_pop(fig, .5, .9, "2 OUT OF 3", t, T_2, size=110, color=GOLD, salida=T_src - .1)
