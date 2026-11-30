@@ -41,10 +41,11 @@
   "estado": "en_marcha",
   "pasos": {
    "datos": true,
-   "guion": true
+   "guion": true,
+   "voz": true
   },
-  "paso_actual": "Generando la voz (los datos y el guion ya están)",
+  "paso_actual": "Animando las escenas (sincronizando con la voz)",
   "creado": "2026-11-30T20:01:34Z",
-  "actualizado": "2026-11-30T20:04:21Z"
+  "actualizado": "2026-11-30T20:48:45Z"
  }
 ]
