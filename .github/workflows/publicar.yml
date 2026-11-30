@@ -2,6 +2,11 @@ name: Subir a YouTube
 
 on:
   workflow_dispatch: {}
+  schedule:
+    - cron: "41 * * * *"   # cada hora reintenta los aprobados que no se hayan subido
+  push:
+    branches: [main]
+    paths: ["pipeline/publicar.py"]
 
 permissions:
   contents: write

@@ -28,7 +28,7 @@ KEY NUMBERS
 Median at 65: $260K. 10th percentile: $97K. 90th percentile: $719K. 1.2% ended below $48K.
 Real windows: median $220K, worst $78K (start Jan 1881), best $511K (start Aug 1919), none below $48K.
 Panic rule: 91% hit a 30% drop at least once; their median fell from $244K to $139K (-43%).
-Start at 35: $100/mo -> $123K. $200/mo -> $245K.
+Start at 35: $100/mo → $123K. $200/mo → $245K.
 
 This is a simulation for education, not financial advice. Past returns don't guarantee future ones.
 

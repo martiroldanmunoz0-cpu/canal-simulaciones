@@ -10,6 +10,12 @@ from datos import leer, guardar, ahora, historial, problema, repeticiones, sigui
 from youtube import cliente, videos_del_canal
 
 
+def limpio(t, n):
+    """YouTube rechaza '<' y '>' en título y descripción."""
+    t = str(t or "").replace("->", "→").replace("<-", "←").replace("<", "‹").replace(">", "›")
+    return t[:n]
+
+
 def main():
     medios = sys.argv[1]
     cfg = leer("config.json", {})
@@ -32,14 +38,17 @@ def main():
         if not cuando or datetime.fromisoformat(cuando.replace("Z", "+00:00")) <= datetime.now(timezone.utc):
             cuando = siguiente_franja()
         body = {
-            "snippet": {"title": v["titulo"][:100], "description": v.get("descripcion", "")[:4900],
+            "snippet": {"title": limpio(v["titulo"], 100), "description": limpio(v.get("descripcion", ""), 4900),
                         "tags": v.get("tags", [])[:15], "categoryId": cfg.get("categoria", "27"), "defaultLanguage": "en",
                         "defaultAudioLanguage": "en"},
             "status": {"privacyStatus": "private", "publishAt": cuando, "selfDeclaredMadeForKids": False,
                        "containsSyntheticMedia": bool(cfg.get("declarar_contenido_sintetico", False))},
         }
-        r = yt.videos().insert(part="snippet,status", body=body,
-                               media_body=MediaFileUpload(mp4, chunksize=-1, resumable=True, mimetype="video/mp4")).execute()
+        try:
+            r = yt.videos().insert(part="snippet,status", body=body,
+                                   media_body=MediaFileUpload(mp4, chunksize=-1, resumable=True, mimetype="video/mp4")).execute()
+        except Exception as e:
+            problema(f"No se pudo subir a YouTube: {v['titulo']}", str(e)[:500], v["id"]); continue
         jpg = os.path.join(medios, "videos", v["id"] + ".jpg")
         if os.path.exists(jpg):
             try:
