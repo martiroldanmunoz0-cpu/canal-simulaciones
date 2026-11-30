@@ -27,6 +27,25 @@ def main():
     nota = sys.argv[3] if len(sys.argv) > 3 else ""
     videos = leer("videos.json", [])
 
+    if decision in ("alerta_si", "alerta_no"):
+        alertas = leer("alertas.json", [])
+        al = next((a for a in alertas if a["id"] == id_), None)
+        if not al:
+            sys.exit(f"No existe la alerta {id_}")
+        if decision == "alerta_no":
+            al["estado"] = "descartada"; historial(id_, al["titular"], "noticia descartada", nota)
+        else:
+            n = max([int(v["id"][:2]) for v in videos if re.match(r"^\d\d-", v["id"])] + [0]) + 1
+            vid = f"{n:02d}-{slug(al['idea_video'])}"
+            videos.append({"id": vid, "titulo": al["idea_video"], "serie": "Why It Moved", "tema": slug(al["idea_video"]),
+                           "estado": "en_marcha", "pasos": {}, "urgente": True, "alerta": al,
+                           "paso_actual": "URGENTE (noticia bomba): esperando a Claude («haz los vídeos en marcha»)",
+                           "creado": ahora(), "actualizado": ahora()})
+            al["estado"] = "aprobada"; al["video_id"] = vid
+            historial(vid, al["idea_video"], "hacer vídeo de noticia bomba")
+        guardar("alertas.json", alertas); guardar("videos.json", videos)
+        return
+
     if decision in ("crear", "idea_no"):
         ideas = leer("ideas.json", [])
         idea = next((i for i in ideas if i["id"] == id_), None)

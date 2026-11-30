@@ -123,6 +123,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
     <button class="iconbtn" id="settings" title="Ajustes" aria-label="Ajustes">⚙︎</button>
   </div>
   <nav id="tabs">
+    <button data-t="bomba" hidden>🚨 Noticias bomba<span class="n bad" id="n-bomba" hidden></span></button>
     <button data-t="revisar" hidden>Revisar<span class="n" id="n-revisar" hidden></span></button>
     <button data-t="calendario" class="on">Calendario</button>
     <button data-t="programados">Programados</button>
@@ -135,6 +136,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
 
 <main>
   <div class="banner" id="notoken" hidden>Para aprobar vídeos o pedir vídeos nuevos desde aquí, conecta tu cuenta una vez: <button id="notoken-btn">configurar</button>.</div>
+
+  <section id="bomba">
+    <h2>🚨 Noticias bomba</h2>
+    <p class="hint">Claude vigila el mercado dos veces al día (apertura y cierre de Wall Street). Cuando pasa algo muy grande, aparece aquí y te llega un aviso. Tú decides si se hace vídeo: los de actualidad tienen prisa, cuanto antes salgan, mejor.</p>
+    <div class="list" id="bomba-list"></div>
+  </section>
 
   <section id="revisar">
     <h2>Vídeos para revisar</h2>
@@ -280,10 +287,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
   $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.t); });
 
   // ---------- Datos ----------
-  let videos = [], config = {}, ideas = [], historial = [], problemas = [], files = {};
+  let videos = [], config = {}, ideas = [], historial = [], problemas = [], files = {}, alertas = [];
   async function loadAll() {
     $("#sub").textContent = "Actualizando…";
-    const [v, c, i, h, p] = await Promise.all(["data/videos.json", "data/config.json", "data/ideas.json", "data/historial.json", "data/problemas.json"].map(ghFile));
+    const [v, c, i, h, p, al] = await Promise.all(["data/videos.json", "data/config.json", "data/ideas.json", "data/historial.json", "data/problemas.json", "data/alertas.json"].map(ghFile));
+    alertas = Array.isArray(al) ? al : [];
     videos = Array.isArray(v) ? v : []; config = c && typeof c === "object" ? c : {}; ideas = Array.isArray(i) ? i : [];
     historial = Array.isArray(h) ? h : []; problemas = Array.isArray(p) ? p : [];
     try { const r = await fetch("archivos.json", {cache: "no-store"}); files = r.ok ? await r.json() : {}; } catch { files = {}; }
@@ -312,7 +320,24 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
   }
 
   // ---------- Render ----------
-  function renderAll() { renderReview(); renderCalendar(); renderProgramados(); renderMarcha(); renderIdeas(); renderHistorial(); renderProblemas(); }
+  function renderBomba() {
+    const list = alertas.filter(a => a.estado === "pendiente").sort((a, b) => (b.intensidad || 0) - (a.intensidad || 0));
+    const tab = $('nav button[data-t="bomba"]'), n = $("#n-bomba");
+    tab.hidden = !list.length; n.textContent = list.length; n.hidden = !list.length;
+    $("#bomba-list").innerHTML = list.map(a => `<div class="idea" style="border-left:4px solid var(--accent)">
+      <div><span class="pill bad">intensidad ${esc(a.intensidad)}/10</span><span class="pill">${esc(a.fecha)}</span></div>
+      <b>${esc(a.titular)}</b><div>${esc(a.que_paso)}</div><div class="meta"><b style="font-family:inherit;font-size:13px">Por qué importa:</b> ${esc(a.por_que_importa)}</div>
+      <div class="meta">Vídeo: <b style="font-family:inherit;font-size:14px;color:var(--gold)">${esc(a.idea_video)}</b></div>
+      <div class="meta">${(a.fuentes || []).slice(0, 3).map(u => safe(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">fuente</a>` : "").join(" · ")}</div>
+      <div class="actions"><button class="btn no" data-alerta="${esc(a.id)}" data-act="alerta_no">No</button><button class="btn main" data-alerta="${esc(a.id)}" data-act="alerta_si">Hacer vídeo</button></div></div>`).join("")
+      || `<div class="empty">Ninguna noticia bomba pendiente.</div>`;
+    if (list.length && !store.get("bomba_vista_" + list[0].id)) { store.set("bomba_vista_" + list[0].id, "1"); show("bomba"); }
+  }
+  $("#bomba-list").addEventListener("click", async e => { const b = e.target.closest("button[data-alerta]"); if (!b || needToken()) return; b.disabled = true;
+    try { await dispatch(WF.decidir, {id: b.dataset.alerta, decision: b.dataset.act, nota: ""}); toast(b.dataset.act === "alerta_si" ? "✓ Vídeo urgente en marcha. Dile a Claude «haz los vídeos en marcha»." : "Descartada."); setTimeout(loadAll, 50000); }
+    catch (err) { b.disabled = false; toast("No se pudo: " + err.message, true); } });
+
+  function renderAll() { renderBomba(); renderReview(); renderCalendar(); renderProgramados(); renderMarcha(); renderIdeas(); renderHistorial(); renderProblemas(); }
 
   function stepsHtml(v) { const p = v.pasos || {}; let cur = false;
     return `<div class="steps">${STEPS.map(([k, l]) => { const c = p[k] ? "done" : (!cur ? (cur = true, "now") : ""); return `<div class="step ${c}">${l}</div>`; }).join("")}</div>`; }

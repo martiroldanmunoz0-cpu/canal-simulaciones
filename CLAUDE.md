@@ -6,6 +6,13 @@ Lee SIEMPRE la carpeta `contexto/` al empezar una conversación nueva:
 - `contexto/decisiones.md`: lo ya decidido (no volver a discutirlo)
 - `contexto/formatos.md`: las series del canal y sus ideas de vídeo
 
+## AL EMPEZAR CADA CONVERSACIÓN (antes de nada)
+1. `git pull` y lee `data/alertas.json`. Si hay alertas con `estado: "pendiente"`, lo PRIMERO que dices al usuario es
+   «🚨 NOTICIA BOMBA» con el titular, qué pasó, por qué importa, la fuente y la idea de vídeo, y le preguntas si
+   hacemos el vídeo. Si dice que sí: estado `aprobada` + crear el vídeo `en_marcha` (como hace `decidir.py alerta_si`)
+   y hacerlo con prioridad. Si dice que no: estado `descartada`.
+2. Revisa `data/videos.json`: vídeos `en_marcha` (urgentes primero) y `cambios`.
+
 ## Reglas
 - Habla con el usuario en español. Los vídeos se hacen en inglés para público de EE. UU.
 - Todo el contenido lo genera Claude: datos, código, gráficos, guion y voz.

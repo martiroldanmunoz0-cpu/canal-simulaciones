@@ -52,3 +52,9 @@
 - LE ENCANTA: frases clave que aparecen GRANDES de golpe y luego desaparecen ("ALMOST HALF of your retirement").
   Usarlas en todos los vídeos en los momentos importantes del guion.
 - Pidió probar fondos distintos por escena (v3 en `v2/render_v3.py`); pendiente de que elija v2 o v3.
+
+## Noticias bomba (30-11)
+- Si sale una noticia MUY grande (p. ej. Nvidia +80 %), Claude avisa ANTES de nada: «noticia bomba», la noticia,
+  y el usuario decide si se hace vídeo. Hecho: vigía `alertas.yml` (lun-vie 14:45 y 21:15 UTC) + pestaña
+  «🚨 Noticias bomba» en el panel + issue de GitHub (aviso al móvil) + regla en CLAUDE.md de avisar al empezar.
+- Usuario eligió la prueba 2 (decorado distinto por escena) para rehacer el vídeo 1 entero.
