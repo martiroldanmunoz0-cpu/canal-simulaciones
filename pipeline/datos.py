@@ -62,9 +62,12 @@ def parecido(a, b):
 def repeticiones(titulo, tema, excluir_id=None):
     """Lo ya publicado, programado, aprobado o en marcha en el panel, más todo lo que hay en el canal de YouTube."""
     out = []
+    yo = next((v for v in leer("videos.json", []) if v.get("id") == excluir_id), {}) if excluir_id else {}
     for v in leer("videos.json", []):
         if v.get("id") == excluir_id or v.get("estado") in ("descartado", "eliminado"):
             continue
+        if excluir_id and (v.get("de") == excluir_id or v["id"] == yo.get("de") or (v.get("de") and v.get("de") == yo.get("de"))):
+            continue  # un Short y su vídeo largo (o Shorts hermanos) tratan el mismo tema a propósito
         if tema and v.get("tema") == tema:
             out.append(f'"{v["titulo"]}" (mismo tema)')
         elif parecido(titulo, v.get("titulo")) >= 0.45:
@@ -78,9 +81,9 @@ def repeticiones(titulo, tema, excluir_id=None):
 
 
 # ---------------- franjas de subida
-def siguiente_franja(ocupadas=None):
+def siguiente_franja(ocupadas=None, tipo="largo", despues_de=None):
     cfg = leer("config.json", {})
-    franjas = cfg.get("franjas", [])
+    franjas = cfg.get("franjas_shorts" if tipo == "short" else "franjas", [])
     if not franjas:
         return None
     if ocupadas is None:
@@ -88,6 +91,8 @@ def siguiente_franja(ocupadas=None):
                     if v.get("programado_para") and v.get("estado") in ("aprobado", "programado", "publicado")}
     margen = timedelta(minutes=cfg.get("margen_minutos", 45))
     now = datetime.now(ET)
+    if despues_de:  # p. ej. un Short sale después de su vídeo largo
+        now = max(now, datetime.fromisoformat(despues_de.replace("Z", "+00:00")).astimezone(ET))
     for i in range(120):
         dia = (now + timedelta(days=i)).date()
         for f in sorted(franjas, key=lambda f: f["hora"]):

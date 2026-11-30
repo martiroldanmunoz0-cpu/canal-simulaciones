@@ -83,7 +83,7 @@ def main():
             historial(v["id"], v["titulo"], "bloqueado: repetido", ", ".join(rep))
         else:
             v["estado"] = "aprobado"
-            v["programado_para"] = v.get("programado_para") or siguiente_franja()
+            v["programado_para"] = v.get("programado_para") or siguiente_franja(tipo=v.get("tipo", "largo"))
             historial(v["id"], v["titulo"], "publicar", v["programado_para"] or "")
             salida("publicar", "1")
     elif decision == "no":

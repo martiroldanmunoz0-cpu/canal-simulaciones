@@ -278,16 +278,16 @@ def b06(fig, t, E, fx):
     velo(ax, .55)
     a2 = chart(fig, (.08, .22, .84, .55))
     r = RET * 100; xs = r.index; up = max(2, int(len(r) * ease((t - T_every) / max(.6, T_1929 - T_every))))
-    a2.bar(xs[:up], r.values[:up], width=4, color=MID); a2.set_ylim(-25, 15); a2.set_xlim(pd.Timestamp("1885-01-01"), pd.Timestamp("2020-01-01"))
+    a2.vlines(xs[:up], 0, r.values[:up], color=MID, lw=1); a2.set_ylim(-25, 15); a2.set_xlim(pd.Timestamp("1885-01-01"), pd.Timestamp("2020-01-01"))
     a2.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%"); a2.axhline(0, color=PAPER, lw=1)
     st = escenario(fig)
     if t > T_1929:
         d = pd.Timestamp("1929-10-28"); x, y = en_pixeles(a2, fig, d, -12.82)
-        a2.bar([d], [-12.82], width=60, color=GOLD); Personaje("nube", GREY, "enfadado", semilla=250, tam=.45, brazos=False).dibujar(st, x, y - 90, t=t, accion="temblar")
+        a2.bar([d], [-12.82], width=300, color=GOLD); Personaje("nube", GREY, "enfadado", semilla=250, tam=.45, brazos=False).dibujar(st, x, y - 90, t=t, accion="temblar")
         texto_pop(fig, .27, .9, "1929: -12.8%", t, T_128, size=70, color=GOLD)
     if t > T_twice - .3:
         d = pd.Timestamp("1987-10-19"); x, y = en_pixeles(a2, fig, d, -22.61)
-        a2.bar([d], [-22.61], width=60, color=RED); Personaje("nube", "#3a2a2a", "enfadado", semilla=251, tam=.65, brazos=False).dibujar(st, x, y - 110, t=t, accion="temblar")
+        a2.bar([d], [-22.61], width=300, color=RED); Personaje("nube", "#3a2a2a", "enfadado", semilla=251, tam=.65, brazos=False).dibujar(st, x + 150, y + 10, t=t, accion="temblar")
         texto_pop(fig, .73, .9, "1987: -22.6%", t, T_twice - .3, size=70, color=RED)
         lapiz_circulo(st, x, y + 10, 120, 70, t, T_twice + .2, margin=MARGIN)
     texto_pop(fig, .5, .55, "NOTHING COMES CLOSE", t, T_close, size=100, color=PAPER, rot=-3)
@@ -473,7 +473,9 @@ def render_escena(item):
 def render():
     from multiprocessing import Pool
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    with Pool(4) as pool: durs = dict(pool.map(render_escena, ESCENAS))
+    rehacer = [e for e in ESCENAS if not os.path.exists(os.path.join(HERE, "out", e[0] + ".mp4")) or e[0] in os.environ.get("REHACER", "").split(",")]
+    with Pool(4) as pool: pool.map(render_escena, rehacer)
+    durs = {sid: int(Escena(sid).dur * FPS) / FPS for sid, _, _ in ESCENAS}
     total, items = 0.0, []
     for sid, fn, sfx in ESCENAS:
         E = Escena(sid); sfx(E); items.append((sid, total, E)); total += durs[sid]

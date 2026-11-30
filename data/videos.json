@@ -49,5 +49,37 @@
   "paso_actual": "Animando las escenas (sincronizando con la voz)",
   "creado": "2026-11-30T20:01:34Z",
   "actualizado": "2026-11-30T20:48:45Z"
+ },
+ {
+  "id": "02-black-monday-1987-short1",
+  "tipo": "short",
+  "de": "02-black-monday-1987",
+  "titulo": "The Dow Fell 22.6% in ONE Day #shorts",
+  "serie": "Why It Moved",
+  "tema": "black-monday-1987-short1",
+  "estado": "en_marcha",
+  "pasos": {
+   "guion": true,
+   "voz": false
+  },
+  "paso_actual": "Generando la voz y animando en vertical",
+  "creado": "2026-11-30T21:53:38Z",
+  "actualizado": "2026-11-30T21:53:38Z"
+ },
+ {
+  "id": "02-black-monday-1987-short2",
+  "tipo": "short",
+  "de": "02-black-monday-1987",
+  "titulo": "The Safety Rule That Crashed Wall Street #shorts",
+  "serie": "Why It Moved",
+  "tema": "black-monday-1987-short2",
+  "estado": "en_marcha",
+  "pasos": {
+   "guion": true,
+   "voz": false
+  },
+  "paso_actual": "Generando la voz y animando en vertical",
+  "creado": "2026-11-30T21:53:38Z",
+  "actualizado": "2026-11-30T21:53:38Z"
  }
 ]

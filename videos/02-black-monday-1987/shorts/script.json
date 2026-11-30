@@ -1,0 +1,20 @@
+{
+ "shorts": [
+  {"id": "short1", "title": "The Dow Fell 22.6% in ONE Day #shorts",
+   "description": "October 19, 1987: the worst day in the history of the Dow Jones, measured against every trading day since 1885.\n\nFull story: Black Monday 1987: How a Safety Rule Crashed Wall Street (link on the channel).\n\nSources: Dow Jones daily closes (github.com/fja05680/dow-sp500-100-years, cross-checked with MeasuringWorth). Not financial advice.",
+   "scenes": ["k01", "k02", "k03", "k04"]},
+  {"id": "short2", "title": "The Safety Rule That Crashed Wall Street #shorts",
+   "description": "In 1987, a computer rule called portfolio insurance was supposed to protect big investors. Instead it helped cause the worst day in Dow history.\n\nFull story: Black Monday 1987: How a Safety Rule Crashed Wall Street (link on the channel).\n\nSources: Report of the Presidential Task Force on Market Mechanisms (Brady Commission), 1988; Dow Jones daily closes; NYSE Rule 7.12 (circuit breakers). Not financial advice.",
+   "scenes": ["q01", "q02", "q03", "q04"]}
+ ],
+ "scenes": [
+  {"id": "k01", "text": "October nineteenth, 1987. The Dow Jones fell twenty-two point six percent. In one single day."},
+  {"id": "k02", "text": "From twenty-two forty-six, to seventeen thirty-eight. Five hundred and eight points, gone by the closing bell."},
+  {"id": "k03", "text": "I checked every day of Dow data since 1885. The worst day of the 1929 crash was minus twelve point eight percent. Black Monday was almost twice as bad."},
+  {"id": "k04", "text": "And one of the biggest reasons was a computer rule that was supposed to protect investors. The full story is on the channel."},
+  {"id": "q01", "text": "In 1987, big pension funds bought a safety rule for their money. It was called portfolio insurance."},
+  {"id": "q02", "text": "When prices fell, a computer sold automatically to limit the losses. Sounds smart, right?"},
+  {"id": "q03", "text": "But everyone had the same rule. Falling prices triggered selling. Selling pushed prices lower. And lower prices triggered even more selling."},
+  {"id": "q04", "text": "On October nineteenth, the loop ran. The Dow fell twenty-two point six percent in one day. Today, the market has circuit breakers that stop trading instead. The full story is on the channel."}
+ ]
+}

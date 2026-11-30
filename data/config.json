@@ -13,5 +13,20 @@
  "horario_fuente": "hipótesis inicial para finanzas en EE. UU. (sin datos del canal todavía); se cambiará por las horas de YouTube Analytics",
  "margen_minutos": 45,
  "categoria": "27",
- "declarar_contenido_sintetico": false
+ "declarar_contenido_sintetico": false,
+ "franjas_shorts": [
+  {
+   "dia": "mie",
+   "hora": "12:00"
+  },
+  {
+   "dia": "vie",
+   "hora": "12:00"
+  },
+  {
+   "dia": "dom",
+   "hora": "12:00"
+  }
+ ],
+ "horario_shorts_fuente": "hipótesis inicial: Shorts a mediodía ET los días sin vídeo largo; se ajustará con YouTube Analytics"
 }

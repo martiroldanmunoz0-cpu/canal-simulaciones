@@ -35,8 +35,11 @@ def main():
             v["estado"] = "revisar"; v["qa"] = {"ok": False, "texto": "No se subió: se parece a " + ", ".join(rep)}
             problema(f"Repetido: {v['titulo']}", ", ".join(rep), v["id"]); continue
         cuando = v.get("programado_para")
-        if not cuando or datetime.fromisoformat(cuando.replace("Z", "+00:00")) <= datetime.now(timezone.utc):
-            cuando = siguiente_franja()
+        padre = next((x for x in videos if x["id"] == v.get("de")), {}) if v.get("de") else {}
+        tras = padre.get("programado_para") if padre.get("estado") in ("aprobado", "programado") else None
+        if (not cuando or datetime.fromisoformat(cuando.replace("Z", "+00:00")) <= datetime.now(timezone.utc)
+                or (tras and cuando <= tras)):
+            cuando = siguiente_franja(tipo=v.get("tipo", "largo"), despues_de=tras)
         body = {
             "snippet": {"title": limpio(v["titulo"], 100), "description": limpio(v.get("descripcion", ""), 4900),
                         "tags": v.get("tags", [])[:15], "categoryId": cfg.get("categoria", "27"), "defaultLanguage": "en",
@@ -64,4 +67,3 @@ def main():
 if __name__ == "__main__":
     main()
 
-# Reintento tras renovar el permiso de YouTube (scope youtube completo).

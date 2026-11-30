@@ -42,6 +42,7 @@ h3{font-size:14px;color:var(--muted);font-weight:600;margin:22px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .vcard video,.vcard img.thumb{width:100%;aspect-ratio:16/9;background:#000;display:block;object-fit:contain}
+.vcard.short video,.vcard.short img.thumb{aspect-ratio:9/16;max-height:560px}
 .vbody{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .vbody h4{margin:0;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
 .meta{color:var(--muted);font-size:13px}
@@ -361,7 +362,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
   const STOP = new Set("the a an of to in for and or i is are was my your how what why with on at by it this that".split(" "));
   const words = t => new Set(String(t || "").toLowerCase().replace(/[^a-z0-9$ ]/g, " ").split(/\s+/).filter(w => w.length > 2 && !STOP.has(w)));
   function dupes(v) { const a = words(v.titulo), out = [];
-    for (const o of byEstado("publicado", "programado", "aprobado")) { if (o.id === v.id) continue;
+    for (const o of byEstado("publicado", "programado", "aprobado")) { if (o.id === v.id || o.de === v.id || v.de === o.id || (v.de && o.de === v.de)) continue;
       if (v.tema && o.tema === v.tema) { out.push(`“${o.titulo}” (mismo tema)`); continue; }
       const b = words(o.titulo); let n = 0; a.forEach(x => b.has(x) && n++); const j = n / Math.max(1, new Set([...a, ...b]).size);
       if (j >= .45) out.push(`“${o.titulo}” (título ${Math.round(j * 100)}% parecido)`); }
@@ -372,8 +373,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
     tab.hidden = !list.length; n.textContent = list.length; n.hidden = !list.length;
     if (!list.length) { el.innerHTML = `<div class="empty">No hay vídeos pendientes de revisar.</div>`; if (store.get("tab") === "revisar") show("calendario"); return; }
     el.innerHTML = `<div class="grid">${list.map(v => { const f = files[v.id] || {}, ver = "?v=" + encodeURIComponent(v.actualizado || ""), src = safe(f.v || v.video_url) && safe(f.v || v.video_url) + ver, poster = safe(f.p || v.miniatura) && safe(f.p || v.miniatura) + ver, d = dupes(v);
-      return `<article class="vcard">${src ? `<video controls playsinline preload="none"${poster ? ` poster="${esc(poster)}"` : ""} src="${esc(src)}"></video>` : poster ? `<img class="thumb" alt="Miniatura" src="${esc(poster)}">` : ""}
-        <div class="vbody"><div><span class="pill serie">${esc(v.serie || "")}</span>${v.duracion ? `<span class="pill">${esc(v.duracion)}</span>` : ""}</div>
+      return `<article class="vcard${v.tipo === "short" ? " short" : ""}">${src ? `<video controls playsinline preload="none"${poster ? ` poster="${esc(poster)}"` : ""} src="${esc(src)}"></video>` : poster ? `<img class="thumb" alt="Miniatura" src="${esc(poster)}">` : ""}
+        <div class="vbody"><div>${v.tipo === "short" ? `<span class="pill">📱 Short</span>` : ""}<span class="pill serie">${esc(v.serie || "")}</span>${v.duracion ? `<span class="pill">${esc(v.duracion)}</span>` : ""}</div>
         <h4>${esc(v.titulo)}</h4><div class="meta">Terminado ${esc(rel(v.actualizado))}</div>
         <div class="qa ${d.length ? "warn" : "ok"}">${d.length ? "Posible repetición: " + d.map(esc).join(", ") : "Sin repeticiones con lo publicado o programado"}</div>
         ${v.qa ? `<div class="qa ${v.qa.ok ? "ok" : "warn"}">${esc(v.qa.texto || "")}</div>` : ""}
@@ -412,7 +413,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
         return `<button type="button" class="vchip click ${past ? "past" : ""}" data-mv="${esc(v.id)}" title="${esc(v.titulo)}${movible ? " · pulsa para cambiar o eliminar" : ""}">${usEs(w)}<span>${esc(v.titulo)}</span></button>`; }).join(""); }
   function renderCalendar() {
     document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.v === calView));
-    const slotDow = new Set((config.franjas || []).map(f => DOW[f.dia])), today = dayKey(new Date());
+    const slotDow = new Set([...(config.franjas || []), ...(config.franjas_shorts || [])].map(f => DOW[f.dia])), today = dayKey(new Date());
     const body = $("#cal-body");
     if (calView === "mes") {
       const y = calRef.getFullYear(), m = calRef.getMonth();
