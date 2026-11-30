@@ -32,6 +32,8 @@ Lee SIEMPRE la carpeta `contexto/` al empezar una conversación nueva:
   Vídeos terminados: rama `gh-pages`, `videos/<id>.mp4` y `.jpg`; luego lanzar «Actualizar panel».
   Al empezar cada sesión: `git pull` y revisa vídeos en `en_marcha` y `cambios`. Cada cambio de estado se
   escribe en `data/videos.json` y se sube con commit + push.
+- SIEMPRE que empieces, rehagas, termines o cambies un vídeo, actualiza su `estado`/`pasos`/`paso_actual` en
+  `data/videos.json` y haz push EN ESE MOMENTO (el usuario sigue el trabajo desde el panel).
 - Antes de proponer o subir un vídeo: comprobar en el panel y en el canal que el tema no se ha hecho ya.
 - Toda idea o decisión nueva del usuario se apunta en `contexto/` en el momento.
 - Al terminar algo importante, actualiza `contexto/estado.md` y haz commit + push.
