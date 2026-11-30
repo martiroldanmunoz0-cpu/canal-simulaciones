@@ -37,18 +37,33 @@
  },
  {
   "id": "02-black-monday-1987",
-  "titulo": "Black Monday: How a Safety Rule Crashed Wall Street",
+  "titulo": "Black Monday 1987: How a Safety Rule Crashed Wall Street",
   "serie": "Why It Moved",
   "tema": "black-monday-1987",
-  "estado": "en_marcha",
+  "estado": "revisar",
   "pasos": {
    "datos": true,
    "guion": true,
-   "voz": true
+   "escenas": true,
+   "voz": true,
+   "montaje": true,
+   "revision": true
   },
-  "paso_actual": "Animando las escenas (sincronizando con la voz)",
+  "paso_actual": "Listo para revisar",
   "creado": "2026-11-30T20:01:34Z",
-  "actualizado": "2026-11-30T20:48:45Z"
+  "actualizado": "2026-11-30T22:36:48Z",
+  "duracion": "3:25",
+  "descripcion": "On October 19, 1987, the Dow Jones fell 22.6% in a single day, almost twice the worst day of 1929. One of the biggest reasons was \"portfolio insurance\", a computer rule meant to protect investors. Here's how it happened, how the Fed stopped it, and why 1987 still ended in the green.\n\nSOURCES\n- Dow Jones daily closes 1885-2019: github.com/fja05680/dow-sp500-100-years (DJA.csv), cross-checked with MeasuringWorth\n- Federal Reserve History, \"Stock Market Crash of 1987\": federalreservehistory.org/essays/stock-market-crash-of-1987\n- Report of the Presidential Task Force on Market Mechanisms (Brady Commission), January 1988\n- Fed statement of October 20, 1987 (Greenspan): fraser.stlouisfed.org\n- Market-wide circuit breakers: NYSE Rule 7.12 · Cboe Market-Wide Circuit Breaker FAQ\n\nKEY NUMBERS (Dow Jones Industrial Average, closing prices)\nDec 31, 1986: 1,895.95 · Aug 25, 1987 high: 2,722.42 (+43.6%)\nOct 14 / 15 / 16: -3.81% / -2.39% / -4.60%\nOct 19, 1987: 2,246.74 → 1,738.74 (-508.00 points, -22.61%). Worst day in the data since 1885. 1929's worst day: -12.82% (Oct 28)\nOct 20: +5.88% · Oct 21: +10.15%\n1987 full year: +2.3% (close 1,938.83)\nBack to the Oct 16 close: Jan 24, 1989 · New high: Aug 24, 1989\nOct 19, 1987 close to Dec 24, 2019 close: 16.4x (price only, dividends not included)\n\nThis is history and education, not financial advice.",
+  "tags": [
+   "black monday",
+   "black monday 1987",
+   "stock market crash 1987",
+   "portfolio insurance",
+   "dow jones crash",
+   "circuit breakers",
+   "brady commission",
+   "greenspan 1987"
+  ]
  },
  {
   "id": "02-black-monday-1987-short1",
