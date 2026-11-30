@@ -1,1 +1,15 @@
-[]
+[
+ {
+  "titulo": "What Really Happens When You Press 'Buy'",
+  "serie": "Algorithms Decoded",
+  "tema": "how-trading-works",
+  "gancho": "You tap Buy on a $100 stock. In under a second your order passes through 4-5 companies, and one of them pays your broker for it.",
+  "datos": "Recorrido real de una orden (bróker → mayorista/market maker → bolsa → liquidación T+1 desde mayo 2024); spread y NBBO; pago por flujo de órdenes (informes SEC Rule 606 de brókers); estudios sobre day traders (Barber et al., Taiwán; Chague et al., Brasil 2019).",
+  "por_que": "Idea del usuario (30-nov-2026). Tema muy buscado en EE. UU.; enfoque propio: seguir UNA orden de principio a fin con personajes (la orden es un personaje que viaja), y cerrar con qué dicen los datos sobre quién gana con el trading.",
+  "id": "idea-usuario-trading",
+  "estado": "propuesta",
+  "repetida": false,
+  "parecida_a": [],
+  "creada": "2026-11-30T22:14:35Z"
+ }
+]

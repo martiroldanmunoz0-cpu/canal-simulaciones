@@ -72,3 +72,9 @@
   - Mismo estilo: personajes, frases grandes que aparecen y desaparecen, subtítulos palabra a palabra, voz clonada (frases nuevas, no cortadas del largo).
   - Shorts propios para noticias bomba (rápidos de producir, llegan antes).
   - Panel: tipo "short" en videos.json, franjas propias (mismo día que el largo o el día siguiente).
+
+## Vídeo largo: cómo funciona el trading (idea del usuario, 30-nov-2026)
+- Propuesta: "What Really Happens When You Press 'Buy'" (serie Algorithms Decoded).
+- Seguir UNA orden de $100 como personaje: app del bróker → mayorista/market maker (pago por flujo de órdenes) → bolsa/NBBO y spread → liquidación T+1.
+- Cierre con datos verificados sobre day traders (Barber et al. Taiwán; Chague et al. Brasil 2019). Comprobar todas las cifras antes del guion.
+- Está en data/ideas.json (idea-usuario-trading) como propuesta.
