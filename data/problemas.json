@@ -1,1 +1,9 @@
-[]
+[
+ {
+  "fecha": "2026-11-30T21:39:32Z",
+  "titulo": "Miniatura no subida: I Simulated 10,000 Americans Investing $100 a Month",
+  "detalle": "<HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=Q8t3G2Mv52U&alt=json&uploadType=media returned \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\". Details: \"[{'message': \"The authenticated user doesn't h",
+  "id": "01-invest-100-a-month",
+  "resuelto": false
+ }
+]
