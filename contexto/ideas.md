@@ -45,3 +45,10 @@
   de repente caen todas las acciones…
 - MUY IMPORTANTE: contenido al día (noticias de bolsa/economía recientes). Lo ve como gran ventaja.
 - Encaja como serie nueva (ver formatos.md: "Why It Moved") y como prioridad del buscador de ideas.
+
+## Estilo de animación aprobado (30-11)
+- La prueba v2 le gusta mucho más: cámara, personajes que actúan, sincronía con la voz, efectos, música,
+  subtítulos palabra a palabra.
+- LE ENCANTA: frases clave que aparecen GRANDES de golpe y luego desaparecen ("ALMOST HALF of your retirement").
+  Usarlas en todos los vídeos en los momentos importantes del guion.
+- Pidió probar fondos distintos por escena (v3 en `v2/render_v3.py`); pendiente de que elija v2 o v3.
