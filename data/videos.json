@@ -72,16 +72,26 @@
   "titulo": "The Dow Fell 22.6% in ONE Day #shorts",
   "serie": "Why It Moved",
   "tema": "black-monday-1987-short1",
-  "estado": "en_marcha",
+  "estado": "revisar",
   "pasos": {
    "guion": true,
    "voz": true,
    "escenas": true,
-   "montaje": false
+   "montaje": true,
+   "revision": true
   },
-  "paso_actual": "Montando el vídeo vertical",
+  "paso_actual": "Listo para revisar",
   "creado": "2026-11-30T21:53:38Z",
-  "actualizado": "2026-11-30T21:53:38Z"
+  "actualizado": "2026-11-30T22:44:37Z",
+  "duracion": "0:33",
+  "descripcion": "October 19, 1987: the worst day in the history of the Dow Jones, measured against every trading day since 1885.\n\nFull story: Black Monday 1987: How a Safety Rule Crashed Wall Street (link on the channel).\n\nSources: Dow Jones daily closes (github.com/fja05680/dow-sp500-100-years, cross-checked with MeasuringWorth). Not financial advice.",
+  "tags": [
+   "black monday",
+   "black monday 1987",
+   "stock market crash",
+   "dow jones",
+   "shorts"
+  ]
  },
  {
   "id": "02-black-monday-1987-short2",
@@ -90,15 +100,25 @@
   "titulo": "The Safety Rule That Crashed Wall Street #shorts",
   "serie": "Why It Moved",
   "tema": "black-monday-1987-short2",
-  "estado": "en_marcha",
+  "estado": "revisar",
   "pasos": {
    "guion": true,
    "voz": true,
    "escenas": true,
-   "montaje": false
+   "montaje": true,
+   "revision": true
   },
-  "paso_actual": "Montando el vídeo vertical",
+  "paso_actual": "Listo para revisar",
   "creado": "2026-11-30T21:53:38Z",
-  "actualizado": "2026-11-30T21:53:38Z"
+  "actualizado": "2026-11-30T22:44:37Z",
+  "duracion": "0:36",
+  "descripcion": "In 1987, a computer rule called portfolio insurance was supposed to protect big investors. Instead it helped cause the worst day in Dow history.\n\nFull story: Black Monday 1987: How a Safety Rule Crashed Wall Street (link on the channel).\n\nSources: Report of the Presidential Task Force on Market Mechanisms (Brady Commission), 1988; Dow Jones daily closes; NYSE Rule 7.12 (circuit breakers). Not financial advice.",
+  "tags": [
+   "black monday",
+   "black monday 1987",
+   "stock market crash",
+   "dow jones",
+   "shorts"
+  ]
  }
 ]
