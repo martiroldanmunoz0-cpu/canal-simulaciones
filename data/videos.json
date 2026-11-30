@@ -128,12 +128,12 @@
   "tema": "how-trading-works",
   "estado": "en_marcha",
   "pasos": {
-   "datos": false,
-   "guion": false,
+   "datos": true,
+   "guion": true,
    "voz": false
   },
-  "paso_actual": "Investigando y verificando datos",
+  "paso_actual": "Generando la voz",
   "creado": "2026-11-30T22:44:56Z",
-  "actualizado": "2026-11-30T22:44:56Z"
+  "actualizado": "2026-11-30T22:46:25Z"
  }
 ]
