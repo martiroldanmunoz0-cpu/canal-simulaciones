@@ -18,6 +18,9 @@
   active Pages y permisos de Actions, y añada los secretos ANTHROPIC_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET,
   YT_REFRESH_TOKEN (pasos en CONFIGURACION.md).
 
+## Vídeo 01
+- TERMINADO (4:48, voz clonada, personajes). En `gh-pages`: videos/01-invest-100-a-month.mp4/.jpg. Estado en panel: revisar.
+
 ## Pendiente
 - Voz del vídeo 01 y revisión final por el usuario. Subida manual del primero.
 - Vídeo 02 (serie The Fine Print o Paper Trail para variar formato).

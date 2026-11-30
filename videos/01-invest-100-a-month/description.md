@@ -5,17 +5,17 @@ I Simulated 10,000 Americans Investing $100 a Month
 Same $100 a month, same 40 years, same $48,000 in. Some retired with $97K, others with $719K. I simulated 10,000 lives on 152 years of real US stock market data to find out what decides which one you get.
 
 0:00 Same money, different lives
-0:12 The deal
-0:35 152 years of real market data
-0:56 How 10,000 lives were built
-1:21 40 years, 10,000 people
-1:39 Where they landed
-2:08 Luckiest vs. unluckiest
-2:28 Reality check: every real 40-year stretch
-3:05 The panic rule
-3:31 What panicking cost
-4:03 Starting 10 years late
-4:40 What actually decided who got rich
+0:11 The deal
+0:32 152 years of real market data
+0:55 How 10,000 lives were built
+1:18 40 years, 10,000 people
+1:35 Where they landed
+2:00 Luckiest vs. unluckiest
+2:19 Reality check: every real 40-year stretch
+2:55 The panic rule
+3:19 What panicking cost
+3:49 Starting 10 years late
+4:21 What actually decided who got rich
 
 METHOD
 - Data: Robert Shiller's monthly US stock market dataset (S&P Composite and predecessor indexes), January 1871 to June 2023: prices, dividends and CPI. Tidied CSV: github.com/datasets/s-and-p-500
