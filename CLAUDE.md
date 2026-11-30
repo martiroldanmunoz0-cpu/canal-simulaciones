@@ -18,10 +18,13 @@ Lee SIEMPRE la carpeta `contexto/` al empezar una conversación nueva:
   `marca/personajes/` es solo la guía de ESTILO (formas simples con cara, colores de marca), no un
   catálogo cerrado. El narrador Margin (lápiz rojo) es la única constante del canal.
 - Voz: clonada de `marca/voz/voz_referencia.mp3` (voz generada por el usuario con IA, uso autorizado).
-- Panel del canal: https://claude.ai/artifact/QNeDFrQu1b7jkPHoqyiwdD (herramienta ArtifactData, colección
-  `videos`, doc por vídeo con `estado`: en_marcha | revisar | cambios | aprobado | programado | publicado,
-  y `config/horario`). Actualiza el panel en cada cambio de estado de un vídeo. Lee los vídeos en `cambios`
-  y `aprobado` al empezar cada sesión.
+- Panel del canal (como el de Curiosidario): GitHub Pages, `web/index.html`, URL
+  https://martiroldanmunoz0-cpu.github.io/canal-simulaciones/ . Datos en `data/*.json` (videos, ideas, config,
+  historial, problemas, canal, gasto, saldo). Estados de vídeo: en_marcha | revisar | cambios | aprobado |
+  programado | publicado | descartado. Automatizaciones en `.github/workflows/` + `pipeline/` (ver CONFIGURACION.md).
+  Vídeos terminados: rama `gh-pages`, `videos/<id>.mp4` y `.jpg`; luego lanzar «Actualizar panel».
+  Al empezar cada sesión: `git pull` y revisa vídeos en `en_marcha` y `cambios`. Cada cambio de estado se
+  escribe en `data/videos.json` y se sube con commit + push.
 - Antes de proponer o subir un vídeo: comprobar en el panel y en el canal que el tema no se ha hecho ya.
 - Toda idea o decisión nueva del usuario se apunta en `contexto/` en el momento.
 - Al terminar algo importante, actualiza `contexto/estado.md` y haz commit + push.

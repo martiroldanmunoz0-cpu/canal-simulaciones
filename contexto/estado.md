@@ -13,6 +13,11 @@
     Hosts de Hugging Face ya permitidos en el entorno "youtube 2".
   - Montaje final: `python3 render.py` (ajusta cada escena a su audio y mezcla) -> out/video_final.mp4
 
+## Panel y automatización
+- Código listo y subido (web/, pipeline/, .github/workflows/). FALTA que el usuario: haga público el repo,
+  active Pages y permisos de Actions, y añada los secretos ANTHROPIC_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET,
+  YT_REFRESH_TOKEN (pasos en CONFIGURACION.md).
+
 ## Pendiente
 - Voz del vídeo 01 y revisión final por el usuario. Subida manual del primero.
 - Vídeo 02 (serie The Fine Print o Paper Trail para variar formato).

@@ -16,8 +16,12 @@
 ## Voz
 - La del audio del usuario (generada por él con IA). Clonada con Chatterbox. Aprobada ("me parece perfecta").
 
-## Automatización y panel web (Margin Notes Studio)
-- URL: https://claude.ai/artifact/QNeDFrQu1b7jkPHoqyiwdD (privado del usuario; base de datos del artifact).
+## Automatización y panel web
+- El usuario quiere un panel IGUAL que el de su otro canal Curiosidario (repo martiroldanmunoz0-cpu/Youtube-auto,
+  GitHub Pages + GitHub Actions). Hecho: `web/index.html` + workflows. Repo pasa a público para Pages gratis.
+- Pestañas: Revisar, Calendario (semana/mes, hora US + ES), Programados, En marcha, Crear vídeos, Historial, Problemas,
+  saldo de Claude, botón Comprobar YouTube.
+- (El primer panel hecho como artifact de Claude, https://claude.ai/artifact/QNeDFrQu1b7jkPHoqyiwdD, queda obsoleto.)
 - Secciones:
   1. **Calendario**: fecha y hora (ET + hora local) de cada vídeo programado/publicado.
   2. **En marcha**: vídeos que Claude está creando, con su paso actual.
