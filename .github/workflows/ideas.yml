@@ -7,6 +7,7 @@ on:
       tema: { required: false, default: "" }
       serie: { required: false, default: "" }
       cantidad: { required: false, default: "5" }
+      actualidad: { required: false, default: "1" }
 
 permissions:
   contents: write
@@ -28,7 +29,8 @@ jobs:
           TEMA: ${{ inputs.tema }}
           SERIE: ${{ inputs.serie }}
           CANT: ${{ inputs.cantidad }}
-        run: python3 pipeline/ideas.py --cantidad "$CANT" --tema "$TEMA" --serie "$SERIE"
+          ACT: ${{ inputs.actualidad }}
+        run: python3 pipeline/ideas.py --cantidad "$CANT" --tema "$TEMA" --serie "$SERIE" --actualidad "$ACT"
       - name: Guardar datos
         run: |
           git config user.name "margin-notes-bot"

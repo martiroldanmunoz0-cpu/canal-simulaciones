@@ -172,9 +172,10 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
       <input type="text" name="tema" placeholder="Tema (opcional): seguros, hipotecas, quiebras famosas…">
       <div class="inline">
         <label for="iserie">Serie</label>
-        <select name="serie" id="iserie"><option value="">Cualquiera</option><option>Simulated</option><option>The Fine Print</option><option>Paper Trail</option><option>Run the Numbers</option><option>Future Patents</option><option>Algorithms Decoded</option></select>
+        <select name="serie" id="iserie"><option value="">Cualquiera</option><option>Simulated</option><option>The Fine Print</option><option>Paper Trail</option><option>Run the Numbers</option><option>Future Patents</option><option>Algorithms Decoded</option><option>Why It Moved</option></select>
         <label for="icant">Ideas</label>
         <select name="cantidad" id="icant"><option>3</option><option selected>5</option><option>8</option></select>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="actualidad" checked> Buscar noticias de esta semana</label>
         <button class="btn main" type="submit" style="flex:0 0 auto">Proponer ideas</button>
       </div>
     </form>
@@ -433,7 +434,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
     try { await dispatch(WF.decidir, {id: b.dataset.idea, decision: b.dataset.act, nota: ""}); toast(b.dataset.act === "crear" ? "✓ Pasa a En marcha en 1 minuto." : "Idea descartada."); setTimeout(loadAll, 50000); }
     catch (err) { b.disabled = false; toast("No se pudo: " + err.message, true); } });
   $("#f-ideas").addEventListener("submit", async e => { e.preventDefault(); if (needToken()) return; const f = new FormData(e.target);
-    try { await dispatch(WF.ideas, {tema: f.get("tema") || "", serie: f.get("serie") || "", cantidad: f.get("cantidad")}); toast("✓ Buscando ideas. Aparecerán aquí en 2–3 minutos."); e.target.reset(); setTimeout(loadAll, 150000); }
+    try { await dispatch(WF.ideas, {tema: f.get("tema") || "", serie: f.get("serie") || "", cantidad: f.get("cantidad"), actualidad: f.get("actualidad") ? "1" : "0"}); toast("✓ Buscando ideas. Aparecerán aquí en 2–3 minutos."); e.target.reset(); setTimeout(loadAll, 150000); }
     catch (err) { toast("No se pudo: " + err.message, true); } });
 
   function renderHistorial() {

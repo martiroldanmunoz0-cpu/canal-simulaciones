@@ -28,6 +28,12 @@ CAP_FONT = ImageFont.truetype(os.path.join(FONTS, "IBMPlexMono-Medium.ttf"), 46)
 P = dict(np.load(os.path.join(VID, "out", "paths.npz")))
 R = json.load(open(os.path.join(VID, "out", "results.json")))
 WORDS = json.load(open(os.path.join(V2, "palabras.json")))
+for _k, _ws in WORDS.items():  # une "10" + ",000" y "dot" + "-com" que el transcriptor separa
+    _m = []
+    for _x in _ws:
+        if _m and _x["w"][:1] in ",-": _m[-1] = {**_m[-1], "w": _m[-1]["w"] + _x["w"], "b": _x["b"]}
+        else: _m.append(dict(_x))
+    WORDS[_k] = _m
 MONTHS = P["steady"].shape[1]; YRS = np.arange(MONTHS) / 12 + 1 / 12
 FINAL = P["steady"][:, -1]
 SAMPLE = np.random.default_rng(7).choice(len(FINAL), 420, replace=False)
@@ -174,8 +180,8 @@ def s01(fig, t, E, fx):
             x, y = en_pixeles(ax, fig, YRS[head - 1], P["steady"][idx, head - 1]); P_.dibujar(st, x, y + 3, t=t, accion="andar")
     texto_pop(fig, .74, .78, "$100 / month", t, E.t("$100"), size=64, color=GOLD, salida=T_lose - .2)
     texto_pop(fig, .74, .68, "× 40 years", t, E.t("40"), size=52, salida=T_lose - .2)
-    texto_pop(fig, .5, .58, "ALMOST HALF", t, T_half, size=120, color=RED, salida=T_dec + 1.2, rot=-4)
-    texto_pop(fig, .5, .44, "of your retirement", t, T_half + .3, size=44, color=PAPER, font=MONO, salida=T_dec + 1.2)
+    texto_pop(fig, .42, .58, "ALMOST HALF", t, T_half, size=120, color=RED, salida=T_dec - .25, rot=-4)
+    texto_pop(fig, .42, .44, "of your retirement", t, T_half + .3, size=44, color=PAPER, font=MONO, salida=T_dec - .25)
     if T_dec - .2 <= t < T_sim - .1:  # cartel con la bifurcación: aguantar o vender
         k = back((t - T_dec + .2) / .35)
         st.add_patch(mp.Rectangle((1400 - 6, 380), 12, 300 * k, fc="#8B5E3C", zorder=70))
@@ -185,7 +191,7 @@ def s01(fig, t, E, fx):
         lapiz_circulo(st, 1400, 600, 240, 150, t, T_dec + .3, margin=MARGIN)
     if zo > 0:
         particulas(st, 960, 540, t, T_sim + .4, n=70, color=GOLD, vel=900, seed=4, simbolo="$")
-        texto_pop(fig, .5, .9, "10,000 simulated lives", t, E.t("10,000") if any(w["w"].startswith("10") for w in E.w) else T_lives, size=58, color=PAPER)
+        texto_pop(fig, .5, .9, "10,000 simulated lives", t, E.t("10,000"), size=58, color=PAPER)
         if t > T_sim + 2.4:
             x, y = en_pixeles(ax, fig, 40, P["steady"][hi, -1]); st.text(x + 60, y, money(R["steady"]["p90"]), color=GOLD, fontsize=46 * back((t - T_sim - 2.4) / .3), fontfamily=MONO, va="center")
             x, y = en_pixeles(ax, fig, 40, P["steady"][lo, -1]); st.text(x + 60, y + 60, money(R["steady"]["p10"]), color=RED, fontsize=46 * back((t - T_sim - 2.6) / .3), fontfamily=MONO, va="center")
@@ -201,8 +207,8 @@ def s01_sfx(E):
 def s02(fig, t, E, fx):
     fondo(fig, t)
     st = escenario(fig)
-    T_deal, T_hund, T_age, T_mkt, T_40 = E.t("deal"), E.t("hundred"), E.t("twenty"), E.t("market"), E.t("forty")
-    T_48, T_today, T_inf, T_out, T_fees, T_tax, T_just = E.t("forty", 1), E.t("today"), E.t("inflation"), E.t("out"), E.t("fees"), E.t("taxes"), E.t("just")
+    T_deal, T_hund, T_age, T_mkt, T_40 = E.t("deal"), E.t("$100"), E.t("25"), E.t("market"), E.t("40")
+    T_48, T_today, T_inf, T_out, T_fees, T_tax, T_just = E.t("$48"), E.t("today"), E.t("inflation"), E.t("out"), E.t("fees"), E.t("taxes"), E.t("just")
     # el contrato entra y "firma"
     if t < T_hund + .3:
         k = ease((t - T_deal + .3) / .5)
@@ -242,17 +248,17 @@ def s02(fig, t, E, fx):
     # sello $48,000
     if t > T_48:
         k = back((t - T_48) / .25); s = 1 + 1.5 * clamp(1 - (t - T_48) / .15)
-        st.text(1430, 520, "$48,000", fontsize=110 * k / s * 1.0, color=GOLD, fontfamily=SERIF, ha="center", va="center", rotation=-8, zorder=80,
+        st.text(1450, 560, "$48,000", fontsize=110 * k / s * 1.0, color=GOLD, fontfamily=SERIF, ha="center", va="center", rotation=-8, zorder=80,
                 bbox=dict(boxstyle="round,pad=.25", fc="none", ec=GOLD, lw=5 * k))
-        st.text(1430, 420, "of their own money", fontsize=30, color=PAPER, fontfamily=MONO, ha="center", va="center", zorder=80, alpha=ease((t - T_48 - .3) / .3))
+        st.text(1450, 430, "of their own money", fontsize=30, color=PAPER, fontfamily=MONO, ha="center", va="center", zorder=80, alpha=ease((t - T_48 - .3) / .3))
     # la inflación (globo gruñón) y el lápiz que la pincha
     if T_today - .2 < t < T_out + .5:
         k = ease((t - T_today + .2) / .6)
-        INFLACION.dibujar(st, 1650, lerp(-120, 760, k) + 10 * math.sin(t * 4), t=t, accion="temblar" if t > T_inf else "respirar")
-        bocadillo(st, 1650, 900, "inflation", t, T_inf - .2, T_out, size=26, color=RED, tinta=PAPER)
+        INFLACION.dibujar(st, 1760, lerp(-120, 800, k) + 10 * math.sin(t * 4), t=t, accion="temblar" if t > T_inf else "respirar")
+        bocadillo(st, 1760, 940, "inflation", t, T_inf - .2, T_out, size=26, color=RED, tinta=PAPER)
         if t > T_out - .6:
-            MARGIN.dibujar(st, lerp(1950, 1700, ease((t - T_out + .6) / .5)), 820, t=t, accion="quieto", angulo=-60)
-    if t >= T_out + .5: particulas(st, 1650, 790, t, T_out + .5, n=30, color="#c96f5e", vel=500, seed=8)
+            MARGIN.dibujar(st, lerp(1990, 1810, ease((t - T_out + .6) / .5)), 860, t=t, accion="quieto", angulo=-60)
+    if t >= T_out + .5: particulas(st, 1760, 830, t, T_out + .5, n=30, color="#c96f5e", vel=500, seed=8)
     # notas adhesivas FEES / TAXES tachadas
     for i, (lab, T0) in enumerate((("FEES", T_fees), ("TAXES", T_tax))):
         if t > T0 - .15:
@@ -265,10 +271,10 @@ def s02(fig, t, E, fx):
 
 
 def s02_sfx(E):
-    E.sfx += [("whoosh", E.t("deal") - .3, .7), ("pop", E.t("hundred"), .7), ("ding", E.t("market"), .4), ("swoosh_up", E.t("forty"), .7),
-              ("thud", E.t("forty", 1), 1), ("cash", E.t("forty", 1) + .05, .8), ("pop", E.t("out"), 1), ("scribble", E.t("fees") + .2, .8), ("scribble", E.t("taxes") + .2, .8)]
-    for k in range(18): E.sfx.append(("tick", E.t("hundred") + k * (E.t("forty") + .8 - E.t("hundred")) / 18, .5))
-    E.fx += [(E.t("forty", 1), "shake", 16), (E.t("out"), "punch", .05)]
+    E.sfx += [("whoosh", E.t("deal") - .3, .7), ("pop", E.t("$100"), .7), ("ding", E.t("market"), .4), ("swoosh_up", E.t("40"), .7),
+              ("thud", E.t("$48"), 1), ("cash", E.t("$48") + .05, .8), ("pop", E.t("out"), 1), ("scribble", E.t("fees") + .2, .8), ("scribble", E.t("taxes") + .2, .8)]
+    for k in range(18): E.sfx.append(("tick", E.t("$100") + k * (E.t("40") + .8 - E.t("$100")) / 18, .5))
+    E.fx += [(E.t("$48"), "shake", 16), (E.t("out"), "punch", .05)]
 
 
 # ================================================================ ESCENA 3: 152 años de datos
@@ -280,18 +286,18 @@ def _hist():
     g = (p[1:] + d[1:] / 12) / p[:-1] * c[:-1] / c[1:]
     return df["Date"].dt.year.values + (df["Date"].dt.month.values - 1) / 12, np.concatenate([[1.0], np.cumprod(g)])
 HY, HI = _hist()
-CRASHES = [(1929.7, "1929", "depression"), (1973.0, "the 70s", "seventies"), (2000.2, "dot-com", "dot"), (2008.7, "2008", "2008")]
+CRASHES = [(1929.7, "1929", "depression"), (1973.0, "the 70s", "70s"), (2000.2, "dot-com", "dot"), (2008.7, "2008", "2008")]
 
 
 def s03(fig, t, E, fx):
     fondo(fig, t, deriva=2.5)
-    T_made, T_sh, T_1871, T_pr, T_div, T_inf, T_every, T_152 = E.t("made"), E.t("shiller"), E.t("1871"), E.t("prices"), E.t("dividends"), E.t("inflation"), E.t("every"), E.t("152")
+    T_made, T_sh, T_1871, T_pr, T_div, T_inf, T_every, T_152 = E.t("made"), E.t("schiller"), E.t("1871"), E.t("prices"), E.t("dividends"), E.t("inflation"), E.t("every"), E.t("152")
     tc = {key: E.t(key) for _, _, key in CRASHES}
     # año del cabezal de dibujo en función del tiempo, anclado a lo que dice la voz
-    keys = [(T_every, 1871.2), (tc["depression"], 1931.0), (tc["seventies"], 1974.0), (tc["dot"], 2001.0), (tc["2008"], 2009.0), (tc["2008"] + 1.0, 2023.4)]
+    keys = [(T_every, 1871.2), (tc["depression"], 1931.0), (tc["70s"], 1974.0), (tc["dot"], 2001.0), (tc["2008"], 2009.0), (tc["2008"] + 1.0, 2023.4)]
     yr = np.interp(t, [k[0] for k in keys], [k[1] for k in keys])
     ax = chart(fig, (0.08, 0.2, 0.84, 0.6))
-    ax.set_yscale("log"); ax.yaxis.set_major_formatter(lambda v, _: f"{v:,.0f}×" if v >= 1 else f"{v:.1f}×")
+    from matplotlib.ticker import LogLocator; ax.set_yscale("log"); ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1, 3))); ax.yaxis.set_major_formatter(lambda v, _: f"{v:,.0f}×" if v >= 1 else f"{v:.1f}×")
     final = ease_io((t - tc["2008"] - 1.0) / 1.2)
     win = lerp(34, 153, final)
     x1 = max(1871 + win, min(2024, yr + 6)); x0 = x1 - win
@@ -308,9 +314,10 @@ def s03(fig, t, E, fx):
     for i, (cy, lab, key) in enumerate(CRASHES):
         if t >= tc[key] - .15:
             k = np.abs(HY - cy).argmin(); x, y = en_pixeles(ax, fig, HY[k], HI[k])
-            a = ease((t - tc[key] + .15) / .3)
-            NUBE(i).dibujar(st, x, y + 150, t=t, accion="temblar", alpha=a)
-            st.text(x, y + 290, lab, color=RED, fontsize=40, fontfamily=HAND, ha="center", alpha=a, zorder=80)
+            if not (x0 + 1 <= cy <= x1 - 1): continue
+            a = ease((t - tc[key] + .15) / .3); yc = min(y + 120, 760)
+            NUBE(i).dibujar(st, x, yc, t=t, accion="temblar", alpha=a)
+            st.text(x, yc + 120, lab, color=RED, fontsize=40, fontfamily=HAND, ha="center", alpha=a, zorder=80)
             if t - tc[key] < .25: st.plot([x - 10, x + 15, x - 5, x + 20], [y + 100, y + 40, y + 30, y - 40], color=GOLD, lw=6, zorder=82)
     # introducción: el "papel" de Shiller y sus tres columnas
     a_in = clamp(1 - (t - T_every - .6) / .4)
@@ -323,11 +330,11 @@ def s03(fig, t, E, fx):
         texto_pop(fig, .34, .61, "monthly since 1871", t, T_1871, size=40, color=GOLD, font=MONO, salida=T_every + .6)
         for j, (lab, T0) in enumerate((("prices", T_pr), ("dividends", T_div), ("inflation", T_inf))):
             texto_pop(fig, .16 + j * .17, .48, lab, t, T0, size=36, color=[GOLD, MID, RED][j], font=MONO, salida=T_every + .6)
-    texto_pop(fig, .5, .9, "152 years of real data", t, T_152, size=56, color=PAPER)
+    texto_pop(fig, .3, .9, "152 years of real data", t, T_152, size=56, color=PAPER)
 
 
 def s03_sfx(E):
-    E.sfx += [("boing", E.t("made"), .5), ("scribble", E.t("made") + .4, .6), ("pop", E.t("shiller"), .7), ("pop", E.t("prices"), .5),
+    E.sfx += [("boing", E.t("made"), .5), ("scribble", E.t("made") + .4, .6), ("pop", E.t("schiller"), .7), ("pop", E.t("prices"), .5),
               ("pop", E.t("dividends"), .5), ("pop", E.t("inflation"), .5), ("swoosh_up", E.t("every"), .6)]
     for _, _, key in CRASHES:
         E.sfx.append(("thunder", E.t(key) - .05, .9)); E.fx += [(E.t(key), "shake", 12), (E.t(key), "flash", .35)]

@@ -30,11 +30,34 @@ SCHEMA = {
 }
 
 
+def actualidad(client):
+    """Busca en internet qué está pasando esta semana en bolsa y economía de EE. UU. Devuelve un resumen con fuentes."""
+    msgs = [{"role": "user", "content": (
+        "Search the web for the biggest US stock market and personal-finance stories of the last 7 days: big single-stock "
+        "moves (with the % move and why), market-wide drops or rallies, Fed or inflation news, bankruptcies, notable lawsuits "
+        "or contract/fee changes affecting consumers. List up to 10, each with the date, the facts, and the source URL. "
+        "Only include facts the sources state.")}]
+    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 6}]
+    texto, total_in, total_out = "", 0, 0
+    for _ in range(4):
+        r = client.beta.messages.create(model=MODEL, max_tokens=16000, betas=["server-side-fallback-2026-07-01"],
+                                        fallbacks="default", output_config={"effort": "medium"}, tools=tools, messages=msgs)
+        total_in += r.usage.input_tokens; total_out += r.usage.output_tokens
+        if r.stop_reason == "pause_turn":
+            msgs.append({"role": "assistant", "content": r.content}); continue
+        if r.stop_reason != "refusal":
+            texto = "\n".join(b.text for b in r.content if b.type == "text")
+        break
+    gasto("actualidad (búsqueda web)", (total_in * PRECIO_IN + total_out * PRECIO_OUT) / 1e6 + 0.01 * 6, total_in, total_out)
+    return texto.strip()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cantidad", type=int, default=5)
     ap.add_argument("--tema", default="")
     ap.add_argument("--serie", default="")
+    ap.add_argument("--actualidad", type=int, default=1, help="1 = buscar noticias de esta semana antes de proponer")
     a = ap.parse_args()
 
     hechos = [f"- {v['titulo']} [{v.get('tema','')}] ({v.get('estado')})" for v in leer("videos.json", [])]
@@ -66,6 +89,13 @@ Propose {a.cantidad} new video ideas.{f' Topic focus: {a.tema}.' if a.tema else 
 Each must be a distinct subject, strong for a US audience, high-RPM (money, insurance, taxes, housing, debt, business) and doable with free public data."""
 
     client = anthropic.Anthropic()
+    noticias = actualidad(client) if a.actualidad else ""
+    if noticias:
+        user += f"""
+
+CURRENT MARKET NEWS (searched today, with sources). Give priority to timely ideas from this, especially for the
+"Why It Moved" series (why a stock or the market jumped or crashed). Each timely idea must name its source and date:
+{noticias}"""
     r = client.beta.messages.create(
         model=MODEL, max_tokens=16000,
         betas=["server-side-fallback-2026-07-01"], fallbacks="default",
