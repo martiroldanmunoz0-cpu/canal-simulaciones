@@ -5,7 +5,7 @@
 - Investigación de nicho en `investigacion/`. Créditos de vidIQ agotados el 30-11.
 
 ## Pendiente
-- Nombre del canal.
+- Crear el canal en YouTube (lo hace el usuario) con nombre, perfil y banner de `marca/`.
 - Primer vídeo completo de principio a fin (propuesta: serie Simulated, "$100 a month").
 - Montar el pipeline: guion, gráficos y animaciones, voz, ensamblado de vídeo, subida.
 - Automatización (más adelante): API de Claude + API de YouTube (OAuth) desde una tarea
