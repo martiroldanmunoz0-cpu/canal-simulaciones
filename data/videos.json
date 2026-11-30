@@ -130,10 +130,12 @@
   "pasos": {
    "datos": true,
    "guion": true,
-   "voz": false
+   "voz": true,
+   "escenas": true,
+   "montaje": false
   },
-  "paso_actual": "Generando la voz",
+  "paso_actual": "Montando el vídeo",
   "creado": "2026-11-30T22:44:56Z",
-  "actualizado": "2026-11-30T22:46:25Z"
+  "actualizado": "2026-11-30T23:09:36Z"
  }
 ]
