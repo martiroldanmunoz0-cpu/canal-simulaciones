@@ -216,7 +216,7 @@ def p03(fig, t, E, fx):
             tx, ty = (1700 + rng.uniform(-80, 80), 560 + rng.uniform(0, 60)) if dest_ex else (1345 + rng.uniform(-120, 120), 560 + rng.uniform(0, 120))
             x, y = lerp(x0, tx, kk), lerp(y0, ty, kk)
             st.add_patch(mp.Rectangle((x - 18, y - 22), 36 * k0, 44 * k0, fc=BLUE if not dest_ex else PAPER, ec=BG, lw=1.5, zorder=50))
-        texto_pop(fig, .3, .9, "100 orders from regular investors", t, T_sec, size=44, color=PAPER, font=MONO, salida=T_90 - .1)
+        texto_pop(fig, .33, .9, "100 orders from regular investors", t, T_sec, size=36, color=PAPER, font=MONO, salida=T_90 - .1)
         texto_pop(fig, .3, .86, "MORE THAN 90%", t, T_90, size=88, color=PURPLE, rot=-3)
         texto_pop(fig, .3, .77, "went to a small group of firms", t, T_90 + .5, size=44, color=PAPER, font=MONO)
         texto_pop(fig, .87, .14, "not the exchange", t, T_exch, size=48, color=RED, font=HAND)
@@ -353,7 +353,7 @@ def p07(fig, t, E, fx):
     st.add_patch(mp.Rectangle((0, 0), W, 220, fc="#241a26", zorder=10))
     # el documento RULE 611 con 20 años, a punto de romperse
     if t < T_sup - .1:
-        k = back((t - T_june) / .4) if t > T_june else 0
+        k = back((t - T_now - .3) / .4) if t > T_now + .3 else 0
         st.add_patch(mp.FancyBboxPatch((760, 260), 400 * k, 520 * k, boxstyle="round,pad=0,rounding_size=12", fc=PAPER, ec=BG, lw=4, zorder=40))
         if k > .5:
             st.text(960, 700, "RULE 611", fontsize=44, color=BG, fontfamily=SERIF, ha="center", va="center", zorder=41)
@@ -379,7 +379,7 @@ def p07(fig, t, E, fx):
         if t > T_floor:  # el suelo
             st.add_patch(mp.Rectangle((1100, 210), 700, 20, fc=GOLD, zorder=11))
         sello(st, 960, 800, "STILL ONLY A PROPOSAL", t, T_prop, color=GOLD, size=44, rot=-4)
-        texto_pop(fig, .5, .14, "as of Nov 2026 · SEC Release 34-105655", t, T_prop + .3, size=24, color=PAPER, font=MONO)
+        texto_pop(fig, .5, .62, "as of Nov 2026 · SEC Release 34-105655", t, T_prop + .3, size=24, color=PAPER, font=MONO)
 
 
 def p07_sfx(E):
