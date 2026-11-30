@@ -45,7 +45,7 @@ class Escena:
     def __init__(self, sid):
         ws, m = json.load(open(os.path.join(HERE, "palabras.json")))[sid], []
         for x in ws:
-            if m and (x["w"][:1] in ",-" and len(x["w"]) > 1 or x["w"][:1] == "." and x["w"][1:2].isdigit()):
+            if m and (x["w"][:1] in ",-" and len(x["w"]) > 1 or x["w"][:1] == "." and x["w"][1:2].isdigit() or x["w"][:1] == "%"):
                 m[-1] = {**m[-1], "w": m[-1]["w"] + x["w"], "b": x["b"]}
             else: m.append(dict(x))
         self.sid = sid; self.w = m; self.dur = m[-1]["b"] + 0.55; self.sfx = []; self.fx = []
@@ -107,10 +107,10 @@ def canal(fig, st, t, t0):
     """Cierre: 'full story on the channel' con Margin señalando."""
     if t < t0: return
     k = back((t - t0) / .4)
-    st.add_patch(mp.FancyBboxPatch((W / 2 - 400 * k, 1640), 800 * k, 130 * k, boxstyle="round,pad=0,rounding_size=30", fc=RED, ec=PAPER, lw=5, zorder=88))
-    st.text(W / 2, 1640 + 65 * k, "FULL STORY ON THE CHANNEL", fontsize=40 * k, color=PAPER,
+    st.add_patch(mp.FancyBboxPatch((W / 2 - 440 * k, 1640), 880 * k, 130 * k, boxstyle="round,pad=0,rounding_size=30", fc=RED, ec=PAPER, lw=5, zorder=88))
+    st.text(W / 2, 1640 + 65 * k, "FULL STORY ON THE CHANNEL", fontsize=33 * k, color=PAPER,
             fontfamily=MONO, ha="center", va="center", fontweight="bold", zorder=89)
-    MARGIN.dibujar(st, 150, 1560 + 10 * math.sin(t * 5), t=t, accion="señalar", mira=1)
+    MARGIN.dibujar(st, 110, 1440 + 10 * math.sin(t * 5), t=t, accion="señalar", mira=1)
 
 
 # ================================================================ SHORT 1 · -22.6% en un día
@@ -119,8 +119,8 @@ def k01(fig, t, E):
     capa(fig, [(0, "#2a0c10"), (1, "#0c1220")])
     st = escenario(fig, W, H)
     # hoja de calendario que cae del cielo
-    k = ease((t - T_oct) / .5); y = lerp(2300, 1300, k)
-    st.add_patch(mp.FancyBboxPatch((290, y), 500, 460, boxstyle="round,pad=0,rounding_size=24", fc=PAPER, ec=BG, lw=6, zorder=60, angle=-4 * (1 - k)))
+    k = ease((t - T_oct) / .5); y = lerp(2300, 940, k)
+    st.add_patch(mp.FancyBboxPatch((290, y), 500, 460, boxstyle="round,pad=0,rounding_size=24", fc=PAPER, ec=BG, lw=6, zorder=60))
     st.add_patch(mp.Rectangle((290, y + 340), 500, 120, fc=RED, zorder=61))
     st.text(540, y + 400, "OCTOBER", fontsize=52, color=PAPER, fontfamily=MONO, ha="center", va="center", fontweight="bold", zorder=62)
     st.text(540, y + 190, "19", fontsize=190, color=BG, fontfamily=SERIF, ha="center", va="center", zorder=62)
@@ -128,13 +128,13 @@ def k01(fig, t, E):
     # el suelo se abre y el inversor cae
     if t > T_fell:
         kk = ease((t - T_fell) / .6)
-        st.add_patch(mp.Polygon([(380, 560), (700, 560), (620 + 60 * kk, 300), (460 - 60 * kk, 300)], fc="#050608", zorder=55))
-        Personaje("bola", GOLD, "panico", ["sudor", "corbata"], semilla=300, tam=1.5).dibujar(st, 540, lerp(600, 260, kk), t=t, accion="caer")
+        st.add_patch(mp.Polygon([(380, 740), (700, 740), (620 + 60 * kk, 480), (460 - 60 * kk, 480)], fc="#050608", zorder=55))
+        Personaje("bola", GOLD, "panico", ["sudor", "corbata"], semilla=300, tam=1.5).dibujar(st, 540, lerp(780, 520, kk), t=t, accion="caer")
     else:
-        Personaje("bola", GOLD, "feliz", ["corbata"], semilla=300, tam=1.5).dibujar(st, 540, 600, t=t, accion="respirar")
-    st.add_patch(mp.Rectangle((0, 470), W, 90, fc="#2b2f3a", zorder=54))
-    texto_pop(fig, .5, .9, "-22.6%", t, T_226, size=210, color=RED, rot=-4)
-    texto_pop(fig, .5, .2, "IN ONE DAY", t, T_single, size=110, color=PAPER)
+        Personaje("bola", GOLD, "feliz", ["corbata"], semilla=300, tam=1.5).dibujar(st, 540, 780, t=t, accion="respirar")
+    st.add_patch(mp.Rectangle((0, 650), W, 90, fc="#2b2f3a", zorder=54))
+    texto_pop(fig, .5, .9, "-22.6%", t, T_226, size=190, color=RED, rot=-4)
+    texto_pop(fig, .5, .785, "IN ONE DAY", t, T_single, size=90, color=PAPER)
 
 
 def k01_sfx(E):
@@ -152,25 +152,25 @@ def k02(fig, t, E):
     val = lerp(2246.74, 1738.74, k)
     off = (2246.74 - val) * 1.6
     for lvl in range(1650, 2351, 50):
-        y = 900 + (lvl - 2246.74) * 1.6 + off
+        y = 910 + (lvl - 2246.74) * 1.6 + off
         if -100 < y < 2000:
             st.plot([120, 960], [y, y], color="#5a463b", lw=4, zorder=40)
             st.text(80, y + 8, f"{lvl:,}", fontsize=30, color="#a08d76", fontfamily=MONO, ha="left", va="bottom", zorder=41)
     st.add_patch(mp.Rectangle((340, 0), 400, H, fc="#0d0a08", alpha=.5, zorder=42))
     # la cabina con el inversor
-    st.add_patch(mp.FancyBboxPatch((370, 820), 340, 380, boxstyle="round,pad=0,rounding_size=14", fc="#3a3f4a", ec=GOLD, lw=6, zorder=60))
-    st.plot([540, 540], [1200, H], color="#888", lw=4, zorder=59)
+    st.add_patch(mp.FancyBboxPatch((370, 720), 340, 380, boxstyle="round,pad=0,rounding_size=14", fc="#3a3f4a", ec=GOLD, lw=6, zorder=60))
+    st.plot([540, 540], [1100, H], color="#888", lw=4, zorder=59)
     Personaje("judia", BLUE, "panico" if t > T_from + .5 else "neutral", ["sudor", "gafas"] if t > T_from + .5 else ["gafas"], semilla=301, tam=1.6).dibujar(
-        st, 540, 840, t=t, accion="temblar" if t > T_from + .5 else "respirar")
+        st, 540, 740, t=t, accion="temblar" if t > T_from + .5 else "respirar")
     # marcador
     st.add_patch(mp.FancyBboxPatch((190, 1520), 700, 200, boxstyle="round,pad=0,rounding_size=22", fc="#0a0a0a", ec=RED, lw=6, zorder=70))
     st.text(540, 1675, "DOW JONES", fontsize=30, color=PAPER, fontfamily=MONO, ha="center", va="center", zorder=71)
     st.text(540, 1580, f"{val:,.2f}", fontsize=92, color=RED if k > .02 else PAPER, fontfamily=MONO, ha="center", va="center", zorder=71, fontweight="bold")
-    texto_pop(fig, .5, .27, "-508 POINTS", t, T_508, size=120, color=RED, rot=-3)
+    texto_pop(fig, .5, .67, "-508 POINTS", t, T_508, size=110, color=RED, rot=-3)
     if t > T_bell:  # campana de cierre
         kk = back((t - T_bell) / .3); sw = 18 * math.sin((t - T_bell) * 18) * clamp(1 - (t - T_bell) / 1.5)
-        st.add_patch(mp.Wedge((900, 1300), 90 * kk, 200 + sw, 340 + sw, fc=GOLD, ec=BG, lw=4, zorder=75))
-        st.text(900, 1185, "4:00 PM", fontsize=34, color=GOLD, fontfamily=MONO, ha="center", zorder=75, alpha=clamp(kk))
+        st.add_patch(mp.Wedge((940, 1130), 80 * kk, 200 + sw, 340 + sw, fc=GOLD, ec=BG, lw=4, zorder=75))
+        st.text(940, 1020, "4:00 PM", fontsize=34, color=GOLD, fontfamily=MONO, ha="center", zorder=75, alpha=clamp(kk))
 
 
 def k02_sfx(E):
@@ -207,10 +207,10 @@ def k03(fig, t, E):
         Personaje("nube", GREY if d.year == 1929 else "#3a2a2a", "enfadado", semilla=310 + i, tam=.9 if i else .65, brazos=False).dibujar(
             st, 980 - largo - 10, y + 120, t=t, accion="temblar")
     if t > T_twice:
-        st.annotate("", xy=(980 - 22.61 * escala, 900), xytext=(980 - 12.82 * escala, 900),
+        st.annotate("", xy=(980 - 22.61 * escala, 780), xytext=(980 - 12.82 * escala, 780),
                     arrowprops=dict(arrowstyle="<->", color=PAPER, lw=4), zorder=70)
-        lapiz_circulo(st, 980 - 22.61 * escala / 2, 895, 430, 140, t, T_twice + .1, margin=MARGIN)
-    texto_pop(fig, .5, .3, "ALMOST 2X WORSE", t, T_twice, size=96, color=RED, rot=-3)
+        lapiz_circulo(st, 980 - 22.61 * escala / 2, 880, 430, 150, t, T_twice + .1, margin=MARGIN)
+    texto_pop(fig, .5, .9, "ALMOST 2X WORSE", t, T_twice, size=84, color=RED, rot=-3)
 
 
 def k03_sfx(E):
@@ -239,7 +239,7 @@ def k04(fig, t, E):
                                 ec=PAPER, lw=6, zorder=60, alpha=clamp(k)))
         st.text(sx, sy + 20, "PROTECT", fontsize=40, color=BG, fontfamily=MONO, ha="center", va="center", fontweight="bold", zorder=61, alpha=clamp(k))
         if mal: st.plot([sx - 40, sx + 10, sx - 20, sx + 30], [sy + 120, sy + 40, sy - 10, sy - 110], color=BG, lw=7, zorder=62)
-    texto_pop(fig, .5, .9, "A COMPUTER RULE", t, T_computer, size=90, color=PAPER, salida=T_story - .1)
+    texto_pop(fig, .5, .9, "A COMPUTER RULE", t, T_computer, size=70, color=PAPER, salida=T_story - .1)
     canal(fig, st, t, T_story)
 
 
@@ -258,17 +258,17 @@ def q01(fig, t, E):
     capa(fig, [(0, "#2e2340"), (1, "#121b2b")])
     st = escenario(fig, W, H)
     # tienda: mostrador y vendedor
-    st.add_patch(mp.Rectangle((0, 0), W, 520, fc="#3b2c22", zorder=10)); st.add_patch(mp.Rectangle((0, 500), W, 30, fc="#5a463b", zorder=11))
-    st.text(540, 1700, "1987", fontsize=150, color=PAPER, alpha=.1, fontfamily=SERIF, ha="center", va="center", zorder=5)
-    PENSION.dibujar(st, 300, 530, t=t, accion="saltar" if T_safety < t < T_safety + 1 else "respirar", mira=1)
-    st.text(300, 480, "PENSION FUND", fontsize=26, color=PAPER, fontfamily=MONO, ha="center", va="top", zorder=12)
+    st.add_patch(mp.Rectangle((0, 0), W, 760, fc="#3b2c22", zorder=10)); st.add_patch(mp.Rectangle((0, 740), W, 30, fc="#5a463b", zorder=11))
+    st.text(540, 1180, "1987", fontsize=150, color=PAPER, alpha=.1, fontfamily=SERIF, ha="center", va="center", zorder=5)
+    PENSION.dibujar(st, 300, 770, t=t, accion="saltar" if T_safety < t < T_safety + 1 else "respirar", mira=1)
+    st.text(300, 720, "PENSION FUND", fontsize=26, color=PAPER, fontfamily=MONO, ha="center", va="top", zorder=12)
     vendedor = Personaje("alto", PURPLE, "chulo", ["chistera", "bigote"], semilla=331, tam=1.4)
-    vendedor.dibujar(st, 800, 530, t=t, accion="señalar" if t > T_safety else "respirar", mira=-1)
+    vendedor.dibujar(st, 800, 770, t=t, accion="señalar" if t > T_safety else "respirar", mira=-1)
     if t > T_safety:  # el escudo dorado pasa del vendedor al fondo
-        k = ease_io((t - T_safety - .3) / .9); x = lerp(760, 360, k); y = lerp(900, 1000, k) + 120 * math.sin(math.pi * k)
+        k = ease_io((t - T_safety - .3) / .9); x = lerp(760, 340, k); y = lerp(1150, 1250, k) + 120 * math.sin(math.pi * k)
         st.add_patch(mp.Polygon([(x - 110, y + 90), (x + 110, y + 90), (x + 110, y), (x, y - 110), (x - 110, y)], fc=GOLD, ec=PAPER, lw=5, zorder=70))
         st.text(x, y + 10, "SAFE", fontsize=40, color=BG, fontfamily=MONO, ha="center", va="center", fontweight="bold", zorder=71)
-        particulas(st, 360, 1000, t, T_safety + 1.2, n=30, color=GOLD, vel=500, seed=4)
+        particulas(st, 340, 1250, t, T_safety + 1.2, n=30, color=GOLD, vel=500, seed=4)
     texto_pop(fig, .5, .88, "A SAFETY RULE", t, T_safety, size=100, color=GOLD, salida=T_pi - .1)
     texto_pop(fig, .5, .88, "PORTFOLIO", t, T_pi, size=120, color=PAPER)
     texto_pop(fig, .5, .81, "INSURANCE", t, T_pi + .35, size=120, color=GOLD)
@@ -291,16 +291,16 @@ def q02(fig, t, E):
     st.plot(xs, ys, color=RED if k > .1 else MID, lw=8, zorder=22)
     # brazo robot que sella ventas
     if t > T_computer:
-        Personaje("caja", "#9aa8a0", "neutral", semilla=340, tam=1.5).dibujar(st, 300, 300, t=t, accion="respirar")
-        st.text(300, 260, "AUTO-SELL", fontsize=26, color=PAPER, fontfamily=MONO, ha="center", va="top", zorder=60)
+        Personaje("caja", "#9aa8a0", "neutral", semilla=340, tam=1.5).dibujar(st, 250, 660, t=t, accion="respirar")
+        st.text(250, 830, "AUTO-SELL", fontsize=26, color=PAPER, fontfamily=MONO, ha="center", va="bottom", zorder=60)
     if t > T_sold:
         for i in range(int((t - T_sold) * 4) + 1):
-            k2 = clamp((t - T_sold - i * .25) / .5); x = 500 + i * 70; y = lerp(450, 650 + (i % 3) * 60, ease(k2))
+            k2 = clamp((t - T_sold - i * .25) / .5); x = 380 + min(i, 5) * 55; y = lerp(660, 760 + (i % 3) * 40, ease(k2))
             st.add_patch(mp.Rectangle((x, y), 150, 90, fc=PAPER, ec=BG, lw=2, zorder=61, angle=(i * 13) % 20 - 10))
             st.text(x + 75, y + 45, "SELL", fontsize=30, color=RED, fontfamily=MONO, ha="center", va="center", zorder=62, fontweight="bold")
     if t > T_smart:
-        PENSION.dibujar(st, 880, 320, t=t, accion="celebrar", mira=-1)
-        bocadillo(st, 820, 560, "smart!", t, T_smart, E.dur, size=40)
+        PENSION.dibujar(st, 920, 640, t=t, accion="celebrar", mira=-1)
+        bocadillo(st, 900, 840, "smart!", t, T_smart, E.dur, size=40)
     texto_pop(fig, .5, .9, "LIMIT THE LOSSES", t, T_computer + .4, size=84, color=PAPER, salida=T_smart - .1)
     texto_pop(fig, .5, .9, "SOUNDS SMART...", t, T_smart, size=96, color=GOLD, font=HAND)
 
@@ -316,7 +316,7 @@ def q03(fig, t, E):
     capa(fig, [(0, "#2a0f14"), (1, "#160c1e")])
     st = escenario(fig, W, H)
     # el bucle: tres estaciones en círculo que gira cada vez más rápido
-    cx, cy, r = 540, 960, 330
+    cx, cy, r = 540, 1010, 300
     vel = 0 if t < T_fall else (t - T_fall) * (1 + 2.2 * clamp((t - T_more) / 2))
     rot = vel * 1.2
     nodos = [("PRICES\nFALL", T_fall), ("SELL", T_sell), ("LOWER\nPRICES", T_lower)]
@@ -337,7 +337,7 @@ def q03(fig, t, E):
     for i in range(5):
         if t > T_every + i * .12:
             Personaje("caja", "#b05050" if t > T_more else "#9aa8a0", "enfadado" if t > T_more else "neutral", semilla=350 + i, tam=.9).dibujar(
-                st, 140 + i * 200, 250, t=t, accion="temblar" if t > T_more else "respirar")
+                st, 140 + i * 200, 1510, t=t, accion="temblar" if t > T_more else "respirar")
     texto_pop(fig, .5, .9, "SAME RULE", t, T_every, size=110, color=PAPER, salida=T_fall - .1)
     texto_pop(fig, .5, .9, "A DOOM LOOP", t, T_more, size=110, color=RED, rot=-3)
 
@@ -372,8 +372,8 @@ def q04(fig, t, E):
             y = 1150 - i * 200; on = t > T_circuit + .4 + i * .4
             st.add_patch(mp.FancyBboxPatch((200, y - 60), 680, 140, boxstyle="round,pad=0,rounding_size=20", fc="#1a1e23", ec=RED if on else DIM, lw=5, zorder=42))
             st.text(250, y + 10, pct, fontsize=52, color=RED if on else PAPER, fontfamily=MONO, va="center", fontweight="bold", zorder=43)
-            st.text(460, y + 10, lab, fontsize=28, color=PAPER, fontfamily=MONO, va="center", zorder=43)
-            st.add_patch(mp.Circle((830, y + 10), 30, fc=RED if on else "#444", zorder=43))
+            st.text(450, y + 10, lab, fontsize=23, color=PAPER, fontfamily=MONO, va="center", zorder=43)
+            st.add_patch(mp.Circle((845, y + 10), 24, fc=RED if on else "#444", zorder=43))
         texto_pop(fig, .5, .9, "THE BRAKES", t, T_circuit, size=110, color=GOLD, salida=T_story - .1)
     canal(fig, st, t, T_story)
 

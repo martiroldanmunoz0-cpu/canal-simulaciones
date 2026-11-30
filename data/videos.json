@@ -75,9 +75,11 @@
   "estado": "en_marcha",
   "pasos": {
    "guion": true,
-   "voz": false
+   "voz": true,
+   "escenas": true,
+   "montaje": false
   },
-  "paso_actual": "Generando la voz y animando en vertical",
+  "paso_actual": "Montando el vídeo vertical",
   "creado": "2026-11-30T21:53:38Z",
   "actualizado": "2026-11-30T21:53:38Z"
  },
@@ -91,9 +93,11 @@
   "estado": "en_marcha",
   "pasos": {
    "guion": true,
-   "voz": false
+   "voz": true,
+   "escenas": true,
+   "montaje": false
   },
-  "paso_actual": "Generando la voz y animando en vertical",
+  "paso_actual": "Montando el vídeo vertical",
   "creado": "2026-11-30T21:53:38Z",
   "actualizado": "2026-11-30T21:53:38Z"
  }
