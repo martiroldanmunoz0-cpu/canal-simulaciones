@@ -1,0 +1,369 @@
+<title>Margin Notes Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap">
+<style>
+/* Layout: a ledger-green studio desk. Header with the next upload slot, four tabs, one working surface. Single dark look on purpose (channel brand). */
+:root {
+  --bg: #0f2018; --panel: #142a1f; --line: #24402f; --ink: #F3EBDD; --muted: #8fae9c; --dim: #5d7d6b;
+  --accent: #E0493D; --gold: #E9C46A; --ok: #7FC79A; --warn: #E9C46A; --bad: #E0493D;
+  --serif: "DM Serif Display", Georgia, serif; --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace; --hand: "Caveat", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-block: 28px 18px; border-bottom: 1px solid var(--line); }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 5vw, 44px); margin: 0; line-height: 1; text-wrap: balance; }
+h1 .note { font-family: var(--hand); color: var(--accent); font-size: 0.62em; margin-left: 10px; }
+.slot { font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: right; }
+.slot b { display: block; color: var(--gold); font-weight: 500; font-size: 15px; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; padding-block: 14px; }
+nav a { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-decoration: none;
+  padding: 8px 14px; border-radius: 6px; border: 1px solid transparent; display: flex; gap: 8px; align-items: center; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] { color: var(--ink); border-color: var(--line); background: var(--panel); }
+nav a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.count { font-variant-numeric: tabular-nums; background: var(--line); color: var(--ink); border-radius: 99px; padding: 0 7px; font-size: 12px; }
+.count.hot { background: var(--accent); }
+.status { font-family: var(--mono); font-size: 12px; color: var(--dim); min-height: 18px; }
+section[hidden] { display: none; }
+.lede { color: var(--muted); max-width: 68ch; margin: 4px 0 18px; }
+/* calendar */
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.cal-head h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 0; text-transform: capitalize; }
+.btn { font-family: var(--mono); font-size: 13px; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.cal-scroll { overflow-x: auto; }
+.grid { display: grid; grid-template-columns: repeat(7, minmax(92px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); min-width: 660px; }
+.dow { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding: 6px 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.day { min-height: 104px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.day.out { opacity: .35; }
+.day .n { font-family: var(--mono); font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.day.today .n { color: var(--gold); }
+.day.slotday { background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(233,196,106,.05) 8px 16px); }
+.chip { font-size: 12px; line-height: 1.3; padding: 4px 6px; border-radius: 4px; background: var(--line); border-left: 3px solid var(--muted); overflow-wrap: anywhere; }
+.chip .t { font-family: var(--mono); font-size: 11px; color: var(--muted); display: block; }
+.chip.publicado { border-left-color: var(--ok); }
+.chip.programado { border-left-color: var(--gold); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+aside { border: 1px solid var(--line); border-radius: 8px; padding: 16px; background: var(--panel); }
+aside h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; margin: 0 0 6px; }
+aside .src { font-family: var(--hand); color: var(--accent); font-size: 19px; }
+.slots { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.slots li { font-family: var(--mono); font-size: 13px; display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.slots li span:last-child { color: var(--muted); }
+.small { font-size: 13px; color: var(--muted); }
+/* cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.pill.serie { color: var(--gold); border-color: rgba(233,196,106,.4); }
+.pill.cambios { color: var(--accent); border-color: rgba(224,73,61,.5); }
+.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.step { font-family: var(--mono); font-size: 10.5px; text-align: center; color: var(--dim); }
+.step::before { content: ""; display: block; height: 6px; border-radius: 3px; background: var(--line); margin-bottom: 4px; }
+.step.done { color: var(--muted); } .step.done::before { background: var(--ok); }
+.step.now { color: var(--gold); } .step.now::before { background: var(--gold); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .step.now::before { animation: none; } }
+.desc { font-size: 14px; color: var(--muted); white-space: pre-wrap; max-height: 9.5em; overflow: auto; border-left: 2px solid var(--line); padding-left: 10px; }
+.thumb { width: 100%; max-width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: var(--line); }
+.dupe { font-size: 13px; border-radius: 6px; padding: 8px 10px; }
+.dupe.ok { background: rgba(127,199,154,.1); color: var(--ok); }
+.dupe.warn { background: rgba(224,73,61,.12); color: #ff9c92; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+textarea { width: 100%; min-height: 70px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-family: var(--sans); font-size: 14px; resize: vertical; }
+.confirm { border: 1px solid var(--accent); border-radius: 6px; padding: 10px; display: grid; gap: 8px; font-size: 14px; }
+.empty { border: 1px dashed var(--line); border-radius: 8px; padding: 28px; color: var(--muted); max-width: 62ch; }
+.empty b { color: var(--ink); font-weight: 500; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); font-weight: 400; padding: 8px; border-bottom: 1px solid var(--line); }
+td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+a { color: var(--gold); }
+.table-scroll { overflow-x: auto; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Margin Notes Studio <span class="note">money, read between the lines</span></h1>
+    <div class="slot" id="nextSlot">Próxima franja de subida<b>—</b></div>
+  </header>
+  <nav aria-label="Secciones">
+    <a href="#calendario">Calendario</a>
+    <a href="#en-marcha">En marcha <span class="count" id="cMarcha">0</span></a>
+    <a href="#revisar">Revisar <span class="count" id="cRevisar">0</span></a>
+    <a href="#publicados">Publicados <span class="count" id="cPub">0</span></a>
+  </nav>
+  <div class="status" id="status" role="status">Conectando con la base de datos…</div>
+
+  <section id="calendario">
+    <div class="two">
+      <div>
+        <div class="cal-head">
+          <h2 id="calTitle">—</h2>
+          <div class="actions">
+            <button class="btn" id="prev" aria-label="Mes anterior">←</button>
+            <button class="btn" id="todayBtn">Hoy</button>
+            <button class="btn" id="next" aria-label="Mes siguiente">→</button>
+          </div>
+        </div>
+        <div class="cal-scroll"><div class="grid" id="grid"></div></div>
+        <div class="legend">
+          <span><i style="background:var(--ok)"></i>Publicado</span>
+          <span><i style="background:var(--gold)"></i>Programado</span>
+          <span><i style="background:repeating-linear-gradient(-45deg,transparent 0 3px,rgba(233,196,106,.5) 3px 6px)"></i>Día con franja de subida</span>
+        </div>
+      </div>
+      <aside>
+        <h3>Horario de subida</h3>
+        <div class="src" id="horSrc">—</div>
+        <ul class="slots" id="horSlots"></ul>
+        <p class="small" id="horNote"></p>
+        <p class="small">Las horas se muestran en hora del este de EE. UU. (ET) y en tu hora local.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="en-marcha" hidden>
+    <p class="lede">Vídeos que Claude está creando ahora. Cada barra es un paso del proceso; la dorada es el paso en curso.</p>
+    <div class="cards" id="listMarcha"></div>
+  </section>
+
+  <section id="revisar" hidden>
+    <p class="lede">Vídeos terminados que esperan tu visto bueno. Al pulsar Publicar, el vídeo pasa a la cola y se sube en la siguiente franja libre del calendario.</p>
+    <div class="cards" id="listRevisar"></div>
+  </section>
+
+  <section id="publicados" hidden>
+    <p class="lede">Todo lo que ya está subido o programado. Antes de crear o subir un vídeo nuevo, Claude compara su tema con esta lista y con el canal para no repetir.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Fecha (ET)</th><th>Vídeo</th><th>Serie</th><th>Estado</th></tr></thead>
+      <tbody id="listPub"></tbody>
+    </table></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => (typeof u === "string" && /^https:\/\//.test(u)) || (typeof u === "string" && u.startsWith("/_blob/")) ? u : "";
+  const STEPS = [["datos", "Datos"], ["guion", "Guion"], ["voz", "Voz"], ["animacion", "Animación"], ["montaje", "Montaje"], ["revision", "Listo"]];
+  const DAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
+  const DAYMAP = { lun: 1, mar: 2, "mié": 3, mie: 3, jue: 4, vie: 5, "sáb": 6, sab: 6, dom: 0 };
+  let videos = [], horario = null, canWrite = false, db = null;
+  let view = new Date(); view.setDate(1);
+
+  // ---------- routing
+  const ROUTES = ["calendario", "en-marcha", "revisar", "publicados"];
+  function route() {
+    const h = location.hash.replace("#", "");
+    const cur = ROUTES.includes(h) ? h : "calendario";
+    ROUTES.forEach((r) => { $(r).hidden = r !== cur; });
+    document.querySelectorAll("nav a").forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + cur ? "page" : "false"));
+  }
+  addEventListener("hashchange", route); route();
+
+  // ---------- time helpers (ET)
+  const fmtET = (iso, opts) => new Intl.DateTimeFormat("es-ES", { timeZone: "America/New_York", ...opts }).format(new Date(iso));
+  const fmtLocal = (iso, opts) => new Intl.DateTimeFormat("es-ES", opts).format(new Date(iso));
+  const etParts = (d) => Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d).map((p) => [p.type, p.value]));
+  const etKey = (d) => { const p = etParts(d); return `${p.year}-${p.month}-${p.day}`; };
+  function etToDate(y, m, d, hh, mm) { // ET wall time -> Date
+    const guess = new Date(Date.UTC(y, m, d, hh + 5, mm));
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour12: false, hour: "2-digit", minute: "2-digit" }).formatToParts(guess).map((x) => [x.type, x.value]));
+    const diff = (hh - (+p.hour % 24)) * 60 + (mm - +p.minute);
+    return new Date(guess.getTime() + diff * 60000);
+  }
+  function nextSlots(n) {
+    if (!horario?.franjas?.length) return [];
+    const taken = new Set(videos.filter((v) => v.programado_para && ["programado", "aprobado", "publicado"].includes(v.estado)).map((v) => v.programado_para.slice(0, 13)));
+    const out = []; const now = new Date();
+    for (let i = 0; i < 60 && out.length < n; i++) {
+      const day = new Date(now.getTime() + i * 86400000); const p = etParts(day);
+      const dow = new Date(Date.UTC(+p.year, +p.month - 1, +p.day)).getUTCDay();
+      for (const f of horario.franjas) {
+        if (DAYMAP[f.dia] !== dow) continue;
+        const [hh, mm] = f.hora.split(":").map(Number);
+        const d = etToDate(+p.year, +p.month - 1, +p.day, hh, mm);
+        if (d > now && !taken.has(d.toISOString().slice(0, 13))) out.push(d);
+      }
+    }
+    return out.sort((a, b) => a - b).slice(0, n);
+  }
+
+  // ---------- duplicates: compare topic keys and title words with everything already out or queued
+  const STOP = new Set("the a an of to in for and or i is are was my your how what why with on at by it this that 10,000 000 100".split(" "));
+  const words = (t) => new Set(String(t || "").toLowerCase().replace(/[^a-z0-9$ ]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)));
+  function dupesFor(v) {
+    const mine = words(v.titulo); const res = [];
+    for (const o of videos) {
+      if (o.id === v.id || !["publicado", "programado", "aprobado"].includes(o.estado)) continue;
+      if (v.tema && o.tema && v.tema === o.tema) { res.push({ o, why: "mismo tema" }); continue; }
+      const w = words(o.titulo); let inter = 0; mine.forEach((x) => w.has(x) && inter++);
+      const j = inter / Math.max(1, new Set([...mine, ...w]).size);
+      if (j >= 0.45) res.push({ o, why: `título parecido (${Math.round(j * 100)}%)` });
+    }
+    return res;
+  }
+
+  // ---------- render
+  function render() {
+    const marcha = videos.filter((v) => v.estado === "en_marcha" || v.estado === "cambios");
+    const revisar = videos.filter((v) => v.estado === "revisar");
+    const pub = videos.filter((v) => ["publicado", "programado", "aprobado"].includes(v.estado));
+    $("cMarcha").textContent = marcha.length; $("cRevisar").textContent = revisar.length; $("cPub").textContent = pub.length;
+    $("cRevisar").classList.toggle("hot", revisar.length > 0);
+    const ns = nextSlots(1)[0];
+    $("nextSlot").innerHTML = "Próxima franja de subida<b>" + (ns ? esc(fmtET(ns, { weekday: "long", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) + " ET" : "sin horario aún") + "</b>" +
+      (ns ? esc("tu hora: " + fmtLocal(ns, { weekday: "short", hour: "2-digit", minute: "2-digit" })) : "");
+    renderCal(); renderHorario(); renderMarcha(marcha); renderRevisar(revisar); renderPub(pub);
+  }
+
+  function renderCal() {
+    const y = view.getFullYear(), m = view.getMonth();
+    $("calTitle").textContent = new Intl.DateTimeFormat("es-ES", { month: "long", year: "numeric" }).format(view);
+    const g = $("grid"); g.textContent = "";
+    DAYS.forEach((d) => { const e = document.createElement("div"); e.className = "dow"; e.textContent = d; g.appendChild(e); });
+    const first = new Date(y, m, 1); const offset = (first.getDay() + 6) % 7;
+    const start = new Date(y, m, 1 - offset);
+    const byDay = {};
+    videos.forEach((v) => { const when = v.publicado_en || v.programado_para; if (when && ["publicado", "programado", "aprobado"].includes(v.estado)) (byDay[etKey(new Date(when))] ||= []).push(v); });
+    const slotDays = new Set((horario?.franjas || []).map((f) => DAYMAP[f.dia]));
+    const todayKey = etKey(new Date());
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const cell = document.createElement("div");
+      cell.className = "day" + (d.getMonth() !== m ? " out" : "") + (key === todayKey ? " today" : "") + (slotDays.has(d.getDay()) ? " slotday" : "");
+      const n = document.createElement("div"); n.className = "n"; n.textContent = d.getDate(); cell.appendChild(n);
+      (byDay[key] || []).forEach((v) => {
+        const c = document.createElement("div"); c.className = "chip " + (v.estado === "publicado" ? "publicado" : "programado");
+        const when = v.publicado_en || v.programado_para;
+        c.innerHTML = `<span class="t">${esc(fmtET(when, { hour: "2-digit", minute: "2-digit" }))} ET</span>${esc(v.titulo)}`;
+        cell.appendChild(c);
+      });
+      g.appendChild(cell);
+    }
+  }
+
+  function renderHorario() {
+    if (!horario) { $("horSrc").textContent = "sin datos todavía"; $("horSlots").textContent = ""; $("horNote").textContent = ""; return; }
+    $("horSrc").textContent = horario.fuente || "";
+    $("horNote").textContent = horario.nota || "";
+    $("horSlots").innerHTML = nextSlots(4).map((d) => `<li><span>${esc(fmtET(d, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))} ET</span><span>${esc(fmtLocal(d, { hour: "2-digit", minute: "2-digit" }))} tu hora</span></li>`).join("") || "<li>Sin franjas</li>";
+  }
+
+  function stepsHtml(v) {
+    const p = v.pasos || {}; let nowSet = false;
+    return `<div class="steps">${STEPS.map(([k, label]) => {
+      let cls = p[k] ? "done" : (!nowSet ? (nowSet = true, "now") : "");
+      return `<div class="step ${cls}">${label}</div>`; }).join("")}</div>`;
+  }
+  const serie = (v) => v.serie ? `<span class="pill serie">${esc(v.serie)}</span>` : "";
+  const ago = (iso) => iso ? new Intl.RelativeTimeFormat("es", { numeric: "auto" }).format(Math.round((new Date(iso) - Date.now()) / 60000), "minute").replace(/dentro de|hace/, (x) => x) : "";
+  function rel(iso) { if (!iso) return ""; const mins = Math.round((Date.now() - new Date(iso)) / 60000); const r = new Intl.RelativeTimeFormat("es", { numeric: "auto" });
+    return mins < 60 ? r.format(-mins, "minute") : mins < 1440 ? r.format(-Math.round(mins / 60), "hour") : r.format(-Math.round(mins / 1440), "day"); }
+
+  function renderMarcha(list) {
+    const el = $("listMarcha");
+    if (!list.length) { el.innerHTML = `<div class="empty"><b>No hay vídeos en marcha.</b> Pídeme en el chat ideas para los próximos vídeos; cuando elijamos, aparecerán aquí mientras los creo.</div>`; return; }
+    el.innerHTML = list.map((v) => `<article class="card">
+      <div class="meta">${serie(v)}${v.estado === "cambios" ? '<span class="pill cambios">con cambios pedidos</span>' : ""}</div>
+      <h3>${esc(v.titulo)}</h3>${stepsHtml(v)}
+      <div class="small">${esc(v.paso_actual || "")}${v.actualizado ? " · " + esc(rel(v.actualizado)) : ""}</div>
+      ${v.nota_usuario ? `<div class="desc">Tu nota: ${esc(v.nota_usuario)}</div>` : ""}
+    </article>`).join("");
+  }
+
+  function renderRevisar(list) {
+    const el = $("listRevisar");
+    if (!list.length) { el.innerHTML = `<div class="empty"><b>Nada que revisar ahora.</b> Cuando un vídeo termine de montarse aparecerá aquí con su miniatura, título, descripción y la comprobación de duplicados.</div>`; return; }
+    el.innerHTML = list.map((v) => {
+      const d = dupesFor(v); const thumb = safeUrl(v.miniatura); const vid = safeUrl(v.video_url);
+      return `<article class="card" data-id="${esc(v.id)}">
+        ${thumb ? `<img class="thumb" src="${esc(thumb)}" alt="Miniatura de ${esc(v.titulo)}">` : ""}
+        <div class="meta">${serie(v)}${v.duracion ? `<span class="pill">${esc(v.duracion)}</span>` : ""}</div>
+        <h3>${esc(v.titulo)}</h3>
+        ${vid ? `<a href="${esc(vid)}" target="_blank" rel="noopener">Ver el vídeo</a>` : v.archivo ? `<div class="small">Archivo: ${esc(v.archivo)}</div>` : ""}
+        ${v.descripcion ? `<div class="desc">${esc(v.descripcion)}</div>` : ""}
+        <div class="dupe ${d.length ? "warn" : "ok"}">${d.length ? "Posible repetición: " + d.map((x) => `“${esc(x.o.titulo)}” (${esc(x.why)})`).join(", ") : "Sin repeticiones con lo publicado o programado."}</div>
+        <div class="actions">
+          <button class="btn primary" data-act="ask-pub" ${canWrite ? "" : "disabled"}>Publicar</button>
+          <button class="btn" data-act="ask-cambios" ${canWrite ? "" : "disabled"}>Pedir cambios</button>
+        </div>
+        <div class="zone"></div>
+      </article>`; }).join("");
+  }
+
+  function renderPub(list) {
+    list = [...list].sort((a, b) => new Date(b.publicado_en || b.programado_para || 0) - new Date(a.publicado_en || a.programado_para || 0));
+    const el = $("listPub");
+    if (!list.length) { el.innerHTML = `<tr><td colspan="4" class="small">Todavía no hay vídeos subidos ni programados.</td></tr>`; return; }
+    el.innerHTML = list.map((v) => { const when = v.publicado_en || v.programado_para; const yt = safeUrl(v.youtube_url);
+      const est = { publicado: "Publicado", programado: "Programado", aprobado: "En cola de subida" }[v.estado];
+      return `<tr><td class="num">${when ? esc(fmtET(when, { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })) : "pendiente"}</td>
+        <td>${yt ? `<a href="${esc(yt)}" target="_blank" rel="noopener">${esc(v.titulo)}</a>` : esc(v.titulo)}</td><td>${esc(v.serie || "")}</td><td>${esc(est)}</td></tr>`; }).join("");
+  }
+
+  // ---------- review actions (confirmation inside the page)
+  $("listRevisar").addEventListener("click", async (e) => {
+    const b = e.target.closest("button[data-act]"); if (!b) return;
+    const card = b.closest(".card"); const id = card.dataset.id; const zone = card.querySelector(".zone");
+    const v = videos.find((x) => x.id === id); if (!v) return;
+    if (b.dataset.act === "ask-pub") {
+      const slot = nextSlots(1)[0];
+      zone.innerHTML = `<div class="confirm">Se subirá a YouTube ${slot ? "el <b>" + esc(fmtET(slot, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })) + " ET</b>" : "en la siguiente franja"}.
+        <div class="actions"><button class="btn primary" data-act="pub">Sí, publicar</button><button class="btn" data-act="cancel">Cancelar</button></div></div>`;
+      zone.dataset.slot = slot ? slot.toISOString() : "";
+    } else if (b.dataset.act === "ask-cambios") {
+      zone.innerHTML = `<div class="confirm"><label for="nota-${esc(id)}">¿Qué quieres cambiar?</label><textarea id="nota-${esc(id)}"></textarea>
+        <div class="actions"><button class="btn primary" data-act="cambios">Enviar cambios</button><button class="btn" data-act="cancel">Cancelar</button></div></div>`;
+      zone.querySelector("textarea").focus();
+    } else if (b.dataset.act === "cancel") { zone.textContent = ""; }
+    else if (b.dataset.act === "pub" || b.dataset.act === "cambios") {
+      b.disabled = true;
+      const now = new Date().toISOString();
+      const patch = b.dataset.act === "pub"
+        ? { estado: "aprobado", aprobado_en: now, programado_para: zone.dataset.slot || null, actualizado: now }
+        : { estado: "cambios", nota_usuario: zone.querySelector("textarea").value.trim(), actualizado: now, paso_actual: "Esperando a Claude para aplicar tus cambios" };
+      try { await db.doc("videos/" + id).update(patch); setStatus(b.dataset.act === "pub" ? "Aprobado. Claude lo subirá en la franja indicada." : "Cambios enviados. Claude los verá la próxima vez que revise el panel."); }
+      catch (err) { b.disabled = false; setStatus(err?.code === "invalid_argument" ? "No tienes permiso para cambiar este panel." : "No se pudo guardar. Prueba otra vez en unos segundos."); }
+    }
+  });
+
+  $("prev").onclick = () => { view.setMonth(view.getMonth() - 1); renderCal(); };
+  $("next").onclick = () => { view.setMonth(view.getMonth() + 1); renderCal(); };
+  $("todayBtn").onclick = () => { view = new Date(); view.setDate(1); renderCal(); };
+  const setStatus = (t) => { $("status").textContent = t; };
+
+  render();
+
+  // ---------- data
+  (async () => {
+    db = await window.claude?.use?.("db");
+    const user = await window.claude?.use?.("user");
+    if (!db) { setStatus("La base de datos no está disponible en esta vista. Abre el panel con tu cuenta de Claude."); return; }
+    canWrite = (await user?.isOwner?.()) ?? false;
+    let got = 0; const timer = setTimeout(() => { if (got < 2) setStatus("Los datos tardan en llegar; puede que lo que ves no esté al día."); }, 10000);
+    db.collection("videos").onSnapshot((s) => {
+      videos = s.docs.map((d) => ({ id: d.id, ...d.data() })); if (!s.metadata.fromCache) { got |= 1; }
+      if (got >= 1) { clearTimeout(timer); setStatus(canWrite ? "" : "Vista de solo lectura."); }
+      render();
+    }, () => { clearTimeout(timer); setStatus("Se perdió la conexión con la base de datos. Recarga la página para volver a intentarlo."); });
+    db.doc("config/horario").onSnapshot((s) => { horario = s.exists ? s.data() : null; render(); }, () => {});
+  })();
+})();
+</script>
