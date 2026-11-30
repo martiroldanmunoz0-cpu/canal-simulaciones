@@ -323,7 +323,8 @@ def b07(fig, t, E, fx):
         if n:
             st.add_patch(mp.FancyBboxPatch((520, 860), 1300, 150, boxstyle="round,pad=0,rounding_size=16", fc=PAPER, ec=BG, lw=3, zorder=70))
             txt = "“" + QUOTE[:n] + ("”" if n == len(QUOTE) else "|")
-            st.text(1170, 935, txt[:46] + ("\n" + txt[46:] if len(txt) > 46 else ""), fontsize=28, color=BG, fontfamily=SERIF, ha="center", va="center", zorder=71)
+            cut = QUOTE.rfind(" ", 0, 46) + 1
+            st.text(1170, 935, txt[:cut] + ("\n" + txt[cut + 1:] if len(txt) > cut + 1 else ""), fontsize=28, color=BG, fontfamily=SERIF, ha="center", va="center", zorder=71)
     if t > T_trans - .2: st.add_patch(mp.Rectangle((0, 0), W, H, fc="#0b0f1a", alpha=.6 * ease((t - T_trans + .2) / .3), zorder=40))
     texto_pop(fig, .5, .9, "TUESDAY, OCT 20", t, T_tue, size=80, color=PAPER, salida=T_sent - .3)
     texto_pop(fig, .2, .45, "2 months on the job", t, T_green, size=36, color=GOLD, font=MONO, salida=T_trans - .1)
