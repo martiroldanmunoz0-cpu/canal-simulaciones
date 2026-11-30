@@ -29,7 +29,8 @@ Lee SIEMPRE la carpeta `contexto/` al empezar una conversación nueva:
   https://martiroldanmunoz0-cpu.github.io/canal-simulaciones/ . Datos en `data/*.json` (videos, ideas, config,
   historial, problemas, canal, gasto, saldo). Estados de vídeo: en_marcha | revisar | cambios | aprobado |
   programado | publicado | descartado. Automatizaciones en `.github/workflows/` + `pipeline/` (ver CONFIGURACION.md).
-  Vídeos terminados: rama `gh-pages`, `videos/<id>.mp4` y `.jpg`; luego lanzar «Actualizar panel».
+  Vídeos terminados: rama `gh-pages`, `videos/<id>.mp4` y `.jpg`. Para que la web los publique, después hay que
+  hacer un commit en `main` que toque `web/` (p. ej. actualizar `web/version.txt`): Pages solo se despliega desde main.
   Al empezar cada sesión: `git pull` y revisa vídeos en `en_marcha` y `cambios`. Cada cambio de estado se
   escribe en `data/videos.json` y se sube con commit + push.
 - SIEMPRE que empieces, rehagas, termines o cambies un vídeo, actualiza su `estado`/`pasos`/`paso_actual` en

@@ -356,7 +356,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
     const list = byEstado("revisar"), el = $("#revisar-list"), tab = $('nav button[data-t="revisar"]'), n = $("#n-revisar");
     tab.hidden = !list.length; n.textContent = list.length; n.hidden = !list.length;
     if (!list.length) { el.innerHTML = `<div class="empty">No hay vídeos pendientes de revisar.</div>`; if (store.get("tab") === "revisar") show("calendario"); return; }
-    el.innerHTML = `<div class="grid">${list.map(v => { const f = files[v.id] || {}, src = safe(f.v || v.video_url), poster = safe(f.p || v.miniatura), d = dupes(v);
+    el.innerHTML = `<div class="grid">${list.map(v => { const f = files[v.id] || {}, ver = "?v=" + encodeURIComponent(v.actualizado || ""), src = safe(f.v || v.video_url) && safe(f.v || v.video_url) + ver, poster = safe(f.p || v.miniatura) && safe(f.p || v.miniatura) + ver, d = dupes(v);
       return `<article class="vcard">${src ? `<video controls playsinline preload="none"${poster ? ` poster="${esc(poster)}"` : ""} src="${esc(src)}"></video>` : poster ? `<img class="thumb" alt="Miniatura" src="${esc(poster)}">` : ""}
         <div class="vbody"><div><span class="pill serie">${esc(v.serie || "")}</span>${v.duracion ? `<span class="pill">${esc(v.duracion)}</span>` : ""}</div>
         <h4>${esc(v.titulo)}</h4><div class="meta">Terminado ${esc(rel(v.actualizado))}</div>
