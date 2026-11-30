@@ -19,7 +19,7 @@
   YT_REFRESH_TOKEN (pasos en CONFIGURACION.md).
 
 ## Vídeo 01
-- TERMINADO (4:48, voz clonada, personajes). En `gh-pages`: videos/01-invest-100-a-month.mp4/.jpg. Estado en panel: revisar.
+- REHECHO en estilo 2 (4:47) con `v2/render_full.py` (escenas 1-3 en `v2/render_v3.py`). En `gh-pages`: videos/01-invest-100-a-month.mp4/.jpg. Estado en panel: revisar.
 
 ## Pendiente
 - Voz del vídeo 01 y revisión final por el usuario. Subida manual del primero.
