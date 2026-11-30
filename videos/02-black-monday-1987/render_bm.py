@@ -326,11 +326,11 @@ def b07(fig, t, E, fx):
             st.text(1170, 935, txt[:46] + ("\n" + txt[46:] if len(txt) > 46 else ""), fontsize=28, color=BG, fontfamily=SERIF, ha="center", va="center", zorder=71)
     if t > T_trans - .2: st.add_patch(mp.Rectangle((0, 0), W, H, fc="#0b0f1a", alpha=.6 * ease((t - T_trans + .2) / .3), zorder=40))
     texto_pop(fig, .5, .9, "TUESDAY, OCT 20", t, T_tue, size=80, color=PAPER, salida=T_sent - .3)
-    texto_pop(fig, .15, .45, "2 months on the job", t, T_green, size=36, color=GOLD, font=MONO, salida=T_trans - .1)
+    texto_pop(fig, .2, .45, "2 months on the job", t, T_green, size=36, color=GOLD, font=MONO, salida=T_trans - .1)
     texto_pop(fig, .5, .55, "THE MONEY WON'T RUN OUT", t, T_trans, size=88, color=GOLD, salida=T_six - .1, rot=-3)
     if t > T_six - .1:
-        texto_pop(fig, .35, .55, "TUE +5.9%", t, T_six, size=96, color=GREEN)
-        texto_pop(fig, .67, .55, "WED +10.2%", t, T_ten, size=96, color=GREEN)
+        texto_pop(fig, .26, .62, "TUE +5.9%", t, T_six, size=84, color=GREEN)
+        texto_pop(fig, .74, .46, "WED +10.2%", t, T_ten, size=84, color=GREEN)
         particulas(escenario(fig), W * .67, H * .55, t, T_ten, n=50, color=GREEN, vel=700, seed=9, simbolo="▲")
 
 
