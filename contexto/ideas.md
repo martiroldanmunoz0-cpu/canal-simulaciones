@@ -35,3 +35,13 @@
   "Cuándo están conectados tus espectadores" de YouTube Analytics y actualizar `config/horario`.
 - ANTI-REPETICIÓN: antes de proponer, crear o subir un vídeo, Claude revisa el panel (colección `videos`,
   campo `tema` y títulos) y la lista de vídeos del canal de YouTube. Si el tema ya está, no se hace.
+
+## Más animación (30-11, tras ver el vídeo 1)
+- El vídeo 1 se ve "plano". Quiere más animación e interacciones para retener: cámara, personajes que actúan,
+  sincronía con la voz, efectos, música, subtítulos palabra a palabra. Prueba v2 en `videos/01-invest-100-a-month/v2/`.
+
+## Historias de mercado y ACTUALIDAD (30-11)
+- Vídeos-historia: el crack de 1929, el Lunes Negro (1987), por qué una empresa se disparó en bolsa, por qué
+  de repente caen todas las acciones…
+- MUY IMPORTANTE: contenido al día (noticias de bolsa/economía recientes). Lo ve como gran ventaja.
+- Encaja como serie nueva (ver formatos.md: "Why It Moved") y como prioridad del buscador de ideas.

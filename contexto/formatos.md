@@ -16,3 +16,7 @@
    - I Rebuilt the Credit Score Algorithm. Here's What Actually Moves It
 
 Datos de referencia en `investigacion/`.
+7. **Why It Moved** (historias de mercado, con actualidad como prioridad): por qué una acción o el mercado
+   se movió, contado como historia con datos reales de precios y documentos (SEC, Fed, noticias con fuente).
+   - Históricos: The 1929 Crash, Minute by Minute · Black Monday 1987: The Day the Market Fell 22.6%
+   - Actualidad: "Why [company] just jumped/crashed X% this week" (siempre con fuentes y fecha; no es consejo financiero)
