@@ -1,0 +1,4 @@
+out/
+*.npz
+audio/*.pad.wav
+__pycache__/

@@ -1,0 +1,30 @@
+{
+ "title": "I Simulated 10,000 Americans Investing $100 a Month",
+ "thumbnail_text": "$97K or $719K?",
+ "scenes": [
+  {"id": "s01_hook", "visual": "fan",
+   "text": "You could invest a hundred dollars a month for forty years, and still lose almost half your retirement to one single decision. I simulated ten thousand lives to find it."},
+  {"id": "s02_deal", "visual": "deal",
+   "text": "Here's the deal every one of them gets. A hundred dollars a month, starting at age twenty-five, into the US stock market. Forty years. That's forty-eight thousand dollars of their own money. Every number in this video is in today's dollars, so inflation is already taken out. No fees, no taxes. Just the market."},
+  {"id": "s03_data", "visual": "history",
+   "text": "And this isn't made-up market data. I used Robert Shiller's monthly record of the US stock market, going all the way back to 1871. Prices, dividends, and inflation, every single month, for a hundred and fifty-two years. The Great Depression is in here. So are the seventies, the dot-com crash, and 2008."},
+  {"id": "s04_method", "visual": "blocks",
+   "text": "To build ten thousand different lives, I cut that history into real three-year stretches, and stitched them together at random. So every simulated person lives through forty years made of real market history, crashes and recoveries included, just in a different order. Some get the Depression early. Some get it right before they retire. Some never see it at all."},
+  {"id": "s05_run", "visual": "run",
+   "text": "So let's hit play. Forty years. Ten thousand people. Same hundred dollars a month. For the first decade, everyone looks about the same. Then compounding kicks in, and the lines start pulling apart. By year forty, they're not even in the same universe."},
+  {"id": "s06_results", "visual": "hist",
+   "text": "Here's where they land. The typical person, the median, retires with about two hundred and sixty thousand dollars. From forty-eight thousand put in. But look at the spread. One in ten ends up with less than ninety-seven thousand. One in ten ends up with more than seven hundred thousand. Same money. Same discipline. And only about one person in a hundred ended up with less than they put in."},
+  {"id": "s07_extremes", "visual": "extremes",
+   "text": "The unluckiest life in the whole simulation turned forty-eight thousand dollars into about fourteen thousand. The luckiest turned it into four point three million. Those two did nothing differently. The only difference was the order their years came in. That's sequence luck, and you don't get to choose it."},
+  {"id": "s08_reality", "visual": "windows",
+   "text": "Now, stitching history together can create extremes that never actually happened. So here's a reality check. I ran every real forty-year stretch in the data, in order, no shuffling. There are one thousand three hundred and fifty of them. The worst one started in January 1881, and still turned forty-eight thousand into seventy-eight thousand. The best started in August 1919, right before the roaring twenties, and reached about five hundred and eleven thousand. The real median: two hundred and twenty thousand. And not a single real forty-year stretch lost money."},
+  {"id": "s09_panic_rule", "visual": "panic_example",
+   "text": "So far, these people are robots. They never flinch. So I gave them one very human rule. If their savings ever drop thirty percent from their high, they panic. They sell everything, park it in cash, and they keep saving into cash. They only buy back in once the market has fully recovered to where it was before. It sounds careful. It feels safe."},
+  {"id": "s10_panic_results", "visual": "panic_hist",
+   "text": "Here's what happened. Ninety-one percent of them hit that thirty percent drop at least once. Over forty years, it's almost guaranteed. And the ones who panicked sat out of the market for almost nine years, typically. Same market. Same people. Their median retirement fell from about two hundred and forty-four thousand dollars, to about one hundred and thirty-nine thousand. That one decision cost them forty-three percent of everything. That's the decision from the start of this video."},
+  {"id": "s11_late", "visual": "late",
+   "text": "One more experiment. What if you start at thirty-five instead of twenty-five? Same hundred dollars, thirty years instead of forty. The median drops from two hundred and sixty thousand to about one hundred and twenty-three thousand. Less than half, for skipping just ten years. And here's the part that surprised me. Even if the late starter doubles it, two hundred dollars a month, seventy-two thousand of their own money, they still end up with about two hundred and forty-five thousand. Less than the twenty-five-year-old who put in twenty-four thousand dollars less."},
+  {"id": "s12_close", "visual": "close",
+   "text": "So, after ten thousand lives, here's what actually decided who got rich. Time, which you control. Not selling in a crash, which you control. And luck, which you don't. Two out of three. The data source and the exact method behind every number are in the description. This isn't financial advice, it's a simulation. But if you want to see what I simulate next, you know what to do."}
+ ]
+}
