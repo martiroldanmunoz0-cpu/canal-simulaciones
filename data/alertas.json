@@ -1,1 +1,49 @@
-[]
+[
+ {
+  "id": "alerta-202611301900-1",
+  "serie": "Why It Moved",
+  "intensidad": 9,
+  "fecha": "2026-11-27",
+  "titular": "Mejor semana del S&P 500 desde abril de 2025 (+5,6 %); Nasdaq +6,7 % y Nvidia +20 %",
+  "que_paso": "Semana del 23 al 27 de noviembre: el S&P 500 subió un 5,6 % y el Nasdaq un 6,68 %; Nvidia, en torno a un 20 % en la semana según el resumen semanal del Dow. Las cifras varían algo según la fuente.",
+  "por_que_importa": "Rebote histórico tras un noviembre flojo: mucha gente en EE. UU. buscará por qué ha subido tanto y si es buen momento.",
+  "idea_video": "Why the Market Just Had Its Best Week in 19 Months",
+  "fuentes": [
+   "https://stockmarketwatch.com/indices/dowjones/reports/week-of-november-23-2026",
+   "https://wtop.com/world/2026/11/asian-markets-advance-following-last-weeks-rally-on-wall-street"
+  ],
+  "estado": "pendiente",
+  "detectada": "2026-11-30T19:32:39Z"
+ },
+ {
+  "id": "alerta-202611301900-2",
+  "serie": "Paper Trail",
+  "intensidad": 8,
+  "fecha": "2026-11-30",
+  "titular": "CrowdStrike compra Zscaler por unos 43.900 millones de dólares en acciones",
+  "que_paso": "CrowdStrike anunció la compra de Zscaler en una operación en acciones valorada en unos 43.900 millones de dólares; las ciberseguridad lideró la bolsa el lunes (Palo Alto +11 %, CrowdStrike +7 %, según CNBC a media sesión).",
+  "por_que_importa": "Una de las mayores fusiones tecnológicas del año: los documentos de la operación (SEC) dan para contar quién gana y cuánto.",
+  "idea_video": "Inside CrowdStrike's $44 Billion Zscaler Deal",
+  "fuentes": [
+   "https://cnbc.com/2026/11/30/stocks-moving-the-most-today-live-updates.html"
+  ],
+  "estado": "pendiente",
+  "detectada": "2026-11-30T19:32:39Z"
+ },
+ {
+  "id": "alerta-202611301900-3",
+  "serie": "Why It Moved",
+  "intensidad": 7,
+  "fecha": "2026-11-30",
+  "titular": "Anthropic, que salió a bolsa este mes, sube entre un 7 % y un 11 % en un día",
+  "que_paso": "Anthropic empezó a cotizar en Wall Street este mes; el 27 de noviembre cerró con +11 % y el lunes 30 subía entre un 7 % y un 11 % según la fuente.",
+  "por_que_importa": "Una de las salidas a bolsa más seguidas del año. Ojo: Claude es de Anthropic, así que este vídeo tendría conflicto de interés y habría que tratarlo con especial neutralidad o descartarlo.",
+  "idea_video": "What Anthropic's First Weeks on Wall Street Tell Us",
+  "fuentes": [
+   "https://cnbc.com/2026/11/30/stocks-moving-the-most-today-live-updates.html",
+   "https://www.stocktitan.net/articles/stock-market-today-live-november-30-2026"
+  ],
+  "estado": "pendiente",
+  "detectada": "2026-11-30T19:32:39Z"
+ }
+]
