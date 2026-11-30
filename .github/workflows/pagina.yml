@@ -4,8 +4,8 @@ name: Actualizar panel
 on:
   workflow_dispatch: {}
   push:
-    branches: [main]
-    paths: ["web/**"]
+    branches: [main, gh-pages]
+    paths: ["web/**", "videos/**"]
 
 permissions:
   contents: read
