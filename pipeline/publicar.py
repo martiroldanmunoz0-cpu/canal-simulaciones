@@ -53,7 +53,7 @@ def main():
         except Exception as e:
             problema(f"No se pudo subir a YouTube: {v['titulo']}", str(e)[:500], v["id"]); continue
         jpg = os.path.join(medios, "videos", v["id"] + ".jpg")
-        if os.path.exists(jpg):
+        if os.path.exists(jpg) and v.get("tipo") != "short":  # YouTube no admite miniatura personalizada en Shorts
             try:
                 yt.thumbnails().set(videoId=r["id"], media_body=MediaFileUpload(jpg, mimetype="image/jpeg")).execute()
             except Exception as e:  # miniaturas personalizadas requieren canal verificado por teléfono

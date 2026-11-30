@@ -26,3 +26,8 @@
 - Vídeo 02 (serie The Fine Print o Paper Trail para variar formato).
 - Automatización: API de Claude + YouTube Data API (OAuth) desde tarea programada. Claves como secretos.
 - Créditos de vidIQ agotados el 30-11.
+
+## 30-nov-2026 (noche)
+- Vídeo 01 subido a YouTube (Q8t3G2Mv52U), privado+programado. Miniatura falló: falta verificar el canal por teléfono (youtube.com/verify). Pendiente auditoría de la API.
+- Vídeo 02 Black Monday (3:25) y sus 2 Shorts (0:33, 0:36) en «Revisar».
+- Siguiente: vídeo largo del trading ("What Really Happens When You Press 'Buy'"), aprobado por el usuario.
