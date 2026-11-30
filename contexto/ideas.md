@@ -64,3 +64,11 @@
 - 30-11: rechazó las 3 primeras alertas (mejor semana del S&P en 19 meses, CrowdStrike-Zscaler 44.000 M$, Anthropic +11 %). Listón más alto: intensidad >= 8 y solo noticias históricas o impactantes.
 
 - 30-11: YouTube se configura DESDE CERO (proyecto de Google propio `margin-notes`), sin reutilizar nada de Curiosidario. Pasos en CONFIGURACION.md.
+
+## Shorts (propuesta del usuario, 30-nov-2026)
+- El usuario propone hacer también Shorts. Plan propuesto por Claude:
+  - 2-3 Shorts por cada vídeo largo, en vertical 1080x1920 RE-RENDERIZADO (no recortar el horizontal), 30-50 s.
+  - Cada Short se entiende solo: gancho en el primer segundo + un único dato fuerte + final que lleva al vídeo largo (enlace "vídeo relacionado").
+  - Mismo estilo: personajes, frases grandes que aparecen y desaparecen, subtítulos palabra a palabra, voz clonada (frases nuevas, no cortadas del largo).
+  - Shorts propios para noticias bomba (rápidos de producir, llegan antes).
+  - Panel: tipo "short" en videos.json, franjas propias (mismo día que el largo o el día siguiente).
