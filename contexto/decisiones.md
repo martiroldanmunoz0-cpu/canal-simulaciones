@@ -33,3 +33,9 @@
 ## Publicar cada día (01-12-2026)
 - Norma del usuario: sin días de separación. Franjas TODOS los días: vídeo largo a las 15:00 ET; Shorts a las 12:00 y
   19:00 ET. Se llena el primer día con hueco (1 largo + 2 Shorts); si está lleno, pasa al día siguiente, y así.
+
+## Títulos con palabra clave (01-12-2026)
+- Norma del usuario: cada título lleva la palabra clave que la gente BUSCA (p. ej. «trading», «stock market»,
+  «401k», «credit score»), al principio si se puede, para salir en búsquedas. Además: <60 caracteres, una cifra
+  concreta y que no repita el texto de la miniatura (comprobar con `.claude/skills/yt-package/title.py`).
+- Aplicado al vídeo 03: «What Really Happens When You Press 'Buy'» → «How Stock Trading Works: Follow One $100 Order» (94/100).

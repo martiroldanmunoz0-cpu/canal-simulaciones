@@ -1,5 +1,5 @@
 # Title
-What Really Happens When You Press 'Buy'
+How Stock Trading Works: Follow One $100 Order
 
 # Description
 You tap Buy on a $100 stock. In under a second, your order travels through companies you never see, and some of them pay for the privilege. Let's follow one order from your phone to the clearing house: payment for order flow, the spread, the NBBO, the SEC's 2026 proposal to scrap the order protection rule, T+1 settlement, and what the research says about people who trade all day.

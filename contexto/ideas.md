@@ -86,3 +86,4 @@
   público que reacciona), símbolos sobre la cabeza (! ? ♥, mareo), cámara que se acerca a quien habla, plano por
   encima del hombro, pantalla partida «mientras tanto…», objetos con cara que también hablan.
 - Se adapta a nuestro motor Python (`herramientas/personajes.py`), con nuestro estilo (formas simples, colores de marca).
+- 01-12: títulos con palabras clave de búsqueda (ej. «trading» en el de trading) para salir cuando alguien busca.
