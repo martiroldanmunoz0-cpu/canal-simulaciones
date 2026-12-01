@@ -29,3 +29,7 @@
 - Aprobado el estilo de la prueba `pruebas/interacciones/demo.py`: en los vídeos nuevos los personajes interactúan entre
   ellos (bocadillos, gritos, símbolos ! ? ♥ $, apretón de manos, reacciones en cadena del público, zoom hacia quien habla)
   con `herramientas/interacciones.py`. Se siguen creando personajes y escenas nuevos para cada guion.
+
+## Publicar cada día (01-12-2026)
+- Norma del usuario: sin días de separación. Franjas TODOS los días: vídeo largo a las 15:00 ET; Shorts a las 12:00 y
+  19:00 ET. Se llena el primer día con hueco (1 largo + 2 Shorts); si está lleno, pasa al día siguiente, y así.

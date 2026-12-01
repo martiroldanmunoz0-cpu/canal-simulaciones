@@ -2,33 +2,97 @@
  "zona": "America/New_York",
  "franjas": [
   {
+   "dia": "lun",
+   "hora": "15:00"
+  },
+  {
    "dia": "mar",
    "hora": "15:00"
   },
   {
+   "dia": "mie",
+   "hora": "15:00"
+  },
+  {
+   "dia": "jue",
+   "hora": "15:00"
+  },
+  {
+   "dia": "vie",
+   "hora": "15:00"
+  },
+  {
    "dia": "sab",
-   "hora": "10:00"
+   "hora": "15:00"
+  },
+  {
+   "dia": "dom",
+   "hora": "15:00"
   }
  ],
- "horario_fuente": "hipótesis inicial para finanzas en EE. UU. (sin datos del canal todavía); se cambiará por las horas de YouTube Analytics",
+ "horario_fuente": "Todos los días: 1 vídeo largo a las 15:00 ET (norma del usuario 01-12: publicar cada día, si el día está lleno pasa al siguiente). Hora por ajustar con YouTube Analytics.",
  "margen_minutos": 45,
  "categoria": "27",
  "declarar_contenido_sintetico": false,
  "franjas_shorts": [
   {
+   "dia": "lun",
+   "hora": "12:00"
+  },
+  {
+   "dia": "lun",
+   "hora": "19:00"
+  },
+  {
+   "dia": "mar",
+   "hora": "12:00"
+  },
+  {
+   "dia": "mar",
+   "hora": "19:00"
+  },
+  {
    "dia": "mie",
    "hora": "12:00"
+  },
+  {
+   "dia": "mie",
+   "hora": "19:00"
+  },
+  {
+   "dia": "jue",
+   "hora": "12:00"
+  },
+  {
+   "dia": "jue",
+   "hora": "19:00"
   },
   {
    "dia": "vie",
    "hora": "12:00"
   },
   {
+   "dia": "vie",
+   "hora": "19:00"
+  },
+  {
+   "dia": "sab",
+   "hora": "12:00"
+  },
+  {
+   "dia": "sab",
+   "hora": "19:00"
+  },
+  {
    "dia": "dom",
    "hora": "12:00"
+  },
+  {
+   "dia": "dom",
+   "hora": "19:00"
   }
  ],
- "horario_shorts_fuente": "hipótesis inicial: Shorts a mediodía ET los días sin vídeo largo; se ajustará con YouTube Analytics",
+ "horario_shorts_fuente": "Todos los días: 2 Shorts, 12:00 y 19:00 ET. Hora por ajustar con YouTube Analytics.",
  "limite_diario": {
   "largo": 1,
   "short": 2
