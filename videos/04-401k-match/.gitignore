@@ -1,0 +1,5 @@
+out/
+audio/
+shorts/out/
+shorts/audio/
+!out/results.json

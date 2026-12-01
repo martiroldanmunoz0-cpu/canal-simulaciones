@@ -167,21 +167,21 @@
  },
  {
   "id": "04-401k-match",
-  "titulo": "401k Match: Why the 3% Default Can Cost You $200,000",
+  "titulo": "401k Match: Why 3% Could Cost You $169,000",
   "serie": "Real Life Money",
   "tema": "401k-match-default-3-percent",
   "estado": "en_marcha",
   "pasos": {
    "datos": true,
    "guion": true,
-   "escenas": false,
+   "escenas": true,
    "voz": false,
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Guion escrito; instalando la voz",
+  "paso_actual": "Escenas y miniatura listas; esperando a que se instale la voz",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:10:10Z"
+  "actualizado": "2026-12-01T21:23:13Z"
  },
  {
   "id": "04-401k-match-short1",
@@ -192,15 +192,15 @@
   "tema": "401k-default-trap",
   "estado": "en_marcha",
   "pasos": {
-   "guion": false,
+   "guion": true,
    "voz": false,
-   "escenas": false,
+   "escenas": true,
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "En cola: después del vídeo largo",
+  "paso_actual": "Guion y escenas verticales listos; esperando la voz",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:08:34Z"
+  "actualizado": "2026-12-01T21:23:13Z"
  },
  {
   "id": "04-401k-match-short2",
@@ -211,15 +211,15 @@
   "tema": "401k-match-instant-return",
   "estado": "en_marcha",
   "pasos": {
-   "guion": false,
+   "guion": true,
    "voz": false,
-   "escenas": false,
+   "escenas": true,
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "En cola: después del vídeo largo",
+  "paso_actual": "Guion y escenas verticales listos; esperando la voz",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:08:34Z"
+  "actualizado": "2026-12-01T21:23:13Z"
  },
  {
   "id": "04-401k-match-short3",
@@ -230,15 +230,15 @@
   "tema": "401k-vesting",
   "estado": "en_marcha",
   "pasos": {
-   "guion": false,
+   "guion": true,
    "voz": false,
-   "escenas": false,
+   "escenas": true,
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "En cola: después del vídeo largo",
+  "paso_actual": "Guion y escenas verticales listos; esperando la voz",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:08:34Z"
+  "actualizado": "2026-12-01T21:23:13Z"
  },
  {
   "id": "04-401k-match-short4",
@@ -249,14 +249,14 @@
   "tema": "401k-start-age",
   "estado": "en_marcha",
   "pasos": {
-   "guion": false,
+   "guion": true,
    "voz": false,
-   "escenas": false,
+   "escenas": true,
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "En cola: después del vídeo largo",
+  "paso_actual": "Guion y escenas verticales listos; esperando la voz",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:08:34Z"
+  "actualizado": "2026-12-01T21:23:13Z"
  }
 ]
