@@ -41,7 +41,7 @@
   "titulo": "Black Monday 1987: How a Safety Rule Crashed Wall Street",
   "serie": "Why It Moved",
   "tema": "black-monday-1987",
-  "estado": "programado",
+  "estado": "publicado",
   "pasos": {
    "datos": true,
    "guion": true,
@@ -66,7 +66,8 @@
    "greenspan 1987"
   ],
   "programado_para": "2026-12-01T20:00:00Z",
-  "youtube_id": "Rr4PnV_NKuc"
+  "youtube_id": "Rr4PnV_NKuc",
+  "publicado_en": "2026-12-01T20:00:18Z"
  },
  {
   "id": "02-black-monday-1987-short1",
@@ -75,7 +76,7 @@
   "titulo": "The Dow Fell 22.6% in ONE Day #shorts",
   "serie": "Why It Moved",
   "tema": "black-monday-1987-short1",
-  "estado": "programado",
+  "estado": "publicado",
   "pasos": {
    "guion": true,
    "voz": true,
@@ -96,7 +97,8 @@
    "shorts"
   ],
   "programado_para": "2026-12-01T17:00:00Z",
-  "youtube_id": "QPwYrw16cVQ"
+  "youtube_id": "QPwYrw16cVQ",
+  "publicado_en": "2026-12-01T17:00:35Z"
  },
  {
   "id": "02-black-monday-1987-short2",
@@ -105,7 +107,7 @@
   "titulo": "The Safety Rule That Crashed Wall Street #shorts",
   "serie": "Why It Moved",
   "tema": "black-monday-1987-short2",
-  "estado": "programado",
+  "estado": "publicado",
   "pasos": {
    "guion": true,
    "voz": true,
@@ -126,7 +128,8 @@
    "shorts"
   ],
   "programado_para": "2026-12-01T16:00:00Z",
-  "youtube_id": "hbGyTng3JFQ"
+  "youtube_id": "hbGyTng3JFQ",
+  "publicado_en": "2026-12-01T16:00:32Z"
  },
  {
   "id": "03-press-buy",
