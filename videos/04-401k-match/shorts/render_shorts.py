@@ -39,7 +39,7 @@ def palabras():
     from faster_whisper import WhisperModel
     m = WhisperModel("small.en", device="cpu", compute_type="int8"); out = {}
     for s in SCRIPT["scenes"]:
-        segs, _ = m.transcribe(os.path.join(HERE, "audio", s["id"] + ".wav"), beam_size=1, word_timestamps=True, language="en")
+        segs, _ = m.transcribe(__import__("librosa").load(os.path.join(HERE, "audio", s["id"] + ".wav"), sr=16000)[0], beam_size=1, word_timestamps=True, language="en")
         out[s["id"]] = [{"w": w.word.strip(), "a": round(float(w.start), 2), "b": round(float(w.end), 2)} for g in segs for w in g.words]
         print(s["id"], " ".join(x["w"] for x in out[s["id"]]), flush=True)
     json.dump(out, open(os.path.join(HERE, "palabras.json"), "w"), indent=0)
@@ -56,7 +56,7 @@ class Escena:
 
     def T(self, *alts, n=0, defecto=None):
         """Momento en que se dice una palabra o frase (admite varias palabras: "one month")."""
-        lim = lambda w: w.lower().strip(".,!?\"'")
+        lim = lambda w: w.lower().strip(".,!?\"'$")
         for a in alts:
             ps = a.lower().split(); k = 0
             for i in range(len(self.w) - len(ps) + 1):
@@ -132,8 +132,8 @@ def barra(st, x, y0, w, h, color, label, valor, t, t0, dur=.6, z=40, size=40):
 
 # ================================================================ SHORT 1 · el 3 % que te cuesta $169K
 def s1(fig, t, E):
-    T3, T50, Thalf, T750, T1871, T169, Tch = (E.T("three"), E.T("fifty cents", "fifty"), E.T("half"), E.T("seven"), E.T("1871", "eighteen"),
-                                             E.T("one hundred sixty", "hundred", "169"), E.T("full story", "full"))
+    T3, T50, Thalf, T750, T1871, T169, Tch = (E.T("three", "3"), E.T("fifty cents", "50 cents"), E.T("half"), E.T("seven", "750"), E.T("1871", "eighteen"),
+                                             E.T("one hundred sixty", "hundred", "169"), E.T("full story", "full stor"))
     capa(fig, [(0, "#14261f"), (1, "#24403a")])
     st = escenario(fig, W, H)
     st.add_patch(mp.Rectangle((0, 0), W, 700, fc="#203a31", zorder=-5))
@@ -179,16 +179,16 @@ def s1(fig, t, E):
 
 
 def s1_sfx(E):
-    E.sfx += [("pop", .1, .5), ("thud", E.T("three"), .9), ("pop", E.T("fifty cents", "fifty"), .6), ("sad_trombone", E.T("half"), .45),
-              ("whoosh", E.T("1871", "eighteen"), .6), ("cash", E.T("one hundred sixty", "hundred", "169"), .9), ("pop", E.T("full story", "full"), .6)]
-    for i in range(5): E.sfx.append(("coin", E.T("seven") + .2 + i * .3, .4))
-    E.fx += [(E.T("three"), "punch", .05), (E.T("one hundred sixty", "hundred", "169"), "shake", 12), (E.T("one hundred sixty", "hundred", "169"), "flash", .3)]
+    E.sfx += [("pop", .1, .5), ("thud", E.T("three", "3"), .9), ("pop", E.T("fifty cents", "50 cents"), .6), ("sad_trombone", E.T("half"), .45),
+              ("whoosh", E.T("1871", "eighteen"), .6), ("cash", E.T("one hundred sixty", "hundred", "169"), .9), ("pop", E.T("full story", "full stor"), .6)]
+    for i in range(5): E.sfx.append(("coin", E.T("seven", "750") + .2 + i * .3, .4))
+    E.fx += [(E.T("three", "3"), "punch", .05), (E.T("one hundred sixty", "hundred", "169"), "shake", 12), (E.T("one hundred sixty", "hundred", "169"), "flash", .3)]
 
 
 # ================================================================ SHORT 2 · +50 % el mismo día
 def s2(fig, t, E):
-    Tq, Tmatch, Tdol, T150, Tdd, T100, Tpick, Tone, Tch = (E.T("what"), E.T("match"), E.T("every dollar", "every"), E.T("dollar fifty", "fifty", n=0),
-                                                           E.T("dollar for", "for"), E.T("one hundred"), E.T("stock", "picker"), E.T("one in", "four"), E.T("full story", "full"))
+    Tq, Tmatch, Tdol, T150, Tdd, T100, Tpick, Tone, Tch = (E.T("what"), E.T("match"), E.T("every dollar", "every"), E.T("1.50", "dollar fifty"),
+                                                           E.T("dollar for", "for"), E.T("one hundred", "100"), E.T("stock", "picker"), E.T("one in", "1 in"), E.T("full story", "full stor"))
     capa(fig, [(0, "#14261f"), (1, "#1f3a2e")])
     st = escenario(fig, W, H)
     if t < Tmatch:
@@ -223,16 +223,16 @@ def s2(fig, t, E):
 
 
 def s2_sfx(E):
-    E.sfx += [("ding", E.T("what"), .6), ("coin", E.T("every dollar", "every") + .4, .8), ("coin", E.T("dollar fifty", "fifty") + .4, .8),
-              ("cash", E.T("dollar fifty", "fifty") + .6, .6), ("ding", E.T("one hundred"), .7), ("boing", E.T("stock", "picker"), .5),
-              ("thud", E.T("one in", "four") + .6, .8), ("pop", E.T("full story", "full"), .6)]
-    E.fx += [(E.T("what"), "punch", .05), (E.T("one hundred"), "flash", .3), (E.T("one in", "four") + .6, "shake", 10)]
+    E.sfx += [("ding", E.T("what"), .6), ("coin", E.T("every dollar", "every") + .4, .8), ("coin", E.T("1.50", "dollar fifty") + .4, .8),
+              ("cash", E.T("1.50", "dollar fifty") + .6, .6), ("ding", E.T("one hundred", "100"), .7), ("boing", E.T("stock", "picker"), .5),
+              ("thud", E.T("one in", "1 in") + .6, .8), ("pop", E.T("full story", "full stor"), .6)]
+    E.fx += [(E.T("what"), "punch", .05), (E.T("one hundred", "100"), "flash", .3), (E.T("one in", "1 in") + .6, "shake", 10)]
 
 
 # ================================================================ SHORT 3 · vesting
 def s3(fig, t, E):
-    Tq, Tvest, Tlaw, Tleave, T4375, Town, Tch = (E.T("thinking"), E.T("vesting"), E.T("law"), E.T("leave"), E.T("four thousand", "four"),
-                                                 E.T("own"), E.T("full story", "full"))
+    Tq, Tvest, Tlaw, Tleave, T4375, Town, Tch = (E.T("thinking"), E.T("vesting"), E.T("law"), E.T("leave"), E.T("four thousand", "4,375"),
+                                                 E.T("own"), E.T("full story", "full stor"))
     capa(fig, [(0, "#2a1d1a"), (1, "#3b2a24")])
     st = escenario(fig, W, H)
     if t < Tlaw - .2:
@@ -271,17 +271,17 @@ def s3(fig, t, E):
 
 def s3_sfx(E):
     E.sfx += [("boing", E.T("thinking"), .5), ("thud", E.T("vesting"), .9), ("scribble", E.T("vesting") + .3, .6), ("whoosh", E.T("law"), .5),
-              ("sad_trombone", E.T("leave") + .6, .5), ("thud", E.T("four thousand", "four"), .9), ("ding", E.T("own"), .5), ("pop", E.T("full story", "full"), .6)]
+              ("sad_trombone", E.T("leave") + .6, .5), ("thud", E.T("four thousand", "4,375"), .9), ("ding", E.T("own"), .5), ("pop", E.T("full story", "full stor"), .6)]
     for i in range(8): E.sfx.append(("coin", E.T("leave") + .7 + i * .12, .25))
     for i in range(8): E.sfx.append(("tick", E.T("law") + i * .3, .2))
-    E.fx += [(E.T("vesting"), "punch", .05), (E.T("four thousand", "four"), "shake", 14)]
+    E.fx += [(E.T("vesting"), "punch", .05), (E.T("four thousand", "4,375"), "shake", 14)]
 
 
 # ================================================================ SHORT 4 · 10 años tarde = la mitad
 def s4(fig, t, E):
     Ttwo, T22, T32, Tran, Ts22, Ts32, Tten, Tfirst, Tch = (E.T("two people", "two"), E.T("twenty-two", "22"), E.T("thirty-two", "32"), E.T("ran"),
-                                                           E.T("twenty-two", "22", n=1), E.T("thirty-two", "32", n=1), E.T("ten years", "ten"), E.T("first"),
-                                                           E.T("full story", "full"))
+                                                           E.T("twenty-two", "22", n=1), E.T("thirty-two", "32", n=1), E.T("ten years", "10 years"), E.T("first"),
+                                                           E.T("full story", "full stor"))
     capa(fig, [(0, "#121f2a"), (1, "#1e3240")])
     st = escenario(fig, W, H)
     # dos pistas verticales: edad 22 abajo → 65 arriba
@@ -313,8 +313,8 @@ def s4(fig, t, E):
 def s4_sfx(E):
     E.sfx += [("pop", E.T("two people", "two"), .6), ("ding", E.T("twenty-two", "22"), .4), ("boing", E.T("thirty-two", "32"), .5),
               ("swoosh_up", E.T("ran"), .5), ("cash", E.T("twenty-two", "22", n=1) + .2, .8), ("sad_trombone", E.T("thirty-two", "32", n=1) + .3, .45),
-              ("thud", E.T("ten years", "ten"), .9), ("pop", E.T("full story", "full"), .6)]
-    E.fx += [(E.T("ten years", "ten"), "shake", 14)]
+              ("thud", E.T("ten years", "10 years"), .9), ("pop", E.T("full story", "full stor"), .6)]
+    E.fx += [(E.T("ten years", "10 years"), "shake", 14)]
 
 
 ESC = {"s1_trap": (s1, s1_sfx), "s2_instant": (s2, s2_sfx), "s3_vesting": (s3, s3_sfx), "s4_late": (s4, s4_sfx)}

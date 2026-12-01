@@ -30,7 +30,7 @@ def palabras():
     from faster_whisper import WhisperModel
     m = WhisperModel("small.en", device="cpu", compute_type="int8"); out = {}
     for sid in S:
-        segs, _ = m.transcribe(os.path.join(HERE, "audio", sid + ".wav"), beam_size=1, word_timestamps=True, language="en")
+        segs, _ = m.transcribe(__import__("librosa").load(os.path.join(HERE, "audio", sid + ".wav"), sr=16000)[0], beam_size=1, word_timestamps=True, language="en")
         out[sid] = [{"w": w.word.strip(), "a": round(float(w.start), 2), "b": round(float(w.end), 2)} for g in segs for w in g.words]
         print(sid, " ".join(x["w"] for x in out[sid]), flush=True)
     json.dump(out, open(os.path.join(HERE, "palabras.json"), "w"), indent=0)

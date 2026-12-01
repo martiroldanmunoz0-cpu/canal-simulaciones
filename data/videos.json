@@ -175,13 +175,13 @@
    "datos": true,
    "guion": true,
    "escenas": true,
-   "voz": false,
+   "voz": true,
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Generando la voz (11 escenas)",
+  "paso_actual": "Voz lista; montando el vídeo",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:35:24Z"
+  "actualizado": "2026-12-01T22:17:08Z"
  },
  {
   "id": "04-401k-match-short1",
@@ -193,14 +193,14 @@
   "estado": "en_marcha",
   "pasos": {
    "guion": true,
-   "voz": false,
+   "voz": true,
    "escenas": true,
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Generando la voz",
+  "paso_actual": "Voz lista; montando el vídeo",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:35:23Z"
+  "actualizado": "2026-12-01T22:17:08Z"
  },
  {
   "id": "04-401k-match-short2",
@@ -212,14 +212,14 @@
   "estado": "en_marcha",
   "pasos": {
    "guion": true,
-   "voz": false,
+   "voz": true,
    "escenas": true,
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Generando la voz",
+  "paso_actual": "Voz lista; montando el vídeo",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:35:24Z"
+  "actualizado": "2026-12-01T22:17:08Z"
  },
  {
   "id": "04-401k-match-short3",
@@ -231,14 +231,14 @@
   "estado": "en_marcha",
   "pasos": {
    "guion": true,
-   "voz": false,
+   "voz": true,
    "escenas": true,
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Generando la voz",
+  "paso_actual": "Voz lista; montando el vídeo",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:35:24Z"
+  "actualizado": "2026-12-01T22:17:08Z"
  },
  {
   "id": "04-401k-match-short4",
@@ -250,13 +250,13 @@
   "estado": "en_marcha",
   "pasos": {
    "guion": true,
-   "voz": false,
+   "voz": true,
    "escenas": true,
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Generando la voz",
+  "paso_actual": "Voz lista; montando el vídeo",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:35:24Z"
+  "actualizado": "2026-12-01T22:17:08Z"
  }
 ]
