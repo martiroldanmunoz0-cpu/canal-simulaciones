@@ -31,3 +31,9 @@
 - Vídeo 01 subido a YouTube (Q8t3G2Mv52U), privado+programado. Miniatura falló: falta verificar el canal por teléfono (youtube.com/verify). Pendiente auditoría de la API.
 - Vídeo 02 Black Monday (3:25) y sus 2 Shorts (0:33, 0:36) en «Revisar».
 - Vídeo 03 "What Really Happens When You Press Buy" (3:23) en «Revisar». Pendiente: sus Shorts si el usuario los quiere.
+
+## 01-dic-2026
+- Norma nueva: máximo 1 vídeo largo y 2 Shorts al día al publicar (ver decisiones.md). En código: datos.py, publicar.py, mover.py, panel.
+- Interacciones entre personajes: `herramientas/interacciones.py` (globos, grito, símbolos ! ? ♥ $, apretón de manos,
+  empujón, persecución, entrar andando, reacción en cadena, cámara) + `personajes.py` acepta `brazos=` y `alcanza=`
+  y devuelve la posición de manos y cabeza. Prueba de 10 s: `python3 pruebas/interacciones/demo.py`. Pendiente: visto bueno del usuario.

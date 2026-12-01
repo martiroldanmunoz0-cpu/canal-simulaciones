@@ -14,6 +14,11 @@ Formas: judia, bola, caja, triangulo, alto, lapiz, nube, papel, moneda, gota
 Emociones: feliz, neutral, sorpresa, panico, triste, dormido, chulo, enfadado
 Accesorios: chistera, gafas, monoculo, corbata, gorra, sudor, zzz, maletin, bigote, pajarita, lagrimas
 Acciones: quieto, respirar, andar, saltar, caer, temblar, señalar, saludar, huir, celebrar
+
+Interacción entre personajes (ver `interacciones.py`):
+    p.dibujar(..., brazos=(ang_izq, ang_der))            # ángulos a mano (grados; 0 = hacia delante)
+    p.dibujar(..., alcanza={"d": (x, y), "i": (x, y)})   # la mano llega a ese punto (brazo elástico)
+    manos = p.dibujar(...)                               # devuelve {"i": (x, y), "d": (x, y), "cabeza": (x, y), "alto": px}
 """
 import math
 import numpy as np
@@ -67,7 +72,8 @@ class Personaje:
         raise ValueError(f)
 
     # ------------------------------------------------------------------ dibujo
-    def dibujar(self, st, x, y, escala=1.0, t=0.0, accion="respirar", mira=1, angulo=0.0, alpha=1.0):
+    def dibujar(self, st, x, y, escala=1.0, t=0.0, accion="respirar", mira=1, angulo=0.0, alpha=1.0,
+                brazos=None, alcanza=None):
         s = escala * self.tam
         ph = (t * 6 + self.fase) * 2 * math.pi       # ~6 ciclos por unidad de t (t = segundos/escena)
         dy, rot, leg = 0.0, angulo, 0.0
@@ -81,7 +87,10 @@ class Personaje:
         elif accion == "caer":   rot += 75 * mira; arm_l = arm_r = 60
         elif accion == "señalar": arm_r = 35
         elif accion == "saludar": arm_r = 60 + 25 * math.sin(ph)
-        tr = Affine2D().scale(s * mira, s).rotate_deg(rot).translate(x, y + dy * s) + st.transData
+        if brazos is not None:
+            arm_l, arm_r = brazos
+        lt = Affine2D().scale(s * mira, s).rotate_deg(rot).translate(x, y + dy * s)
+        tr = lt + st.transData
         add = lambda p, z=0: (p.set_transform(tr), p.set_alpha(alpha), p.set_zorder(60 + z), st.add_patch(p))
         col = self.color
         body, h, w = self._cuerpo()
@@ -90,11 +99,19 @@ class Personaje:
             for sx, sg in ((-14, 1), (14, -1)):
                 add(mp.FancyBboxPatch((sx - 6, -24 + max(0, sg * leg)), 12, 26, boxstyle="round,pad=0,rounding_size=6", fc=col, ec="none"), -1)
         # brazos
-        if self.brazos and self.forma not in ("nube", "moneda", "gota"):
-            for side, ang in ((-1, arm_l), (1, arm_r)):
-                bx, by = side * (w - 2), h * 0.45
-                L = 34
-                ex, ey = bx + side * L * math.cos(math.radians(ang)), by + L * math.sin(math.radians(ang))
+        manos = {}
+        alcanza = alcanza or {}
+        inv = lt.inverted()
+        for side, ang, k in ((-1, arm_l, "i"), (1, arm_r, "d")):
+            bx, by = side * (w - 2), h * 0.45
+            L = 34
+            if k in alcanza:                          # estira el brazo hasta el punto (brazo de goma, máx. 3x)
+                lx, ly = inv.transform(alcanza[k])
+                ang = math.degrees(math.atan2(ly - by, (lx - bx) * side))
+                L = min(max(math.hypot(lx - bx, ly - by), 20), 34 * 3)
+            ex, ey = bx + side * L * math.cos(math.radians(ang)), by + L * math.sin(math.radians(ang))
+            manos[k] = tuple(lt.transform((ex, ey)))
+            if self.brazos and self.forma not in ("nube", "moneda", "gota"):
                 add(mp.PathPatch(Path([(bx, by), (ex, ey)]), ec=col, lw=9 * s, capstyle="round", fill=False), -1)
         # cuerpo
         if self.forma == "nube":
@@ -118,6 +135,10 @@ class Personaje:
               "papel": 60, "nube": 66, "lapiz": 200}[self.forma]
         self._cara(add, fy, s, ph)
         self._accesorios(add, fy, h, w, s, ph)
+        manos["cabeza"] = tuple(lt.transform((0, fy)))
+        manos["arriba"] = tuple(lt.transform((0, h)))
+        manos["alto"] = h * s
+        return manos
 
     def _cara(self, add, fy, s, ph):
         e = self.emocion
