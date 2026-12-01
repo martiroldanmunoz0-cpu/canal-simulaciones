@@ -87,3 +87,4 @@
   encima del hombro, pantalla partida «mientras tanto…», objetos con cara que también hablan.
 - Se adapta a nuestro motor Python (`herramientas/personajes.py`), con nuestro estilo (formas simples, colores de marca).
 - 01-12: títulos con palabras clave de búsqueda (ej. «trading» en el de trading) para salir cuando alguien busca.
+- 01-12: vídeos sobre cosas que interesan a la gente: cómo comprar tu primera casa, dónde invertir tu primer sueldo, etc.

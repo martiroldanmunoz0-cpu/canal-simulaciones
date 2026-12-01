@@ -39,3 +39,9 @@
   «401k», «credit score»), al principio si se puede, para salir en búsquedas. Además: <60 caracteres, una cifra
   concreta y que no repita el texto de la miniatura (comprobar con `.claude/skills/yt-package/title.py`).
 - Aplicado al vídeo 03: «What Really Happens When You Press 'Buy'» → «How Stock Trading Works: Follow One $100 Order» (94/100).
+
+## Temas que interesan a la gente (01-12-2026)
+- Norma del usuario: los vídeos tratan dudas reales de la vida que la gente busca: comprar tu primera casa, dónde
+  invertir tu primer sueldo, 401k, crédito desde cero, alquilar vs comprar, deudas de estudios... Al menos 4 de cada 5
+  ideas son de este tipo. El análisis original con datos es CÓMO respondemos, no el tema en sí.
+- `pipeline/ideas.py` lo pide así al generar ideas. Primeras 5 ideas prácticas añadidas al panel como «propuesta».

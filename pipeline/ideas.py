@@ -86,7 +86,13 @@ What the owner disliked before:
 {chr(10).join(descartes) or '- nothing yet'}
 
 Propose {a.cantidad} new video ideas.{f' Topic focus: {a.tema}.' if a.tema else ''}{f' Series: {a.serie}.' if a.serie else ' Mix the series.'}
-Each must be a distinct subject, strong for a US audience, high-RPM (money, insurance, taxes, housing, debt, business) and doable with free public data."""
+Each must be a distinct subject, strong for a US audience, high-RPM (money, insurance, taxes, housing, debt, business) and doable with free public data.
+MOST IMPORTANT (owner's rule): topics must be things ordinary Americans actually search for and care about in their
+own lives: buying your first home, where to invest your first paycheck, how much to save for retirement, paying off
+student loans, building credit from zero, first job benefits (401k match, HSA), renting vs buying, emergency funds,
+car loans, taxes on a side hustle. At least 4 of every 5 ideas must be this kind of practical life question; the
+original analysis is HOW we answer it, not a replacement for a topic people want. Titles start with the search
+keyword people type (e.g. "First Home", "401k", "Trading"), under 60 characters, with a concrete number."""
 
     client = anthropic.Anthropic()
     noticias = actualidad(client) if a.actualidad else ""
