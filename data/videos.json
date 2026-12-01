@@ -164,5 +164,99 @@
   "programado_para": "2026-12-02T20:00:00Z",
   "youtube_id": "9paQ4Bl-gUI",
   "titulo_anterior": "What Really Happens When You Press 'Buy'"
+ },
+ {
+  "id": "04-401k-match",
+  "titulo": "401k Match: Why the 3% Default Can Cost You $200,000",
+  "serie": "Real Life Money",
+  "tema": "401k-match-default-3-percent",
+  "estado": "en_marcha",
+  "pasos": {
+   "datos": false,
+   "guion": false,
+   "escenas": false,
+   "voz": false,
+   "montaje": false,
+   "revision": false
+  },
+  "paso_actual": "Datos: probando todas las carreras de 43 años desde 1871",
+  "creado": "2026-12-01T21:08:34Z",
+  "actualizado": "2026-12-01T21:08:34Z"
+ },
+ {
+  "id": "04-401k-match-short1",
+  "tipo": "short",
+  "de": "04-401k-match",
+  "titulo": "401k Match: The 3% Default Trap #shorts",
+  "serie": "Real Life Money",
+  "tema": "401k-default-trap",
+  "estado": "en_marcha",
+  "pasos": {
+   "guion": false,
+   "voz": false,
+   "escenas": false,
+   "montaje": false,
+   "revision": false
+  },
+  "paso_actual": "En cola: después del vídeo largo",
+  "creado": "2026-12-01T21:08:34Z",
+  "actualizado": "2026-12-01T21:08:34Z"
+ },
+ {
+  "id": "04-401k-match-short2",
+  "tipo": "short",
+  "de": "04-401k-match",
+  "titulo": "401k Match = An Instant 50% Return #shorts",
+  "serie": "Real Life Money",
+  "tema": "401k-match-instant-return",
+  "estado": "en_marcha",
+  "pasos": {
+   "guion": false,
+   "voz": false,
+   "escenas": false,
+   "montaje": false,
+   "revision": false
+  },
+  "paso_actual": "En cola: después del vídeo largo",
+  "creado": "2026-12-01T21:08:34Z",
+  "actualizado": "2026-12-01T21:08:34Z"
+ },
+ {
+  "id": "04-401k-match-short3",
+  "tipo": "short",
+  "de": "04-401k-match",
+  "titulo": "401k Vesting: Quit Too Early, Lose the Match #shorts",
+  "serie": "Real Life Money",
+  "tema": "401k-vesting",
+  "estado": "en_marcha",
+  "pasos": {
+   "guion": false,
+   "voz": false,
+   "escenas": false,
+   "montaje": false,
+   "revision": false
+  },
+  "paso_actual": "En cola: después del vídeo largo",
+  "creado": "2026-12-01T21:08:34Z",
+  "actualizado": "2026-12-01T21:08:34Z"
+ },
+ {
+  "id": "04-401k-match-short4",
+  "tipo": "short",
+  "de": "04-401k-match",
+  "titulo": "401k at 22 vs 32: The 10-Year Gap #shorts",
+  "serie": "Real Life Money",
+  "tema": "401k-start-age",
+  "estado": "en_marcha",
+  "pasos": {
+   "guion": false,
+   "voz": false,
+   "escenas": false,
+   "montaje": false,
+   "revision": false
+  },
+  "paso_actual": "En cola: después del vídeo largo",
+  "creado": "2026-12-01T21:08:34Z",
+  "actualizado": "2026-12-01T21:08:34Z"
  }
 ]
