@@ -6,7 +6,7 @@
 import os, sys
 from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from datos import leer, guardar, ahora, historial, problema
+from datos import leer, guardar, ahora, historial, problema, cabe_ese_dia
 
 
 def yt():
@@ -25,6 +25,8 @@ def main():
         t = datetime.fromisoformat(cuando.replace("Z", "+00:00"))
         if t <= datetime.now(timezone.utc):
             sys.exit("La nueva fecha ya ha pasado")
+        if not cabe_ese_dia(cuando, v.get("tipo", "largo"), excluir_id=id_):
+            sys.exit("Ese día ya está lleno: máximo 1 vídeo largo y 2 Shorts al día")
         if v["estado"] == "publicado":
             sys.exit("Ya está publicado: YouTube no deja cambiar la fecha de un vídeo público")
         if v.get("youtube_id"):

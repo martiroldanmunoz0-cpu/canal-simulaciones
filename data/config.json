@@ -28,5 +28,9 @@
    "hora": "12:00"
   }
  ],
- "horario_shorts_fuente": "hipótesis inicial: Shorts a mediodía ET los días sin vídeo largo; se ajustará con YouTube Analytics"
+ "horario_shorts_fuente": "hipótesis inicial: Shorts a mediodía ET los días sin vídeo largo; se ajustará con YouTube Analytics",
+ "limite_diario": {
+  "largo": 1,
+  "short": 2
+ }
 }

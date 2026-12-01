@@ -6,7 +6,7 @@ import os, sys
 from datetime import datetime, timezone
 from googleapiclient.http import MediaFileUpload
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from datos import leer, guardar, ahora, historial, problema, repeticiones, siguiente_franja
+from datos import leer, guardar, ahora, historial, problema, repeticiones, siguiente_franja, cabe_ese_dia
 from youtube import cliente, videos_del_canal
 
 
@@ -38,7 +38,8 @@ def main():
         padre = next((x for x in videos if x["id"] == v.get("de")), {}) if v.get("de") else {}
         tras = padre.get("programado_para") if padre.get("estado") in ("aprobado", "programado") else None
         if (not cuando or datetime.fromisoformat(cuando.replace("Z", "+00:00")) <= datetime.now(timezone.utc)
-                or (tras and cuando <= tras)):
+                or (tras and cuando <= tras)
+                or not cabe_ese_dia(cuando, v.get("tipo", "largo"), excluir_id=v["id"])):
             cuando = siguiente_franja(tipo=v.get("tipo", "largo"), despues_de=tras)
         body = {
             "snippet": {"title": limpio(v["titulo"], 100), "description": limpio(v.get("descripcion", ""), 4900),

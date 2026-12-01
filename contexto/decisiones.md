@@ -19,3 +19,8 @@
 - En data/videos.json: `tipo: "short"`, `de: <id del largo>`, tema propio. La anti-repetición ignora la relación Short↔largo.
 - Franjas Shorts (hipótesis): mié/vie/dom 12:00 ET (`franjas_shorts` en config.json). Un Short nunca sale antes que su largo.
 - Código: videos/<largo>/shorts/render_shorts.py (escenas nuevas por Short, subtítulos de 3 palabras en zona segura).
+
+## Límite diario de subidas (01-12-2026)
+- Norma del usuario: al publicar, como máximo **1 vídeo largo y 2 Shorts al día** (día de EE. UU., hora del Este). Nada más.
+- Aplicado en `pipeline/datos.py` (`limite_diario`, `cabe_ese_dia`; usado por `siguiente_franja`, `publicar.py` y `mover.py`),
+  en `data/config.json` (`limite_diario`) y en el panel (`nextSlots`). Si un día está lleno, el vídeo pasa al siguiente día con hueco.

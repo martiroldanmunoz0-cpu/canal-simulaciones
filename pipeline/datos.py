@@ -81,6 +81,33 @@ def repeticiones(titulo, tema, excluir_id=None):
 
 
 # ---------------- franjas de subida
+# Norma del usuario (01-12-2026): como máximo 1 vídeo largo y 2 Shorts al día (día de EE. UU., hora del Este).
+LIMITE_DIARIO = {"largo": 1, "short": 2}
+
+
+def limite_diario(tipo):
+    return leer("config.json", {}).get("limite_diario", LIMITE_DIARIO).get(tipo, LIMITE_DIARIO.get(tipo, 1))
+
+
+def dia_et(iso):
+    return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ET).date()
+
+
+def subidas_del_dia(dia, tipo, excluir_id=None):
+    """Cuántos vídeos de ese tipo hay ya aprobados, programados o publicados ese día (hora del Este)."""
+    n = 0
+    for v in leer("videos.json", []):
+        cuando = v.get("programado_para") or v.get("publicado_en")
+        if (v.get("id") != excluir_id and cuando and v.get("tipo", "largo") == tipo
+                and v.get("estado") in ("aprobado", "programado", "publicado") and dia_et(cuando) == dia):
+            n += 1
+    return n
+
+
+def cabe_ese_dia(iso, tipo, excluir_id=None):
+    return subidas_del_dia(dia_et(iso), tipo, excluir_id) < limite_diario(tipo)
+
+
 def siguiente_franja(ocupadas=None, tipo="largo", despues_de=None):
     cfg = leer("config.json", {})
     franjas = cfg.get("franjas_shorts" if tipo == "short" else "franjas", [])
@@ -101,6 +128,6 @@ def siguiente_franja(ocupadas=None, tipo="largo", despues_de=None):
             hh, mm = map(int, f["hora"].split(":"))
             t = datetime(dia.year, dia.month, dia.day, hh, mm, tzinfo=ET)
             iso = t.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
-            if t > now + margen and iso[:13] not in ocupadas:
+            if t > now + margen and iso[:13] not in ocupadas and cabe_ese_dia(iso, tipo):
                 return iso
     return None

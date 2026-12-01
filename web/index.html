@@ -147,7 +147,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
 
   <section id="revisar">
     <h2>Vídeos para revisar</h2>
-    <p class="hint">Mira cada vídeo y decide. Los que publiques se suben solos a YouTube en la siguiente franja libre del calendario. Antes de subir se comprueba que no repiten tema con nada ya publicado.</p>
+    <p class="hint">Mira cada vídeo y decide. Los que publiques se suben solos a YouTube en la siguiente franja libre del calendario (máximo 1 vídeo largo y 2 Shorts al día). Antes de subir se comprueba que no repiten tema con nada ya publicado.</p>
     <div id="revisar-list"><p class="loading">Cargando…</p></div>
   </section>
 
@@ -325,12 +325,16 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog ol{padding-left:20px;font-size
   function nextSlots(n) {
     const fr = config.franjas || []; if (!fr.length) return [];
     const taken = new Set(byEstado("aprobado", "programado", "publicado").filter(v => v.programado_para).map(v => v.programado_para.slice(0, 13)));
+    // Norma: máximo 1 vídeo largo y 2 Shorts al día (día de EE. UU.)
+    const maxDay = (config.limite_diario || {}).largo || 1, perDay = {};
+    for (const v of byEstado("aprobado", "programado", "publicado")) { const w = v.programado_para || v.publicado_en;
+      if (w && (v.tipo || "largo") === "largo") perDay[dayKey(new Date(w))] = (perDay[dayKey(new Date(w))] || 0) + 1; }
     const out = [], now = new Date();
     for (let i = 0; i < 90 && out.length < n; i++) {
       const [y, m, d] = dayKey(new Date(now.getTime() + i * 864e5)).split("-").map(Number);
       const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
       for (const f of fr) { if (DOW[f.dia] !== dow) continue; const [hh, mm] = f.hora.split(":").map(Number);
-        const t = etDate(y, m - 1, d, hh, mm); if (t > now && !taken.has(t.toISOString().slice(0, 13))) out.push(t); }
+        const t = etDate(y, m - 1, d, hh, mm); if (t > now && !taken.has(t.toISOString().slice(0, 13)) && (perDay[dayKey(t)] || 0) < maxDay) out.push(t); }
     }
     return out.sort((a, b) => a - b).slice(0, n);
   }
