@@ -24,3 +24,8 @@
 - Norma del usuario: al publicar, como máximo **1 vídeo largo y 2 Shorts al día** (día de EE. UU., hora del Este). Nada más.
 - Aplicado en `pipeline/datos.py` (`limite_diario`, `cabe_ese_dia`; usado por `siguiente_franja`, `publicar.py` y `mover.py`),
   en `data/config.json` (`limite_diario`) y en el panel (`nextSlots`). Si un día está lleno, el vídeo pasa al siguiente día con hueco.
+
+## Interacciones entre personajes (01-12-2026)
+- Aprobado el estilo de la prueba `pruebas/interacciones/demo.py`: en los vídeos nuevos los personajes interactúan entre
+  ellos (bocadillos, gritos, símbolos ! ? ♥ $, apretón de manos, reacciones en cadena del público, zoom hacia quien habla)
+  con `herramientas/interacciones.py`. Se siguen creando personajes y escenas nuevos para cada guion.

@@ -36,4 +36,4 @@
 - Norma nueva: máximo 1 vídeo largo y 2 Shorts al día al publicar (ver decisiones.md). En código: datos.py, publicar.py, mover.py, panel.
 - Interacciones entre personajes: `herramientas/interacciones.py` (globos, grito, símbolos ! ? ♥ $, apretón de manos,
   empujón, persecución, entrar andando, reacción en cadena, cámara) + `personajes.py` acepta `brazos=` y `alcanza=`
-  y devuelve la posición de manos y cabeza. Prueba de 10 s: `python3 pruebas/interacciones/demo.py`. Pendiente: visto bueno del usuario.
+  y devuelve la posición de manos y cabeza. Prueba de 10 s: `python3 pruebas/interacciones/demo.py`. APROBADA por el usuario (01-12): usar este estilo de interacciones en los próximos vídeos.
