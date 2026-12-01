@@ -35,7 +35,7 @@ Lee SIEMPRE la carpeta `contexto/` al empezar una conversación nueva:
   escribe en `data/videos.json` y se sube con commit + push.
 - SIEMPRE que empieces, rehagas, termines o cambies un vídeo, actualiza su `estado`/`pasos`/`paso_actual` en
   `data/videos.json` y haz push EN ESE MOMENTO (el usuario sigue el trabajo desde el panel).
-- TEMAS: solo Paper Trail, Run the Numbers y Algorithms Decoded + dudas prácticas que la gente busca (primera casa, primer sueldo, 401k...). Resto de series en pausa. Ver contexto/decisiones.md.
+- TEMAS: 4 series: Paper Trail, Run the Numbers, Algorithms Decoded y Real Life Money (dudas prácticas que la gente busca: primera casa, primer sueldo, 401k...). Resto en pausa. Ver contexto/decisiones.md.
 - TÍTULOS: siempre con la palabra clave que la gente busca (ej. «trading»), al principio si se puede, <60 caracteres, con cifra. Ver contexto/decisiones.md.
 - Antes de proponer o subir un vídeo: comprobar en el panel y en el canal que el tema no se ha hecho ya.
 - Toda idea o decisión nueva del usuario se apunta en `contexto/` en el momento.

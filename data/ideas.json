@@ -15,7 +15,7 @@
  },
  {
   "titulo": "First Home: How Long It Takes to Save a Down Payment in 50 States",
-  "serie": "Run the Numbers",
+  "serie": "Real Life Money",
   "tema": "first-home-down-payment",
   "gancho": "If you saved 10% of your paycheck starting today, how many years until you could buy your first home? It depends hugely on your state.",
   "datos": "Precio mediano de vivienda por estado (Census ACS / FHFA HPI), ingreso mediano por estado (Census ACS), mínimos de entrada FHA 3,5% y convencional 3-5% (HUD, Fannie Mae), tipos hipotecarios (Freddie Mac PMMS).",
@@ -29,7 +29,7 @@
  },
  {
   "titulo": "Your First $1,000 Paycheck: 5 Ways to Invest It, Simulated",
-  "serie": "Run the Numbers",
+  "serie": "Real Life Money",
   "tema": "first-paycheck-invest",
   "gancho": "You just got your first real paycheck and you have $1,000 left over. Five places to put it. I ran each one 10,000 times.",
   "datos": "Rentabilidades históricas del S&P 500 y bonos (datos de Shiller / Damodaran), tipos de cuentas de ahorro (FDIC national rates), límites de Roth IRA (IRS), simulación Monte Carlo propia.",
@@ -43,7 +43,7 @@
  },
  {
   "titulo": "401k Match Explained: The $1 Million Most First Jobs Hide",
-  "serie": "Run the Numbers",
+  "serie": "Real Life Money",
   "tema": "401k-match-first-job",
   "gancho": "Your first job offers a 401k match and you skip it. Here's what that costs you by 65, simulated.",
   "datos": "Límites de aportación 401k (IRS), datos de igualación de empresas (Vanguard How America Saves), rentabilidades históricas para la simulación. La cifra del título se calcula y se ajusta al resultado real.",
@@ -57,7 +57,7 @@
  },
  {
   "titulo": "Credit Score From Zero: What 12 Months of Real Moves Do",
-  "serie": "Algorithms Decoded",
+  "serie": "Real Life Money",
   "tema": "credit-score-from-zero",
   "gancho": "You have no credit history. Here's exactly what each move does to your score in the first year.",
   "datos": "Factores y pesos publicados por FICO, informes del CFPB sobre consumidores sin historial (credit invisibles), reglas de tarjetas aseguradas.",
@@ -71,7 +71,7 @@
  },
  {
   "titulo": "Rent vs Buy: The Break-Even Year in 100 US Cities",
-  "serie": "Run the Numbers",
+  "serie": "Real Life Money",
   "tema": "rent-vs-buy-cities",
   "gancho": "Buying beats renting… eventually. In some cities that's 3 years. In others, 20.",
   "datos": "Alquileres (Census ACS / HUD Fair Market Rents), precios de vivienda (FHFA / Census), impuestos sobre la propiedad (Census), tipos hipotecarios (Freddie Mac PMMS); cálculo propio de punto de equilibrio.",

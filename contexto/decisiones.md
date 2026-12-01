@@ -55,3 +55,8 @@
 - `pipeline/ideas.py` solo propone de esas tres. Las ideas «Simulated» del panel pasan a Run the Numbers.
 - Las alertas de «noticia bomba» (`pipeline/alertas.py`) siguen mirando TODAS las series (bolsa, patentes, contratos...):
   el usuario lo confirma (01-12) para no perderse una noticia gorda.
+
+## 4 series, no 3 (01-12-2026, corrige lo anterior)
+- El usuario quería las series 3, 4 y 6 Y ADEMÁS una serie aparte para «cosas que interesan a la gente». Nueva serie
+  **Real Life Money** (primera casa, primer sueldo, 401k, crédito...). Activas: Paper Trail, Run the Numbers, Algorithms Decoded
+  y Real Life Money. Las 5 ideas prácticas del panel pasan a Real Life Money.

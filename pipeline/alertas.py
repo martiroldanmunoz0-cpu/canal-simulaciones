@@ -34,7 +34,7 @@ SCHEMA = {"type": "object", "properties": {"alertas": {"type": "array", "items":
     "que_paso": {"type": "string", "description": "2-3 sentences in Spanish, only facts the sources state, with numbers and date"},
     "por_que_importa": {"type": "string", "description": "1-2 sentences in Spanish: why a US audience will search for this"},
     "idea_video": {"type": "string", "description": "YouTube title in English, under 60 characters"},
-    "serie": {"type": "string", "enum": ["Why It Moved", "Paper Trail", "The Fine Print", "Algorithms Decoded", "Future Patents", "Simulated", "Run the Numbers"]},
+    "serie": {"type": "string", "enum": ["Why It Moved", "Paper Trail", "The Fine Print", "Algorithms Decoded", "Future Patents", "Simulated", "Run the Numbers", "Real Life Money"]},
     "fuentes": {"type": "array", "items": {"type": "string"}, "description": "source URLs"},
     "fecha": {"type": "string", "description": "date of the event, YYYY-MM-DD"},
     "intensidad": {"type": "integer", "description": "1-10, how big the news is"}},

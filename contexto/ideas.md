@@ -90,3 +90,4 @@
 - 01-12: vídeos sobre cosas que interesan a la gente: cómo comprar tu primera casa, dónde invertir tu primer sueldo, etc.
 - 01-12: no solo consejos: mantener las series (quiebras, patentes, contratos, historia del mercado, algoritmos), mitad y mitad con los temas prácticos.
 - 01-12: solo series 3 (Paper Trail), 4 (Run the Numbers) y 6 (Algorithms Decoded) + cosas que interesan a la gente.
+- 01-12: corrección: 4 series: Paper Trail, Run the Numbers, Algorithms Decoded + Real Life Money (cosas que interesan a la gente).
