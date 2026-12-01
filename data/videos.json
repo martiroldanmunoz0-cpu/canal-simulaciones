@@ -179,9 +179,9 @@
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Escenas y miniatura listas; esperando a que se instale la voz",
+  "paso_actual": "Generando la voz (11 escenas)",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:23:13Z"
+  "actualizado": "2026-12-01T21:35:24Z"
  },
  {
   "id": "04-401k-match-short1",
@@ -198,9 +198,9 @@
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Guion y escenas verticales listos; esperando la voz",
+  "paso_actual": "Generando la voz",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:23:13Z"
+  "actualizado": "2026-12-01T21:35:23Z"
  },
  {
   "id": "04-401k-match-short2",
@@ -217,9 +217,9 @@
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Guion y escenas verticales listos; esperando la voz",
+  "paso_actual": "Generando la voz",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:23:13Z"
+  "actualizado": "2026-12-01T21:35:24Z"
  },
  {
   "id": "04-401k-match-short3",
@@ -236,9 +236,9 @@
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Guion y escenas verticales listos; esperando la voz",
+  "paso_actual": "Generando la voz",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:23:13Z"
+  "actualizado": "2026-12-01T21:35:24Z"
  },
  {
   "id": "04-401k-match-short4",
@@ -255,8 +255,8 @@
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Guion y escenas verticales listos; esperando la voz",
+  "paso_actual": "Generando la voz",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:23:13Z"
+  "actualizado": "2026-12-01T21:35:24Z"
  }
 ]
