@@ -78,3 +78,11 @@
 - Seguir UNA orden de $100 como personaje: app del bróker → mayorista/market maker (pago por flujo de órdenes) → bolsa/NBBO y spread → liquidación T+1.
 - Cierre con datos verificados sobre day traders (Barber et al. Taiwán; Chague et al. Brasil 2019). Comprobar todas las cifras antes del guion.
 - Está en data/ideas.json (idea-usuario-trading). APROBADA por el usuario: empezar en cuanto acaben el Lunes Negro y sus 2 Shorts.
+
+## Personajes que interactúan entre ellos (01-12)
+- Idea del usuario: que los personajes de cada vídeo interactúen ENTRE ELLOS (no solo con gráficas y decorado).
+- Referencia: el motor de su otro canal (repo Youtube-auto, `renderer/lib/gente.mjs` y `escenario.mjs`, regla del 24-11):
+  2-5 personajes por plano que reaccionan entre sí (se dan la mano, se señalan, se persiguen, discuten con globos,
+  público que reacciona), símbolos sobre la cabeza (! ? ♥, mareo), cámara que se acerca a quien habla, plano por
+  encima del hombro, pantalla partida «mientras tanto…», objetos con cara que también hablan.
+- Se adapta a nuestro motor Python (`herramientas/personajes.py`), con nuestro estilo (formas simples, colores de marca).
