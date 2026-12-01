@@ -53,5 +53,5 @@
 - El usuario elige: solo **Paper Trail**, **Run the Numbers** y **Algorithms Decoded**, más dudas prácticas que la
   gente busca (en Run the Numbers). En pausa: Simulated, The Fine Print, Future Patents y Why It Moved.
 - `pipeline/ideas.py` solo propone de esas tres. Las ideas «Simulated» del panel pasan a Run the Numbers.
-- Las alertas de «noticia bomba» (`pipeline/alertas.py`) NO se han tocado: siguen mirando todo; pendiente de que el
-  usuario diga si las limitamos también.
+- Las alertas de «noticia bomba» (`pipeline/alertas.py`) siguen mirando TODAS las series (bolsa, patentes, contratos...):
+  el usuario lo confirma (01-12) para no perderse una noticia gorda.
