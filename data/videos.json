@@ -172,16 +172,16 @@
   "tema": "401k-match-default-3-percent",
   "estado": "en_marcha",
   "pasos": {
-   "datos": false,
-   "guion": false,
+   "datos": true,
+   "guion": true,
    "escenas": false,
    "voz": false,
    "montaje": false,
    "revision": false
   },
-  "paso_actual": "Datos: probando todas las carreras de 43 años desde 1871",
+  "paso_actual": "Guion escrito; instalando la voz",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T21:08:34Z"
+  "actualizado": "2026-12-01T21:10:10Z"
  },
  {
   "id": "04-401k-match-short1",
