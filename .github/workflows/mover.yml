@@ -5,8 +5,8 @@ on:
   workflow_dispatch:
     inputs:
       id: { description: "Vídeo", required: true }
-      accion: { description: "reprogramar | eliminar", required: true }
-      fecha: { description: "Nueva fecha en UTC (ISO), solo para reprogramar", required: false, default: "" }
+      accion: { description: "reprogramar | eliminar | titulo", required: true }
+      fecha: { description: "Nueva fecha en UTC (ISO) para reprogramar, o nuevo título para titulo", required: false, default: "" }
 
 permissions:
   contents: write

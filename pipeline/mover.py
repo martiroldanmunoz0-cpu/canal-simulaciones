@@ -2,6 +2,7 @@
 
     python3 pipeline/mover.py <id> reprogramar 2026-12-05T20:00:00Z
     python3 pipeline/mover.py <id> eliminar
+    python3 pipeline/mover.py <id> titulo "New Title"
 """
 import os, sys
 from datetime import datetime, timezone
@@ -49,6 +50,21 @@ def main():
             guardar("canal.json", canal)
         v.update({"estado": "eliminado", "programado_para": None, "youtube_id": None, "actualizado": ahora()})
         historial(id_, v["titulo"], "eliminado (también de YouTube)")
+    elif accion == "titulo":
+        nuevo = sys.argv[3].strip()
+        if not nuevo or len(nuevo) > 100:
+            sys.exit("El título debe tener entre 1 y 100 caracteres")
+        if v.get("youtube_id"):
+            try:
+                c = yt()
+                sn = c.videos().list(part="snippet", id=v["youtube_id"]).execute()["items"][0]["snippet"]
+                body = {k: sn[k] for k in ("categoryId", "description", "tags", "defaultLanguage") if k in sn}
+                body["title"] = nuevo
+                c.videos().update(part="snippet", body={"id": v["youtube_id"], "snippet": body}).execute()
+            except Exception as e:
+                problema(f"No se pudo cambiar el título en YouTube: {v['titulo']}", str(e)[:400], id_); raise
+        historial(id_, nuevo, "título cambiado", v["titulo"])
+        v["titulo_anterior"] = v["titulo"]; v["titulo"] = nuevo; v["actualizado"] = ahora()
     else:
         sys.exit(f"Acción desconocida: {accion}")
     guardar("videos.json", videos)

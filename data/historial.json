@@ -117,5 +117,40 @@
   "titulo": "The Dow Fell 22.6% in ONE Day #shorts",
   "decision": "fecha cambiada",
   "nota": "2026-12-01T17:00:00Z"
+ },
+ {
+  "fecha": "2026-12-01T06:12:50Z",
+  "id": "02-black-monday-1987-short2",
+  "titulo": "The Safety Rule That Crashed Wall Street #shorts",
+  "decision": "fecha cambiada",
+  "nota": "2026-12-01T16:00:00Z"
+ },
+ {
+  "fecha": "2026-12-01T06:15:34Z",
+  "id": "02-black-monday-1987",
+  "titulo": "Black Monday 1987: How a Safety Rule Crashed Wall Street",
+  "decision": "publicar",
+  "nota": "2026-12-01T20:00:00Z"
+ },
+ {
+  "fecha": "2026-12-01T06:16:20Z",
+  "id": "02-black-monday-1987",
+  "titulo": "Black Monday 1987: How a Safety Rule Crashed Wall Street",
+  "decision": "subido y programado",
+  "nota": "2026-12-01T20:00:00Z"
+ },
+ {
+  "fecha": "2026-12-01T06:30:20Z",
+  "id": "03-press-buy",
+  "titulo": "What Really Happens When You Press 'Buy'",
+  "decision": "publicar",
+  "nota": "2026-12-02T20:00:00Z"
+ },
+ {
+  "fecha": "2026-12-01T06:31:00Z",
+  "id": "03-press-buy",
+  "titulo": "What Really Happens When You Press 'Buy'",
+  "decision": "subido y programado",
+  "nota": "2026-12-02T20:00:00Z"
  }
 ]

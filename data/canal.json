@@ -1,13 +1,27 @@
 {
  "nombre": "Margin Notes",
- "comprobado": "2026-12-01T05:51:03Z",
+ "comprobado": "2026-12-01T06:30:55Z",
  "videos": [
+  {
+   "id": "Rr4PnV_NKuc",
+   "titulo": "Black Monday 1987: How a Safety Rule Crashed Wall Street",
+   "publicado_en": "2026-12-01T06:16:16Z",
+   "privacidad": "private",
+   "publish_at": "2026-12-01T20:00:00Z"
+  },
+  {
+   "id": "hbGyTng3JFQ",
+   "titulo": "The Safety Rule That Crashed Wall Street #shorts",
+   "publicado_en": "2026-12-01T05:51:03Z",
+   "privacidad": "private",
+   "publish_at": "2026-12-01T16:00:00Z"
+  },
   {
    "id": "QPwYrw16cVQ",
    "titulo": "The Dow Fell 22.6% in ONE Day #shorts",
    "publicado_en": "2026-12-01T05:43:24Z",
    "privacidad": "private",
-   "publish_at": "2026-12-02T17:00:00Z"
+   "publish_at": "2026-12-01T17:00:00Z"
   },
   {
    "id": "Q8t3G2Mv52U",
