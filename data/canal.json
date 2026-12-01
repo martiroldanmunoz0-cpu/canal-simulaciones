@@ -1,7 +1,14 @@
 {
  "nombre": "Margin Notes",
- "comprobado": "2026-12-01T06:30:55Z",
+ "comprobado": "2026-12-01T08:48:08Z",
  "videos": [
+  {
+   "id": "9paQ4Bl-gUI",
+   "titulo": "How Stock Trading Works: Follow One $100 Order",
+   "publicado_en": "2026-12-01T06:30:56Z",
+   "privacidad": "private",
+   "publish_at": "2026-12-02T20:00:00Z"
+  },
   {
    "id": "Rr4PnV_NKuc",
    "titulo": "Black Monday 1987: How a Safety Rule Crashed Wall Street",
