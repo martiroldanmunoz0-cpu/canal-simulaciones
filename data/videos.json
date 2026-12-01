@@ -130,7 +130,7 @@
  },
  {
   "id": "03-press-buy",
-  "titulo": "What Really Happens When You Press 'Buy'",
+  "titulo": "How Stock Trading Works: Follow One $100 Order",
   "serie": "Algorithms Decoded",
   "tema": "how-trading-works",
   "estado": "programado",
@@ -144,7 +144,7 @@
   },
   "paso_actual": "Listo para revisar",
   "creado": "2026-11-30T22:44:56Z",
-  "actualizado": "2026-12-01T06:31:00Z",
+  "actualizado": "2026-12-01T06:36:05Z",
   "duracion": "3:23",
   "descripcion": "You tap Buy on a $100 stock. In under a second, your order travels through companies you never see, and some of them pay for the privilege. Let's follow one order from your phone to the clearing house: payment for order flow, the spread, the NBBO, the SEC's 2026 proposal to scrap the order protection rule, T+1 settlement, and what the research says about people who trade all day.\n\nSOURCES\n- SEC, Order Competition Rule proposal (Dec 2022; Federal Register, Jan 3, 2023): more than 90% of individual investors' marketable orders in NMS stocks routed to a small group of off-exchange dealers. The proposal was later withdrawn.\n- Regulation NMS, Rule 611 (Order Protection Rule), 17 CFR 242.611 (adopted 2005)\n- SEC proposed rescission of Rule 611 and Rule 610(e), Release 34-105655, June 11, 2026. Still a proposal as of November 2026.\n- SEC T+1 settlement, compliance date May 28, 2024 (T+2 since September 5, 2017)\n- Broker Rule 606 order routing reports (FINRA) disclose payment for order flow by venue\n- Barber, Lee, Liu & Odean, \"The Cross-Section of Speculator Skill: Evidence from Day Trading\", Journal of Financial Markets (2014)\n- Chague, De-Losso & Giovannetti, \"Day Trading for a Living?\" (2019)\n\nNOTES\nThe $99.99 / $100.01 prices and the exchange quotes in the video are illustrative examples, not real quotes.\nThe Brazil figure (97% lost money) covers people who started day trading Brazilian equity futures in 2013-2015 and kept going for more than 300 days.\n\nThis is education, not financial advice.",
   "tags": [
@@ -159,6 +159,7 @@
    "market makers"
   ],
   "programado_para": "2026-12-02T20:00:00Z",
-  "youtube_id": "9paQ4Bl-gUI"
+  "youtube_id": "9paQ4Bl-gUI",
+  "titulo_anterior": "What Really Happens When You Press 'Buy'"
  }
 ]
