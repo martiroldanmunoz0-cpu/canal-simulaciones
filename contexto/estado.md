@@ -37,7 +37,7 @@
 - Interacciones entre personajes: `herramientas/interacciones.py` (globos, grito, símbolos ! ? ♥ $, apretón de manos,
   empujón, persecución, entrar andando, reacción en cadena, cámara) + `personajes.py` acepta `brazos=` y `alcanza=`
   y devuelve la posición de manos y cabeza. Prueba de 10 s: `python3 pruebas/interacciones/demo.py`. APROBADA por el usuario (01-12): usar este estilo de interacciones en los próximos vídeos.
-- **Vídeo 04 (Real Life Money)** `videos/04-401k-match/`: "401k Match: Why 3% Could Cost You $169,000" (~4 min, 11 escenas)
+- **Vídeo 04 (Real Life Money)** [EN REVISAR, en gh-pages 01-12] `videos/04-401k-match/`: "401k Match: Why 3% Could Cost You $169,000" (~4 min, 11 escenas)
   + 4 Shorts en `shorts/` (3% default trap, +50% instantáneo, vesting cliff, 22 vs 32). Elegido por Claude como el de más potencial.
   - Render largo: `python3 render_401k.py` (modos `palabras`, `stills`); Shorts: `cd shorts && python3 render_shorts.py`.
   - Voz: `python3 herramientas/voz.py <dir>`; tiempos de palabras con faster-whisper (audio cargado con librosa: chatterbox rompe `av`).
