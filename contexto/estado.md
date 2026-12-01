@@ -23,7 +23,7 @@
 
 ## Pendiente
 - Voz del vídeo 01 y revisión final por el usuario. Subida manual del primero.
-- Vídeo 02 (serie The Fine Print o Paper Trail para variar formato).
+- Ideas de vídeo: SOLO de las 4 series activas (Paper Trail, Run the Numbers, Algorithms Decoded, Real Life Money). Ver formatos.md.
 - Automatización: API de Claude + YouTube Data API (OAuth) desde tarea programada. Claves como secretos.
 - Créditos de vidIQ agotados el 30-11.
 

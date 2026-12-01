@@ -60,3 +60,7 @@
 - El usuario quería las series 3, 4 y 6 Y ADEMÁS una serie aparte para «cosas que interesan a la gente». Nueva serie
   **Real Life Money** (primera casa, primer sueldo, 401k, crédito...). Activas: Paper Trail, Run the Numbers, Algorithms Decoded
   y Real Life Money. Las 5 ideas prácticas del panel pasan a Real Life Money.
+
+## Ideas solo de las 4 series activas (01-12-2026)
+- El usuario pidió ideas en una conversación nueva y le salieron de las series 1, 2 y 3 (lista antigua numerada).
+  Arreglo: formatos.md reordenado (activas arriba como A-D, pausadas aparte con «NO PROPONER») y regla en CLAUDE.md.
