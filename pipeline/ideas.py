@@ -85,23 +85,25 @@ Ideas already proposed and waiting (do not repeat):
 What the owner disliked before:
 {chr(10).join(descartes) or '- nothing yet'}
 
-Propose {a.cantidad} new video ideas.{f' Topic focus: {a.tema}.' if a.tema else ''}{f' Series: {a.serie}.' if a.serie else ' Mix the series.'}
+Propose {a.cantidad} new video ideas.{f' Topic focus: {a.tema}.' if a.tema else ''}{f' Series: {a.serie}.' if a.serie else ' Mix the three allowed series.'}
 Each must be a distinct subject, strong for a US audience, high-RPM (money, insurance, taxes, housing, debt, business) and doable with free public data.
-MIX (owner's rule): keep ALL the channel series above (Simulated, The Fine Print, Paper Trail, Run the Numbers,
-Future Patents, Algorithms Decoded, Why It Moved): it must not become an advice-only channel. About half the ideas are
-practical life questions ordinary Americans search for (buying your first home, investing your first paycheck, 401k,
-building credit, rent vs buy); the rest are the curiosity formats (bankruptcy stories, patents, contracts, market
-history, algorithms), picked for topics people are curious about. Spread the ideas across different series. Titles
-start with the search keyword people type (e.g. "First Home", "401k", "Red Lobster"), under 60 characters, with a
-concrete number."""
+ONLY THESE KINDS OF VIDEO (owner's rule, 01-12-2026). Use ONLY these series and ignore any other series listed above:
+- Practical life questions ordinary Americans search for (buying your first home, investing your first paycheck, 401k,
+  building credit, rent vs buy, student loans) -> series "Run the Numbers" (answered with real data and our own math).
+- "Run the Numbers": everyday money questions solved with data.
+- "Paper Trail": well-known companies that went bust, told from their bankruptcy and SEC filings.
+- "Algorithms Decoded": algorithms that touch people's money (credit scores, insurance pricing, trading apps), rebuilt.
+Every idea must be something ordinary people care about or are curious about. Spread the ideas across the three series.
+Titles start with the search keyword people type (e.g. "First Home", "401k", "Red Lobster"), under 60 characters,
+with a concrete number."""
 
     client = anthropic.Anthropic()
     noticias = actualidad(client) if a.actualidad else ""
     if noticias:
         user += f"""
 
-CURRENT MARKET NEWS (searched today, with sources). Give priority to timely ideas from this, especially for the
-"Why It Moved" series (why a stock or the market jumped or crashed). Each timely idea must name its source and date:
+CURRENT MARKET NEWS (searched today, with sources). Give priority to timely ideas from this that fit
+the allowed series (e.g. a fresh bankruptcy for Paper Trail, a new official number for Run the Numbers). Each timely idea must name its source and date:
 {noticias}"""
     r = client.beta.messages.create(
         model=MODEL, max_tokens=16000,

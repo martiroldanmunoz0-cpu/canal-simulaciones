@@ -29,7 +29,7 @@
  },
  {
   "titulo": "Your First $1,000 Paycheck: 5 Ways to Invest It, Simulated",
-  "serie": "Simulated",
+  "serie": "Run the Numbers",
   "tema": "first-paycheck-invest",
   "gancho": "You just got your first real paycheck and you have $1,000 left over. Five places to put it. I ran each one 10,000 times.",
   "datos": "Rentabilidades históricas del S&P 500 y bonos (datos de Shiller / Damodaran), tipos de cuentas de ahorro (FDIC national rates), límites de Roth IRA (IRS), simulación Monte Carlo propia.",
@@ -43,7 +43,7 @@
  },
  {
   "titulo": "401k Match Explained: The $1 Million Most First Jobs Hide",
-  "serie": "Simulated",
+  "serie": "Run the Numbers",
   "tema": "401k-match-first-job",
   "gancho": "Your first job offers a 401k match and you skip it. Here's what that costs you by 65, simulated.",
   "datos": "Límites de aportación 401k (IRS), datos de igualación de empresas (Vanguard How America Saves), rentabilidades históricas para la simulación. La cifra del título se calcula y se ajusta al resultado real.",

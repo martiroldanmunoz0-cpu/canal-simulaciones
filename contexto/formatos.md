@@ -1,5 +1,10 @@
 # Series del canal (todas sobre dinero)
 
+> **ACTIVAS desde el 01-12-2026 (norma del usuario):** solo **3. Paper Trail**, **4. Run the Numbers** y
+> **6. Algorithms Decoded**, más los temas prácticos que interesan a la gente (primera casa, primer sueldo, 401k...),
+> que van en Run the Numbers. Las demás (Simulated, The Fine Print, Future Patents, Why It Moved) quedan EN PAUSA:
+> no se proponen vídeos nuevos de ellas. Los vídeos ya hechos (01 Simulated, 02 Why It Moved) se quedan como están.
+
 1. **Simulated**: miles de vidas financieras simuladas con código.
    - I Simulated 10,000 Americans Who Invested $100 a Month
    - I Simulated 1 Million Retirements: The Number That Never Ran Out

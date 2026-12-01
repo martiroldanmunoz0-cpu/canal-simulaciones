@@ -48,3 +48,10 @@
   Print, Paper Trail, Run the Numbers, Future Patents, Algorithms Decoded y Why It Moved). Mezcla: más o menos la mitad
   dudas prácticas y la otra mitad las series de curiosidad, repartidas entre series distintas.
 - `pipeline/ideas.py` lo pide así al generar ideas. Primeras 5 ideas prácticas añadidas al panel como «propuesta».
+
+## Solo 3 series + temas que interesan (01-12-2026, sustituye al «mitad y mitad»)
+- El usuario elige: solo **Paper Trail**, **Run the Numbers** y **Algorithms Decoded**, más dudas prácticas que la
+  gente busca (en Run the Numbers). En pausa: Simulated, The Fine Print, Future Patents y Why It Moved.
+- `pipeline/ideas.py` solo propone de esas tres. Las ideas «Simulated» del panel pasan a Run the Numbers.
+- Las alertas de «noticia bomba» (`pipeline/alertas.py`) NO se han tocado: siguen mirando todo; pendiente de que el
+  usuario diga si las limitamos también.

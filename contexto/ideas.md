@@ -89,3 +89,4 @@
 - 01-12: títulos con palabras clave de búsqueda (ej. «trading» en el de trading) para salir cuando alguien busca.
 - 01-12: vídeos sobre cosas que interesan a la gente: cómo comprar tu primera casa, dónde invertir tu primer sueldo, etc.
 - 01-12: no solo consejos: mantener las series (quiebras, patentes, contratos, historia del mercado, algoritmos), mitad y mitad con los temas prácticos.
+- 01-12: solo series 3 (Paper Trail), 4 (Run the Numbers) y 6 (Algorithms Decoded) + cosas que interesan a la gente.
