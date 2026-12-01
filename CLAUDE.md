@@ -35,7 +35,7 @@ Lee SIEMPRE la carpeta `contexto/` al empezar una conversación nueva:
   escribe en `data/videos.json` y se sube con commit + push.
 - SIEMPRE que empieces, rehagas, termines o cambies un vídeo, actualiza su `estado`/`pasos`/`paso_actual` en
   `data/videos.json` y haz push EN ESE MOMENTO (el usuario sigue el trabajo desde el panel).
-- TEMAS: dudas prácticas que la gente busca (primera casa, primer sueldo, 401k...). Ver contexto/decisiones.md.
+- TEMAS: mezcla mitad y mitad: dudas prácticas que la gente busca (primera casa, primer sueldo, 401k...) y las series de curiosidad de formatos.md (no solo consejos). Ver contexto/decisiones.md.
 - TÍTULOS: siempre con la palabra clave que la gente busca (ej. «trading»), al principio si se puede, <60 caracteres, con cifra. Ver contexto/decisiones.md.
 - Antes de proponer o subir un vídeo: comprobar en el panel y en el canal que el tema no se ha hecho ya.
 - Toda idea o decisión nueva del usuario se apunta en `contexto/` en el momento.

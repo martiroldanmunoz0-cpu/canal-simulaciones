@@ -42,6 +42,9 @@
 
 ## Temas que interesan a la gente (01-12-2026)
 - Norma del usuario: los vídeos tratan dudas reales de la vida que la gente busca: comprar tu primera casa, dónde
-  invertir tu primer sueldo, 401k, crédito desde cero, alquilar vs comprar, deudas de estudios... Al menos 4 de cada 5
-  ideas son de este tipo. El análisis original con datos es CÓMO respondemos, no el tema en sí.
+  invertir tu primer sueldo, 401k, crédito desde cero, alquilar vs comprar, deudas de estudios... El análisis original con datos es
+  CÓMO respondemos, no el tema en sí.
+- MATIZ del usuario (mismo día): NO solo consejos. Se mantienen TODAS las series de `formatos.md` (Simulated, The Fine
+  Print, Paper Trail, Run the Numbers, Future Patents, Algorithms Decoded y Why It Moved). Mezcla: más o menos la mitad
+  dudas prácticas y la otra mitad las series de curiosidad, repartidas entre series distintas.
 - `pipeline/ideas.py` lo pide así al generar ideas. Primeras 5 ideas prácticas añadidas al panel como «propuesta».

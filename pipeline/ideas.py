@@ -87,12 +87,13 @@ What the owner disliked before:
 
 Propose {a.cantidad} new video ideas.{f' Topic focus: {a.tema}.' if a.tema else ''}{f' Series: {a.serie}.' if a.serie else ' Mix the series.'}
 Each must be a distinct subject, strong for a US audience, high-RPM (money, insurance, taxes, housing, debt, business) and doable with free public data.
-MOST IMPORTANT (owner's rule): topics must be things ordinary Americans actually search for and care about in their
-own lives: buying your first home, where to invest your first paycheck, how much to save for retirement, paying off
-student loans, building credit from zero, first job benefits (401k match, HSA), renting vs buying, emergency funds,
-car loans, taxes on a side hustle. At least 4 of every 5 ideas must be this kind of practical life question; the
-original analysis is HOW we answer it, not a replacement for a topic people want. Titles start with the search
-keyword people type (e.g. "First Home", "401k", "Trading"), under 60 characters, with a concrete number."""
+MIX (owner's rule): keep ALL the channel series above (Simulated, The Fine Print, Paper Trail, Run the Numbers,
+Future Patents, Algorithms Decoded, Why It Moved): it must not become an advice-only channel. About half the ideas are
+practical life questions ordinary Americans search for (buying your first home, investing your first paycheck, 401k,
+building credit, rent vs buy); the rest are the curiosity formats (bankruptcy stories, patents, contracts, market
+history, algorithms), picked for topics people are curious about. Spread the ideas across different series. Titles
+start with the search keyword people type (e.g. "First Home", "401k", "Red Lobster"), under 60 characters, with a
+concrete number."""
 
     client = anthropic.Anthropic()
     noticias = actualidad(client) if a.actualidad else ""
