@@ -1,7 +1,21 @@
 {
  "nombre": "Margin Notes",
- "comprobado": "2026-12-02T14:35:49Z",
+ "comprobado": "2026-12-02T20:18:26Z",
  "videos": [
+  {
+   "id": "9paQ4Bl-gUI",
+   "titulo": "How Stock Trading Works: Follow One $100 Order",
+   "publicado_en": "2026-12-02T20:00:36Z",
+   "privacidad": "public",
+   "publish_at": null
+  },
+  {
+   "id": "8MGfLMfqZfs",
+   "titulo": "401k Match = An Instant 50% Return #shorts",
+   "publicado_en": "2026-12-02T17:00:33Z",
+   "privacidad": "public",
+   "publish_at": null
+  },
   {
    "id": "tzP1CqoGi_Y",
    "titulo": "401k Vesting: Quit Too Early, Lose the Match #shorts",
@@ -24,13 +38,6 @@
    "publish_at": "2026-12-03T20:00:00Z"
   },
   {
-   "id": "8MGfLMfqZfs",
-   "titulo": "401k Match = An Instant 50% Return #shorts",
-   "publicado_en": "2026-12-02T06:14:46Z",
-   "privacidad": "private",
-   "publish_at": "2026-12-02T17:00:00Z"
-  },
-  {
    "id": "Rr4PnV_NKuc",
    "titulo": "Black Monday 1987: How a Safety Rule Crashed Wall Street",
    "publicado_en": "2026-12-01T20:00:18Z",
@@ -50,13 +57,6 @@
    "publicado_en": "2026-12-01T16:00:32Z",
    "privacidad": "public",
    "publish_at": null
-  },
-  {
-   "id": "9paQ4Bl-gUI",
-   "titulo": "How Stock Trading Works: Follow One $100 Order",
-   "publicado_en": "2026-12-01T06:30:56Z",
-   "privacidad": "private",
-   "publish_at": "2026-12-02T20:00:00Z"
   },
   {
    "id": "Q8t3G2Mv52U",
