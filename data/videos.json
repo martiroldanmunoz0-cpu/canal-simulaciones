@@ -234,7 +234,7 @@
   "titulo": "401k Vesting: Quit Too Early, Lose the Match #shorts",
   "serie": "Real Life Money",
   "tema": "401k-vesting",
-  "estado": "revisar",
+  "estado": "aprobado",
   "pasos": {
    "guion": true,
    "voz": true,
@@ -244,7 +244,8 @@
   },
   "paso_actual": "Listo para revisar",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T23:15:03Z"
+  "actualizado": "2026-12-02T06:42:15Z",
+  "programado_para": "2026-12-03T00:00:00Z"
  },
  {
   "id": "04-401k-match-short4",
