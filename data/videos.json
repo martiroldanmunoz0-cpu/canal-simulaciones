@@ -170,7 +170,7 @@
   "titulo": "401k Match: Why 3% Could Cost You $169,000",
   "serie": "Real Life Money",
   "tema": "401k-match-default-3-percent",
-  "estado": "revisar",
+  "estado": "aprobado",
   "pasos": {
    "datos": true,
    "guion": true,
@@ -181,7 +181,8 @@
   },
   "paso_actual": "Listo para revisar",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-01T23:15:03Z"
+  "actualizado": "2026-12-02T06:32:28Z",
+  "programado_para": "2026-12-03T20:00:00Z"
  },
  {
   "id": "04-401k-match-short1",
