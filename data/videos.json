@@ -209,7 +209,7 @@
   "titulo": "401k Match = An Instant 50% Return #shorts",
   "serie": "Real Life Money",
   "tema": "401k-match-instant-return",
-  "estado": "aprobado",
+  "estado": "programado",
   "pasos": {
    "guion": true,
    "voz": true,
@@ -219,8 +219,9 @@
   },
   "paso_actual": "Listo para revisar",
   "creado": "2026-12-01T21:08:34Z",
-  "actualizado": "2026-12-02T06:14:13Z",
-  "programado_para": "2026-12-02T17:00:00Z"
+  "actualizado": "2026-12-02T06:14:48Z",
+  "programado_para": "2026-12-02T17:00:00Z",
+  "youtube_id": "8MGfLMfqZfs"
  },
  {
   "id": "04-401k-match-short3",
