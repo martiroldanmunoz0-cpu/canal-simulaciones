@@ -45,5 +45,24 @@
   ],
   "estado": "descartada",
   "detectada": "2026-11-30T19:32:39Z"
+ },
+ {
+  "titular": "Muere Warren Buffett a los 96 años; Berkshire, empresa de $1.2 billones, baja ~1%",
+  "que_paso": "Warren Buffett, quien construyó Berkshire Hathaway y la dirigió durante seis décadas, murió el martes 1 de diciembre de 2026 a los 96 años, según anunció la compañía, sin dar causa de muerte. Las acciones Clase B bajaron de $574.13 a $569.10 en operaciones fuera de horario, cerca de 1%. $10,000 invertidos en Berkshire a finales de 1964 valían unos $696.7 millones al cierre del martes, frente a unos $5 millones en el S&P 500.",
+  "por_que_importa": "Es el inversionista más famoso de Estados Unidos y millones de personas buscarán qué pasa con Berkshire, su caja de $377 mil millones y su fortuna de unos $160 mil millones. CNBC anticipa presión sobre la acción si el modelo de la empresa enfrenta llamados a cambiar sin Buffett.",
+  "idea_video": "Warren Buffett Dies: What Happens to Berkshire Now?",
+  "serie": "Why It Moved",
+  "fuentes": [
+   "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-dies-96-10-231908919.html",
+   "https://www.foxbusiness.com/business-leaders/warren-buffett-billionaire-investor-who-built-berkshire-hathaway-dies-96",
+   "https://www.cnbc.com/2026/12/02/warren-buffetts-death-berkshire-stock.html",
+   "https://www.aljazeera.com/news/2026/12/2/what-happens-to-warren-buffetts-160bn-fortune-after-his-death",
+   "https://startupfortune.com/berkshire-hathaway-shares-barely-move-after-warren-buffetts-death-at-96/"
+  ],
+  "fecha": "2026-12-01",
+  "intensidad": 9,
+  "id": "alerta-202612021648-1",
+  "estado": "pendiente",
+  "detectada": "2026-12-02T16:48:33Z"
  }
 ]
