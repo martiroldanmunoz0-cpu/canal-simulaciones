@@ -64,5 +64,25 @@
   "id": "alerta-202612021648-1",
   "estado": "pendiente",
   "detectada": "2026-12-02T16:48:33Z"
+ },
+ {
+  "titular": "Bitcoin se desploma casi 14% hasta ~$52.000 tras alerta de cifrado de la NSA y Big Tech",
+  "que_paso": "El 2 de diciembre de 2026, la NSA, CISA y la Oficina del Director Nacional de Ciberseguridad emitieron una advertencia conjunta: nuevos descubrimientos de empresas de IA representan una amenaza significativa para el cifrado. Amazon, Apple, Google, Microsoft, OpenAI y otras la respaldaron en una declaración conjunta poco habitual. El 3 de diciembre, bitcoin cayó casi 14% según Reuters, con un mínimo de $52.033 en Coinbase, y el mercado cripto total perdió unos $200.000 millones, quedando por debajo de $2 billones por primera vez desde septiembre de 2024.",
+  "por_que_importa": "Es la primera vez que el gobierno de EE.UU. y las grandes tecnológicas advierten juntos sobre el cifrado que protege transacciones bancarias, y millones de estadounidenses con cripto o acciones como Strategy (MSTR, -15,5% antes de la apertura) quieren saber si su dinero está en riesgo. Nota: la caída diaria (~10-14%) está por debajo del umbral de 20%; su inclusión depende de lo inusual del detonante.",
+  "idea_video": "Why Bitcoin Crashed After the NSA's Encryption Warning",
+  "serie": "Why It Moved",
+  "fuentes": [
+   "https://www.investing.com/news/stock-market-news/crypto-prices-sink-as-us-tech-companies-sound-quantumsecurity-alarm-5063609",
+   "https://finance.yahoo.com/markets/article/bitcoin-crashes-to-a-two-year-low-as-washington-and-big-tech-sounds-an-encryption-alarm-140327203.html",
+   "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
+   "https://www.axios.com/2026/12/03/tech-giants-join-us-in-urgent-encryption-warning",
+   "https://www.gurufocus.com/news/9237334/strategy-mstr-stock-plunges-155-premarket-bitcoin-slide-hits-crypto-shares",
+   "https://www.babypips.com/news/headline-bitcoin-price-drop-december-2026-quantum-encryption-liquidations"
+  ],
+  "fecha": "2026-12-03",
+  "intensidad": 8,
+  "id": "alerta-202612031650-1",
+  "estado": "pendiente",
+  "detectada": "2026-12-03T16:50:31Z"
  }
 ]
