@@ -1,7 +1,14 @@
 {
  "nombre": "Margin Notes",
- "comprobado": "2026-12-03T14:40:31Z",
+ "comprobado": "2026-12-03T20:17:49Z",
  "videos": [
+  {
+   "id": "ZyGC8agtlXo",
+   "titulo": "401k Match: Why 3% Could Cost You $169,000",
+   "publicado_en": "2026-12-03T20:00:01Z",
+   "privacidad": "public",
+   "publish_at": null
+  },
   {
    "id": "9paQ4Bl-gUI",
    "titulo": "How Stock Trading Works: Follow One $100 Order",
@@ -29,13 +36,6 @@
    "publicado_en": "2026-12-02T06:41:07Z",
    "privacidad": "private",
    "publish_at": "2026-12-04T00:00:00Z"
-  },
-  {
-   "id": "ZyGC8agtlXo",
-   "titulo": "401k Match: Why 3% Could Cost You $169,000",
-   "publicado_en": "2026-12-02T06:33:34Z",
-   "privacidad": "private",
-   "publish_at": "2026-12-03T20:00:00Z"
   },
   {
    "id": "Rr4PnV_NKuc",
