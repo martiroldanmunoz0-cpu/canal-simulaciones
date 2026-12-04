@@ -1,7 +1,14 @@
 {
  "nombre": "Margin Notes",
- "comprobado": "2026-12-03T20:17:49Z",
+ "comprobado": "2026-12-04T02:40:32Z",
  "videos": [
+  {
+   "id": "NqXiOtyaRCs",
+   "titulo": "401k Match: The 3% Default Trap #shorts",
+   "publicado_en": "2026-12-04T00:00:03Z",
+   "privacidad": "public",
+   "publish_at": null
+  },
   {
    "id": "ZyGC8agtlXo",
    "titulo": "401k Match: Why 3% Could Cost You $169,000",
@@ -29,13 +36,6 @@
    "publicado_en": "2026-12-02T06:42:44Z",
    "privacidad": "private",
    "publish_at": "2026-12-04T17:00:00Z"
-  },
-  {
-   "id": "NqXiOtyaRCs",
-   "titulo": "401k Match: The 3% Default Trap #shorts",
-   "publicado_en": "2026-12-02T06:41:07Z",
-   "privacidad": "private",
-   "publish_at": "2026-12-04T00:00:00Z"
   },
   {
    "id": "Rr4PnV_NKuc",

@@ -194,7 +194,7 @@
   "titulo": "401k Match: The 3% Default Trap #shorts",
   "serie": "Real Life Money",
   "tema": "401k-default-trap",
-  "estado": "programado",
+  "estado": "publicado",
   "pasos": {
    "guion": true,
    "voz": true,
@@ -206,7 +206,8 @@
   "creado": "2026-12-01T21:08:34Z",
   "actualizado": "2026-12-02T06:41:09Z",
   "programado_para": "2026-12-04T00:00:00Z",
-  "youtube_id": "NqXiOtyaRCs"
+  "youtube_id": "NqXiOtyaRCs",
+  "publicado_en": "2026-12-04T00:00:03Z"
  },
  {
   "id": "04-401k-match-short2",
