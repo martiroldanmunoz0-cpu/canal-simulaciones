@@ -1,7 +1,14 @@
 {
  "nombre": "Margin Notes",
- "comprobado": "2026-12-04T13:40:10Z",
+ "comprobado": "2026-12-04T19:27:34Z",
  "videos": [
+  {
+   "id": "tzP1CqoGi_Y",
+   "titulo": "401k Vesting: Quit Too Early, Lose the Match #shorts",
+   "publicado_en": "2026-12-04T17:00:11Z",
+   "privacidad": "public",
+   "publish_at": null
+  },
   {
    "id": "NqXiOtyaRCs",
    "titulo": "401k Match: The 3% Default Trap #shorts",
@@ -29,13 +36,6 @@
    "publicado_en": "2026-12-02T17:00:33Z",
    "privacidad": "public",
    "publish_at": null
-  },
-  {
-   "id": "tzP1CqoGi_Y",
-   "titulo": "401k Vesting: Quit Too Early, Lose the Match #shorts",
-   "publicado_en": "2026-12-02T06:42:44Z",
-   "privacidad": "private",
-   "publish_at": "2026-12-04T17:00:00Z"
   },
   {
    "id": "Rr4PnV_NKuc",
