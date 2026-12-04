@@ -84,5 +84,23 @@
   "id": "alerta-202612031650-1",
   "estado": "pendiente",
   "detectada": "2026-12-03T16:50:31Z"
+ },
+ {
+  "titular": "Empleo sorpresa: EE.UU. perdió 6.000 empleos en noviembre; se esperaban +86.000",
+  "que_paso": "El informe de empleo de la BLS publicado el 4 de diciembre de 2026 mostró una caída de 6.000 nóminas no agrícolas, frente a pronósticos de entre 80.000 y 90.000 empleos nuevos. Septiembre y octubre se revisaron a la baja en 78.000 en conjunto, y el promedio de tres meses quedó en 47.000. El desempleo bajó a 4,0% desde 4,1%, y el salario por hora subió 3,0% anual, hasta 38,10 dólares.",
+  "por_que_importa": "Un experto citado por CNBC lo llamó \"un informe de empleo impactante\", y llega días antes de la reunión de la Fed del 9 de diciembre, donde se espera una subida de tasas. Eso toca directamente préstamos, hipotecas y la seguridad laboral de millones de estadounidenses.",
+  "idea_video": "The Jobs Report Nobody Expected: -6,000",
+  "serie": "Run the Numbers",
+  "fuentes": [
+   "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+   "https://www.upi.com/Top_News/US/2026/12/04/november-2026-jobs-report-labor-statistics/5441796395740",
+   "https://seekingalpha.com/article/4974864-weak-november-jobs-report-locks-in-a-25bps-fed-rate-hike",
+   "https://www.bloomberg.com/news/articles/2026-12-04/futures-slip-on-openai-revenue-worries-looming-us-jobs-repo"
+  ],
+  "fecha": "2026-12-04",
+  "intensidad": 8,
+  "id": "alerta-202612041546-1",
+  "estado": "pendiente",
+  "detectada": "2026-12-04T15:46:08Z"
  }
 ]
